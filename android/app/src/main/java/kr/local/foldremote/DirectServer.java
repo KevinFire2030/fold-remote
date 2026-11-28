@@ -2,7 +2,6 @@ package kr.local.foldremote;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
-import android.graphics.Path;
 import android.os.SystemClock;
 import fi.iki.elonen.NanoWSD;
 import fi.iki.elonen.NanoWSD.WebSocketFrame.CloseCode;
@@ -34,14 +33,17 @@ final class DirectServer extends NanoWSD {
 
   private AudioState audioState = AudioState.OFF;
   private boolean closed;
+  private volatile long interactiveUntil;
 
   private static final class Frame {
     final byte[] jpeg;
     final int epoch;
+    final boolean fullSize;
 
-    Frame(byte[] jpeg, int epoch) {
+    Frame(byte[] jpeg, int epoch, boolean fullSize) {
       this.jpeg = jpeg;
       this.epoch = epoch;
+      this.fullSize = fullSize;
     }
   }
 
@@ -134,6 +136,7 @@ final class DirectServer extends NanoWSD {
 
   void size(int w, int h, boolean full) {
     synchronized (queue) {
+      if (client != null) RemoteAccess.resetTouch();
       width = w;
       height = h;
       fullDisplay = full;
@@ -144,9 +147,9 @@ final class DirectServer extends NanoWSD {
     }
   }
 
-  void frame(byte[] jpeg) {
+  void frame(byte[] jpeg, boolean fullSize) {
     synchronized (queue) {
-      latest = new Frame(jpeg, epoch);
+      latest = new Frame(jpeg, epoch, fullSize);
       queue.notifyAll();
     }
   }
@@ -184,15 +187,22 @@ final class DirectServer extends NanoWSD {
     return client != null;
   }
 
+  boolean interacting() {
+    long now = SystemClock.uptimeMillis();
+    Session viewer = client;
+    return viewer != null && now < interactiveUntil && now >= viewer.previewUntil;
+  }
+
   boolean prefersPreview() {
     Session viewer = client;
-    return viewer == null || SystemClock.uptimeMillis() < viewer.previewUntil;
+    return viewer == null || (!viewer.fullscreen && SystemClock.uptimeMillis() < viewer.previewUntil);
   }
 
   void shutdown() {
     synchronized (queue) {
       if (closed) return;
       closed = true;
+      if (client != null) RemoteAccess.resetTouch();
       client = null;
       updateAudio();
       latest = null;
@@ -205,9 +215,7 @@ final class DirectServer extends NanoWSD {
     private final boolean frameAcks;
     private final ArrayDeque<Long> inFlight = new ArrayDeque<>(MAX_IN_FLIGHT);
     private volatile long previewUntil;
-    private Path path;
-    private long downAt;
-    private int count;
+    private volatile boolean fullscreen;
 
     Session(IHTTPSession req) {
       super(req);
@@ -216,8 +224,9 @@ final class DirectServer extends NanoWSD {
     }
 
     private boolean hasNextFrame(Frame sent) {
-      return latest != null && latest.epoch == epoch && latest != sent
-          && (!frameAcks || inFlight.size() < MAX_IN_FLIGHT);
+      int limit = fullscreen && SystemClock.uptimeMillis() < previewUntil ? 1 : MAX_IN_FLIGHT;
+      return latest != null && latest.epoch == epoch && latest != sent && (!fullscreen || latest.fullSize)
+          && (!frameAcks || inFlight.size() < limit);
     }
 
     private void noteDelivery(long started) {
@@ -302,6 +311,8 @@ final class DirectServer extends NanoWSD {
     private void detach() {
       synchronized (queue) {
         if (client == this) {
+          RemoteAccess.resetTouch();
+          interactiveUntil = 0;
           client = null;
           updateAudio();
         }
@@ -331,16 +342,20 @@ final class DirectServer extends NanoWSD {
         String type = cmd.optString("type");
         if ("ping".equals(type)) return;
         synchronized (queue) {
+          if (client != this || closed) return;
+          if ("fullscreen".equals(type)) {
+            fullscreen = cmd.optBoolean("active");
+            queue.notifyAll();
+            return;
+          }
           if ("frame-ready".equals(type)) {
-            if (client == this && !inFlight.isEmpty()) {
+            if (!inFlight.isEmpty()) {
               noteDelivery(inFlight.removeFirst());
               queue.notifyAll();
             }
             return;
           }
-          if (client != this
-              || closed
-              || !fullDisplay
+          if (!fullDisplay
               || latest == null
               || cmd.optInt("epoch", -1) != epoch) return;
           if ("touch".equals(type)) {
@@ -367,35 +382,14 @@ final class DirectServer extends NanoWSD {
       }
     }
 
-    private int touchEpoch;
-
     private void touch(JSONObject cmd) {
       int x = cmd.optInt("x", -1), y = cmd.optInt("y", -1);
       if (x < 0 || x > 10000 || y < 0 || y > 10000) return;
       float px = x * (width - 1) / 10000f, py = y * (height - 1) / 10000f;
-      switch (cmd.optString("action")) {
-        case "down":
-          path = new Path();
-          path.moveTo(px, py);
-          downAt = SystemClock.uptimeMillis();
-          count = 0;
-          touchEpoch = epoch;
-          break;
-        case "move":
-          if (path != null && touchEpoch == epoch && count++ < 96) path.lineTo(px, py);
-          break;
-        case "up":
-          if (path != null && touchEpoch == epoch) {
-            path.lineTo(px, py);
-            RemoteAccess.gesture(
-                path, Math.max(30, Math.min(2000, SystemClock.uptimeMillis() - downAt)));
-          }
-          path = null;
-          break;
-        case "cancel":
-          path = null;
-          break;
-      }
+      String action = cmd.optString("action");
+      if ("down".equals(action) || "move".equals(action) || "up".equals(action))
+        interactiveUntil = SystemClock.uptimeMillis() + 500;
+      RemoteAccess.touch(action, px, py);
     }
   }
 }

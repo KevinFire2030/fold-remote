@@ -22,7 +22,7 @@ import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
 
 final class ProjectionStream implements DisplayManager.DisplayListener {
-  private static final int MOTION_FRAME_MS = 42, STILL_FRAME_MS = 240;
+  private static final int TOUCH_FRAME_MS = 16, MOTION_FRAME_MS = 42, STILL_FRAME_MS = 240;
   private static final int PREVIEW_EDGE = 1600;
   private static final int DETAIL_QUALITY = 96, MOTION_QUALITY = 90, PREVIEW_QUALITY = 84;
   private final DisplayManager displays;
@@ -170,7 +170,8 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private void scheduleFrame(ImageReader source) {
     if (closed || source != reader || frameScheduled) return;
     frameScheduled = true;
-    handler.postAtTime(readLatest, previous + (server.watching() ? MOTION_FRAME_MS : 250));
+    int interval = server.watching() ? (server.interacting() ? TOUCH_FRAME_MS : MOTION_FRAME_MS) : 250;
+    handler.postAtTime(readLatest, previous + interval);
   }
 
   private void image(ImageReader source) {
@@ -240,7 +241,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private void publish(Bitmap picture, int quality) {
     compressed.reset();
     if (!picture.compress(Bitmap.CompressFormat.JPEG, quality, compressed)) return;
-    server.frame(compressed.toByteArray());
+    server.frame(compressed.toByteArray(), picture == bitmap);
     if (published++ == 0)
       android.util.Log.d(
           "FoldCapture", "First frame " + picture.getWidth() + "x" + picture.getHeight());

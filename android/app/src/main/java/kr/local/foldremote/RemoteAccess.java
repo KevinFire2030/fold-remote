@@ -1,10 +1,8 @@
 package kr.local.foldremote;
 
 import android.accessibilityservice.AccessibilityService;
-import android.accessibilityservice.GestureDescription;
 import android.app.KeyguardManager;
 import android.content.Intent;
-import android.graphics.Path;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -20,6 +18,7 @@ import org.json.JSONObject;
 public final class RemoteAccess extends AccessibilityService {
   private static volatile RemoteAccess instance;
   private final Handler main = new Handler(Looper.getMainLooper());
+  private final LiveTouch touch = new LiveTouch(this);
   private final LinkedHashMap<String, JSONObject> found = new LinkedHashMap<>();
   private long deadline;
   private String account, local;
@@ -56,11 +55,14 @@ public final class RemoteAccess extends AccessibilityService {
   public void onDestroy() {
     main.removeCallbacksAndMessages(null);
     if (instance == this) instance = null;
+    touch.reset();
     super.onDestroy();
   }
 
   @Override
-  public void onInterrupt() {}
+  public void onInterrupt() {
+    touch.reset();
+  }
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
@@ -151,17 +153,14 @@ public final class RemoteAccess extends AccessibilityService {
     }
   }
 
-  static void gesture(Path path, long duration) {
+  static void touch(String action, float x, float y) {
     RemoteAccess service = instance;
-    if (service == null) return;
-    service.main.post(
-        () -> {
-          if (!service.inputAllowed()) return;
-          GestureDescription.StrokeDescription stroke =
-              new GestureDescription.StrokeDescription(path, 0, duration);
-          service.dispatchGesture(
-              new GestureDescription.Builder().addStroke(stroke).build(), null, null);
-        });
+    if (service != null) service.touch.offer(action, x, y);
+  }
+
+  static void resetTouch() {
+    RemoteAccess service = instance;
+    if (service != null) service.touch.reset();
   }
 
   static void key(int action) {
@@ -173,7 +172,8 @@ public final class RemoteAccess extends AccessibilityService {
           });
   }
 
-  private boolean inputAllowed() {
-    return SharingService.active() && !getSystemService(KeyguardManager.class).isDeviceLocked();
+  boolean inputAllowed() {
+    return instance == this && SharingService.active()
+        && !getSystemService(KeyguardManager.class).isDeviceLocked();
   }
 }

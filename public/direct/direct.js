@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-let socket, display, frameUrl, context, audioTime = 0, reconnect, heartbeat;
+let socket, display, context, audioTime = 0, reconnect, heartbeat;
 let active = true, sound = true, frameWatch;
 let decodingFrame, pendingFrame;
 const sources = new Set();
@@ -14,7 +14,7 @@ const send = message => {
   if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
 };
 function unlock() {
-  if (!sound) return;
+  if (!sound || context?.state === 'running') return;
   try {
     if (!context) {
       context = new AudioContext({latencyHint: 'interactive'});
@@ -48,8 +48,20 @@ function audio(packet) {
   source.start(audioTime); audioTime += buffer.duration;
 }
 const controls = createFoldViewer(send, unlock, status);
+const surface = el('screen');
+const bitmapRenderer = typeof createImageBitmap === 'function' && surface.getContext('bitmaprenderer');
+const painter = bitmapRenderer ? null : surface.getContext('2d', {alpha:false});
 function frameReady(ws) {
   if (ws === socket && ws.readyState === WebSocket.OPEN) ws.send('{"type":"frame-ready"}');
+}
+function releaseDecode(job) {
+  clearTimeout(job.timer);
+  if (job.image) {
+    job.image.onload = job.image.onerror = null;
+    job.image.removeAttribute('src');
+    URL.revokeObjectURL(job.url);
+  }
+  frameReady(job.ws);
 }
 function drawFrame(ws, bytes) {
   if (decodingFrame) {
@@ -57,57 +69,64 @@ function drawFrame(ws, bytes) {
     pendingFrame = {ws, bytes};
     return;
   }
-  const image = new Image();
-  const url = URL.createObjectURL(new Blob([bytes], {type:'image/jpeg'}));
-  const job = {ws, image, url};
+  const blob = new Blob([bytes], {type:'image/jpeg'});
+  const job = {ws};
   decodingFrame = job;
-  function finish(ok) {
-    if (decodingFrame !== job) return;
+  function finish(picture) {
+    if (decodingFrame !== job) { picture?.close?.(); return; }
     decodingFrame = null;
-    clearTimeout(job.timer);
-    if (ok && ws === socket) {
-      const previous = frameUrl;
-      frameUrl = url;
-      el('screen').src = url;
-      if (previous) URL.revokeObjectURL(previous);
-      clearTimeout(frameWatch);
-      if (el('status').textContent !== '연결됨') status('연결됨');
-    } else { URL.revokeObjectURL(url); }
-    frameReady(ws);
-    const next = pendingFrame;
-    pendingFrame = null;
-    if (next) drawFrame(next.ws, next.bytes);
+    try {
+      if (picture && ws === socket) {
+        const width = picture.naturalWidth || picture.width, height = picture.naturalHeight || picture.height;
+        if (surface.width !== width) surface.width = width;
+        if (surface.height !== height) surface.height = height;
+        if (bitmapRenderer) bitmapRenderer.transferFromImageBitmap(picture);
+        else painter.drawImage(picture, 0, 0);
+        if (surface.hidden) surface.hidden = false;
+        clearTimeout(frameWatch);
+        if (el('status').textContent !== '연결됨') status('연결됨');
+      }
+    } finally {
+      picture?.close?.();
+      releaseDecode(job);
+      const next = pendingFrame;
+      pendingFrame = null;
+      if (next) drawFrame(next.ws, next.bytes);
+    }
   }
-  // Decode offscreen so replacing the visible image cannot abort its own replacement.
-  // Some WebViews suspend a decode during window rotation without settling its promise.
-  job.timer = setTimeout(() => finish(image.complete && image.naturalWidth > 0), 1500);
-  if (!image.decode) {
-    image.onload = () => finish(true);
-    image.onerror = () => finish(false);
+  // Rotation can suspend an outstanding decode. Always return its frame credit.
+  job.timer = setTimeout(() => finish(null), 1500);
+  if (bitmapRenderer) {
+    createImageBitmap(blob).then(finish, () => finish(null));
+  } else {
+    job.image = new Image();
+    job.image.onload = () => finish(job.image);
+    job.image.onerror = () => finish(null);
+    job.url = URL.createObjectURL(blob);
+    job.image.src = job.url;
   }
-  image.src = url;
-  if (image.decode) image.decode().then(() => finish(true), () => finish(false));
 }
 function clearFrame() {
   clearTimeout(frameWatch);
   if (decodingFrame) {
     const job = decodingFrame;
     decodingFrame = null;
-    clearTimeout(job.timer);
-    job.image.removeAttribute('src');
-    URL.revokeObjectURL(job.url);
-    frameReady(job.ws);
+    releaseDecode(job);
   }
   if (pendingFrame) { frameReady(pendingFrame.ws); pendingFrame = null; }
-  el('screen').removeAttribute('src');
-  if (frameUrl) URL.revokeObjectURL(frameUrl);
-  frameUrl = null;
+  surface.hidden = true;
+  surface.width = surface.height = 1;
 }
+function reportFullscreen() {
+  send({type:'fullscreen', active:document.fullscreenElement === el('viewer')});
+}
+document.addEventListener('fullscreenchange', reportFullscreen);
 function connect() {
   clearTimeout(reconnect); clearInterval(heartbeat);
   const ws = new WebSocket('ws://' + location.host + '/live?frameAck=1');
   socket = ws; ws.binaryType = 'arraybuffer'; status('연결 중');
   ws.onopen = () => {
+    reportFullscreen();
     heartbeat = setInterval(() => send({type:'ping'}), 4000);
     unlock();
   };
