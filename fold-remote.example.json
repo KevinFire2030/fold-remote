@@ -1,0 +1,7 @@
+{
+  "targetSerial": "YOUR_FOLD7_USB_SERIAL",
+  "viewerSerial": "YOUR_S24_USB_SERIAL",
+  "relayHost": "your-pc.your-tailnet.ts.net",
+  "scrcpyDir": "C:\\scrcpy",
+  "ffmpegPath": "ffmpeg.exe"
+}

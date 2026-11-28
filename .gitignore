@@ -1,0 +1,15 @@
+access-key.txt
+fold-remote.local.json
+.env
+.env.*
+node_modules/
+*.log
+android/.gradle/
+android/local.properties
+**/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+dist/
+.release-work/

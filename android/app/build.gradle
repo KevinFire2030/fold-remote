@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+
+def localFile = rootProject.file('../fold-remote.local.json')
+def local = localFile.isFile() ? new groovy.json.JsonSlurper().parse(localFile, 'UTF-8') : [:]
+def relayHost = (findProperty('foldRemoteHost') ?: System.getenv('FOLD_REMOTE_HOST') ?: local.relayHost ?: '').toString().trim()
+if (!relayHost || !(relayHost ==~ /[A-Za-z0-9][A-Za-z0-9.-]*/) || relayHost == 'your-pc.your-tailnet.ts.net') {
+    throw new GradleException('Set relayHost in fold-remote.local.json or pass -PfoldRemoteHost=<your Tailscale DNS name>.')
+}
+
+android {
+    namespace 'kr.local.foldremote'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'kr.local.foldremote'
+        minSdk 26
+        targetSdk 34
+        versionCode 5
+        versionName '1.4'
+        resValue 'string', 'fold_remote_host', relayHost.toLowerCase(Locale.ROOT)
+    }
+}

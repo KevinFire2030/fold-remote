@@ -1,0 +1,8 @@
+{
+  "name": "fold-remote",
+  "version": "1.4.0",
+  "private": true,
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}
