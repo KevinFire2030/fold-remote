@@ -1,0 +1,272 @@
+package kr.local.foldremote;
+
+import android.app.ActivityManager;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.hardware.display.DisplayManager;
+import android.hardware.display.VirtualDisplay;
+import android.media.Image;
+import android.media.ImageReader;
+import android.media.projection.MediaProjection;
+import android.os.Build;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.SystemClock;
+import android.view.Display;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+
+final class ProjectionStream implements DisplayManager.DisplayListener {
+  private static final int MOTION_FRAME_MS = 42, STILL_FRAME_MS = 240;
+  private static final int PREVIEW_EDGE = 1600;
+  private static final int DETAIL_QUALITY = 96, MOTION_QUALITY = 90, PREVIEW_QUALITY = 84;
+  private final DisplayManager displays;
+  private final DirectServer server;
+  private final MediaProjection projection;
+  private final HandlerThread thread = new HandlerThread("fold-screen");
+  private final Handler handler;
+  private final Runnable stopped;
+  private final int dpi;
+  private final int maxEdge, maxPixels;
+  private final ByteArrayOutputStream compressed = new ByteArrayOutputStream(160000);
+  private VirtualDisplay virtual;
+  private ImageReader reader;
+  private Bitmap bitmap, preview;
+  private Canvas previewCanvas;
+  private final Paint previewFilter = new Paint(Paint.FILTER_BITMAP_FLAG);
+  private final Rect crop = new Rect(), previewBounds = new Rect();
+  private ByteBuffer packedRows;
+  private int surfaceWidth, surfaceHeight;
+  private int width, height;
+  private long previous;
+  private int images, published;
+  private boolean frameScheduled;
+  private volatile boolean closed;
+  private final Runnable readLatest =
+      () -> {
+        frameScheduled = false;
+        if (reader != null) image(reader);
+      };
+  private final Runnable sendDetail =
+      () -> {
+        if (!closed && bitmap != null) publish(bitmap, DETAIL_QUALITY);
+      };
+  private final MediaProjection.Callback callback =
+      new MediaProjection.Callback() {
+        @Override
+        public void onStop() {
+          stopped.run();
+        }
+
+        @Override
+        public void onCapturedContentResize(int w, int h) {
+          resize(w, h);
+        }
+      };
+
+  ProjectionStream(
+      Context context, MediaProjection projection, DirectServer server, Runnable stopped) {
+    this.projection = projection;
+    this.server = server;
+    this.stopped = stopped;
+    displays = context.getSystemService(DisplayManager.class);
+    dpi = context.getResources().getConfiguration().densityDpi;
+    boolean lowMemory = context.getSystemService(ActivityManager.class).isLowRamDevice();
+    maxEdge = lowMemory ? 1920 : 3200;
+    maxPixels = lowMemory ? 2_100_000 : 4_608_000;
+    thread.start();
+    handler = new Handler(thread.getLooper());
+  }
+
+  void start() {
+    projection.registerCallback(callback, handler);
+    displays.registerDisplayListener(this, handler);
+    handler.post(this::readDisplay);
+  }
+
+  private void readDisplay() {
+    Display screen = displays.getDisplay(Display.DEFAULT_DISPLAY);
+    if (screen == null) return;
+    Point size = new Point();
+    screen.getRealSize(size);
+    resize(size.x, size.y);
+  }
+
+  @Override
+  public void onDisplayAdded(int id) {}
+
+  @Override
+  public void onDisplayRemoved(int id) {}
+
+  @Override
+  public void onDisplayChanged(int id) {
+    if (id == Display.DEFAULT_DISPLAY && Build.VERSION.SDK_INT < 34) readDisplay();
+  }
+
+  private void resize(int w, int h) {
+    if (closed || w <= 0 || h <= 0 || (w == width && h == height)) return;
+    width = w;
+    height = h;
+    // Since Android 12L the compositor fits and centers the captured display on the surface.
+    // Keeping that surface alive also keeps Samsung's frame producer attached across rotations.
+    boolean centered = Build.VERSION.SDK_INT >= 32;
+    int longSide = Math.max(w, h);
+    double scale = Math.min(1d, Math.sqrt((double) maxPixels / ((long) w * h)));
+    int edge = Math.max(1, Math.min(maxEdge, (int) Math.floor(longSide * scale)));
+    int sw = Math.max(1, (int) Math.round(w * (double) edge / longSide));
+    int sh = Math.max(1, (int) Math.round(h * (double) edge / longSide));
+    int sourceW = centered ? edge : sw, sourceH = centered ? edge : sh;
+    int left = (sourceW - sw) / 2, top = (sourceH - sh) / 2;
+    crop.set(left, top, left + sw, top + sh);
+    Display physical = displays.getDisplay(Display.DEFAULT_DISPLAY);
+    Point bounds = new Point();
+    if (physical != null) physical.getRealSize(bounds);
+    android.util.Log.d(
+        "FoldCapture",
+        "Resize " + w + "x" + h + " after " + images + " images, " + published + " frames");
+    boolean whole = (w == bounds.x && h == bounds.y) || (w == bounds.y && h == bounds.x);
+    recycle();
+    previous = 0;
+    images = 0;
+    published = 0;
+    server.size(w, h, whole);
+    if (reader != null && sourceW == surfaceWidth && sourceH == surfaceHeight) return;
+    ImageReader next = null;
+    try {
+      next = ImageReader.newInstance(sourceW, sourceH, PixelFormat.RGBA_8888, 2);
+      next.setOnImageAvailableListener(this::scheduleFrame, handler);
+      if (virtual == null)
+        virtual =
+            projection.createVirtualDisplay(
+                "Fold Remote",
+                sourceW,
+                sourceH,
+                dpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                next.getSurface(),
+                null,
+                handler);
+      else {
+        virtual.setSurface(null);
+        virtual.resize(sourceW, sourceH, dpi);
+        virtual.setSurface(next.getSurface());
+      }
+    } catch (RuntimeException e) {
+      if (next != null) next.close();
+      stopped.run();
+      return;
+    }
+    if (reader != null) reader.close();
+    reader = next;
+    surfaceWidth = sourceW;
+    surfaceHeight = sourceH;
+  }
+
+  private void scheduleFrame(ImageReader source) {
+    if (closed || source != reader || frameScheduled) return;
+    frameScheduled = true;
+    handler.postAtTime(readLatest, previous + (server.watching() ? MOTION_FRAME_MS : 250));
+  }
+
+  private void image(ImageReader source) {
+    if (closed || source != reader) return;
+    images++;
+    try (Image frame = source.acquireLatestImage()) {
+      if (frame == null) return;
+      long now = SystemClock.uptimeMillis();
+      boolean moving = previous != 0 && now - previous < STILL_FRAME_MS;
+      previous = now;
+      copyContent(frame.getPlanes()[0]);
+      handler.removeCallbacks(sendDetail);
+      if (moving && server.prefersPreview() && Math.max(bitmap.getWidth(), bitmap.getHeight()) > PREVIEW_EDGE) {
+        publish(previewFrame(), PREVIEW_QUALITY);
+      } else {
+        publish(bitmap, moving ? MOTION_QUALITY : DETAIL_QUALITY);
+      }
+      // A static app drawer may produce no more ImageReader events after the last scroll frame.
+      if (moving) handler.postDelayed(sendDetail, STILL_FRAME_MS);
+    } catch (IllegalStateException e) {
+      if (!closed && images <= 3)
+        android.util.Log.w("FoldCapture", "Capture buffer unavailable", e);
+    }
+  }
+
+  private void copyContent(Image.Plane plane) {
+    if (bitmap == null) {
+      bitmap = Bitmap.createBitmap(crop.width(), crop.height(), Bitmap.Config.ARGB_8888);
+    }
+    ByteBuffer pixels = plane.getBuffer();
+    int stride = plane.getRowStride();
+    int first = pixels.position() + crop.top * stride + crop.left * plane.getPixelStride();
+    int bytesPerRow = crop.width() * 4;
+    if (stride == bytesPerRow && bitmap.getRowBytes() == bytesPerRow) {
+      pixels.position(first);
+      bitmap.copyPixelsFromBuffer(pixels);
+      return;
+    }
+    // Pack only the visible rectangle. The square rotation surface and driver padding can be
+    // much larger than the phone screen; the final row need not include any trailing padding.
+    if (packedRows == null) packedRows = ByteBuffer.allocateDirect(bitmap.getByteCount());
+    packedRows.clear();
+    for (int row = 0; row < crop.height(); row++) {
+      int start = first + row * stride;
+      pixels.limit(start + bytesPerRow);
+      pixels.position(start);
+      packedRows.position(row * bitmap.getRowBytes());
+      packedRows.put(pixels);
+    }
+    packedRows.rewind();
+    bitmap.copyPixelsFromBuffer(packedRows);
+  }
+
+  private Bitmap previewFrame() {
+    if (preview == null) {
+      float scale = (float) PREVIEW_EDGE / Math.max(bitmap.getWidth(), bitmap.getHeight());
+      preview = Bitmap.createBitmap(
+          Math.max(1, Math.round(bitmap.getWidth() * scale)),
+          Math.max(1, Math.round(bitmap.getHeight() * scale)), Bitmap.Config.ARGB_8888);
+      previewCanvas = new Canvas(preview);
+      previewBounds.set(0, 0, preview.getWidth(), preview.getHeight());
+    }
+    previewCanvas.drawBitmap(bitmap, null, previewBounds, previewFilter);
+    return preview;
+  }
+
+  private void publish(Bitmap picture, int quality) {
+    compressed.reset();
+    if (!picture.compress(Bitmap.CompressFormat.JPEG, quality, compressed)) return;
+    server.frame(compressed.toByteArray());
+    if (published++ == 0)
+      android.util.Log.d(
+          "FoldCapture", "First frame " + picture.getWidth() + "x" + picture.getHeight());
+  }
+
+  private void recycle() {
+    handler.removeCallbacks(sendDetail);
+    if (preview != null) preview.recycle();
+    if (bitmap != null) bitmap.recycle();
+    preview = null;
+    previewCanvas = null;
+    bitmap = null;
+    packedRows = null;
+  }
+
+  void close() {
+    closed = true;
+    displays.unregisterDisplayListener(this);
+    handler.post(
+        () -> {
+          projection.unregisterCallback(callback);
+          if (virtual != null) virtual.release();
+          if (reader != null) reader.close();
+          recycle();
+          projection.stop();
+          thread.quitSafely();
+        });
+  }
+}

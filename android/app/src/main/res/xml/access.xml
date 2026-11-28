@@ -1,0 +1,6 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/access_description"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:packageNames="com.tailscale.ipn" android:notificationTimeout="150"
+    android:canRetrieveWindowContent="true" android:canPerformGestures="true"/>

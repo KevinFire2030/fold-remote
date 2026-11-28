@@ -1,6 +1,89 @@
-# Fold Remote 1.4
+# Fold Remote 1.5.2
 
-Galaxy S24 Ultra에서 집에 있는 Galaxy Z Fold7의 화면을 보고 터치하는 개인용 원격 제어 앱입니다. 폴드7은 Windows PC에 USB로 연결합니다. S24에서는 Tailscale을 켠 뒤 브라우저 또는 Android 앱으로 접속합니다. [1.4 소스 ZIP 다운로드](https://github.com/KevinFire2030/fold-remote/releases/download/v1.4/fold-remote-1.4-source.zip)
+같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
+
+**v1.5.2 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.5.2/fold-remote-1.5.2.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.5.2/fold-remote-1.5.2-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.5.2)
+
+두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
+
+## 버전별 변경 사항
+
+| 버전 | 변경 사항 |
+| --- | --- |
+| **1.5.2** | 폴드7 커버 화면을 원본 해상도로 전송합니다. 스크롤이 끝나면 고화질 프레임으로 글자와 아이콘을 다시 표시하고, 회전할 때는 이전 방향의 프레임을 정리해 새 화면이 멈추는 문제를 수정했습니다. |
+| **1.5.1** | 재생음 공유 중에는 조작하는 기기에서만 소리가 납니다. 뷰어가 연결을 끊거나 공유를 종료하면 공유 폰의 기존 미디어 음량과 음소거 상태를 복원합니다. |
+| **1.5** | 같은 APK로 두 폰이 공유와 조작 역할을 바꿀 수 있습니다. Tailscale 계정의 기기 목록과 검색, 기기별 접속 허용, 웹 뷰어, 전체 화면 회전과 전용 런처 아이콘을 추가했습니다. |
+| **1.4** | Windows PC에 USB로 연결한 폴드7을 scrcpy로 중계합니다. 웹과 Android WebView에서 화면, 터치, 유튜브 전체 화면 회전, 재생음을 지원합니다. |
+
+## 두 폰 연결하기
+
+1. 두 폰의 공식 Tailscale 앱에서 같은 테일넷에 연결합니다. 계정 로그인은 Tailscale에서 Google을 선택합니다. Fold Remote의 계정 영역을 누르면 공식 앱이 열립니다.
+2. 두 폰에 같은 Fold Remote APK를 설치하고 각각 **목록 가져오기**를 누릅니다. 처음에는 Android 접근성 설정에서 **Fold Remote 기기 목록 및 터치**를 켭니다. 돌아오면 공식 Tailscale 화면에서 계정 이메일, 기기 이름, IPv4 주소를 읽고 목록을 표시합니다.
+3. **공유할 폰**에서 **공유 시작**을 누르고, 화면을 보고 터치하도록 허용할 **상대 기기**를 선택합니다. **화면만** 또는 **화면과 재생음**을 고른 뒤 Android의 **전체 화면 공유**를 승인합니다.
+4. **조작할 폰**에서 목록의 공유 폰을 누릅니다. **화면과 재생음**을 선택한 경우 연결 중에는 조작하는 폰에서만 미디어 소리가 납니다. 연결을 끊거나 공유를 종료하면 공유 폰은 원래 미디어 음량으로 돌아갑니다. 원래 음소거였다면 그 상태를 유지합니다. 전체 화면, 단일 손가락 터치·스와이프, 뒤로, 홈, 최근 앱을 사용할 수 있습니다. 전체 화면에서 공유 폰이 회전하면 뷰어도 회전합니다.
+5. 반대 방향으로 연결할 때는 기존 공유를 종료하고 두 폰의 역할을 바꿉니다. 공유 폰의 **공유 종료** 버튼이나 Android 알림으로 언제든 세션을 종료할 수 있습니다. 새 세션은 Android 승인이 필요합니다. [Android 화면 공유](https://developer.android.com/media/grow/media-projection)
+
+**브라우저로 접속**하려면 공유할 폰에서 브라우저를 사용할 기기를 허용한 뒤 **웹 접속 주소 복사**를 누릅니다. 허용한 기기의 브라우저에서 `http://<공유 폰의 Tailscale IPv4>:9425/`를 엽니다. 화면과 터치 전송은 두 기기의 Tailscale 터널을 이용합니다. 한 번에 한 뷰어가 접속할 수 있습니다.
+
+## 전체 화면 화질
+
+기존 버전은 폴드7 커버 화면을 462×1080으로 줄여 전송해 S24 전체 화면에서 작은 글자가 흐려졌습니다. 1.5.2에서는 원본 1080×2520을 전송하고, 마지막 움직임에서 약 240ms 뒤 같은 화면을 더 높은 JPEG 품질로 다시 보냅니다.
+
+전송이나 디코딩이 밀리면 움직이는 동안만 긴 변을 최대 1600픽셀로 줄입니다. 뷰어가 아직 처리하지 않은 영상 프레임은 두 장까지만 전송하며, 재생음은 별도 대기열을 사용합니다. 정지 화면은 캡처 해상도로 복귀합니다. 일반 기기의 캡처 상한은 긴 변 3200픽셀과 약 460만 픽셀이고, Android 저메모리 기기는 긴 변 1920픽셀과 약 210만 픽셀입니다.
+
+## 기기 목록과 권한
+
+- 목록은 사용자가 가져오기를 누른 동안 공식 Tailscale 앱에 표시된 항목에서 만듭니다. 계정과 주소는 폰의 앱 전용 저장소에 보관합니다. 다른 계정이나 새 기기를 추가한 뒤에는 목록을 다시 가져오세요. 목록 화면에는 마지막으로 가져온 시각이 표시됩니다. 공식 앱의 화면 구조가 변경되거나 기기 검색 필터를 켜면 가져오기가 실패할 수 있습니다. [Tailscale Android 소스](https://github.com/tailscale/tailscale-android)
+- 초록 점은 이 폰 또는 도달 가능 여부 검사에 응답한 기기입니다. 회색 점은 응답을 확인하지 못한 기기입니다. PC도 계정 목록에 나타나며, 화면을 공유하는 기능은 Android APK가 제공합니다.
+- 호스트는 승인된 Tailscale IPv4에만 포트를 열고 허용한 상대의 실제 TCP 주소를 확인합니다. 웹 뷰어의 WebSocket 연결도 같은 출처에서만 받습니다. 잠긴 기기에 대한 원격 터치와 시스템 보안 화면은 Android의 제한을 따릅니다.
+- 재생음은 Android 10 이상에서 앱이 캡처를 허용한 미디어·게임 소리를 전송합니다. Android에서 녹음 권한을 요청하며, 음원은 재생 오디오입니다. 영상 앱의 캡처 정책에 따라 소리가 전달되지 않을 수 있습니다. [Android 재생음 캡처](https://developer.android.com/media/platform/av-capture)
+
+PC에 공유할 폰의 scrcpy 창이 열려 있으면 먼저 닫고 Android 화면 공유를 시작하세요. Galaxy 실기기에서는 회전할 때 scrcpy가 새 캡처 세션을 열어 기존 공유 영상이 멈추는 것을 확인했습니다. 이 경우 scrcpy 창을 닫고 공유를 다시 시작하면 됩니다.
+
+## 실기기 검증
+
+Galaxy S24 Ultra와 Galaxy Z Fold7에서 다음 동작을 확인했습니다.
+
+| 항목 | 확인 결과 |
+| --- | --- |
+| 양방향 접속 | 각 폰을 번갈아 공유하면서 상대 폰에서 화면, 터치, 뒤로 가기가 동작했습니다. 허용한 기기의 Chrome에서도 웹 뷰어로 재접속해 영상 수신을 확인했습니다. |
+| 재생음 | 폴드7에서 유튜브를 재생할 때 S24에서 소리가 나고 폴드7의 미디어 출력은 음소거됐습니다. 연결 종료 후 기존 음량이 복원됐습니다. 반대 방향을 포함한 재생음 전송은 523Hz 테스트음으로도 확인했습니다. |
+| 전체 화면과 회전 | S24가 수신해 디코딩한 폴드7 커버 화면은 세로 1080×2520, 가로 2520×1080이었습니다. 다시 세로로 돌아온 뒤에도 터치와 뒤로 가기가 동작했습니다. |
+| 느린 연결 | 프레임 수신 확인을 230ms 지연시킨 검사에서 움직이는 화면은 686×1600으로 줄었고, 멈춘 화면은 1080×2520으로 복귀했습니다. |
+
+## v1.5.2 소스와 APK 빌드
+
+소스 ZIP을 풀거나 `v1.5.2` 태그를 체크아웃합니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 준비하고 저장소 루트에서 다음 명령을 실행합니다.
+
+```powershell
+Set-Location android
+gradle assembleDebug lintDebug
+```
+
+생성된 APK는 `android/app/build/outputs/apk/debug/app-debug.apk`에 있습니다. 두 폰에 설치한 파일과 v1.5.2 배포 APK의 SHA-256은 `31b427b002b77e57dd2a3274675a138e4e56e279ff2adf17ec354518d9f6c359`입니다.
+
+| 소스 위치 | 역할 |
+| --- | --- |
+| `android/app/src/main/java/kr/local/foldremote/` | `MainActivity`와 `RemoteAccess`가 기기 선택과 터치 입력을, `ViewerActivity`가 Android 뷰어를 담당합니다. |
+| 같은 폴더의 `SharingService`, `DirectServer`, `ProjectionStream` | 화면 공유 세션, 승인된 기기의 HTTP·WebSocket 접속, 화면 캡처와 전송 화질을 관리합니다. |
+| 같은 폴더의 `PlaybackStream`, `HostMediaMute` | 재생음 캡처와 공유 폰의 미디어 음소거·복원을 담당합니다. |
+| `public/direct/`, `public/viewer.js` | APK와 브라우저가 사용하는 웹 뷰어, 화면 표시, 전체 화면과 제스처를 구현합니다. |
+| `android/app/src/main/res/` | 런처 아이콘과 접근성 서비스 설정이 있습니다. |
+
+<details><summary>런처 아이콘 제작 프롬프트</summary>
+
+내장 ImageGen으로 생성한 아이콘은 `android/app/src/main/res/drawable-nodpi/fold_remote_icon.png`에 있습니다.
+
+Square Android launcher icon for Fold Remote. A single bold geometric mark formed by two interlocking outlined phone silhouettes, one with a folding hinge, suggesting two-way remote control. Warm ivory and vivid mint outlines on an edge-to-edge deep indigo background. Strong contrast, generous clear space, all of the mark centered within the middle 58% for Android adaptive masks, legible at 48 pixels. Flat graphic, no lettering, no frame, no watermark.
+
+</details>
+
+## 1.4 USB 중계 방식
+
+이전 버전을 설치하거나 다시 빌드할 때는 v1.4 태그의 소스를 사용합니다. 폴드7은 Windows PC에 USB로 연결하고, S24에서는 Tailscale을 켠 뒤 브라우저 또는 Android 앱으로 접속합니다. [v1.4 소스 ZIP 다운로드](https://github.com/KevinFire2030/fold-remote/releases/download/v1.4/fold-remote-1.4-source.zip)
+
+<details>
+<summary>v1.4 구성, Windows 중계 서버 실행 및 APK 빌드</summary>
 
 ```text
 S24 웹브라우저 / Android WebView
@@ -9,7 +92,7 @@ S24 웹브라우저 / Android WebView
               └─ USB ADB·scrcpy ─ Galaxy Z Fold7
 ```
 
-## 구현한 기능
+### 구현한 기능
 
 | 기능 | 동작 |
 | --- | --- |
@@ -21,7 +104,7 @@ S24 웹브라우저 / Android WebView
 
 중계 서버는 scrcpy의 H.264 영상을 FFmpeg로 JPEG 프레임으로 변환합니다. 캡처 설정은 긴 변 최대 1600픽셀, 최대 30fps입니다. 회전으로 인코더 설정이 바뀌면 영상 변환기만 교체해 음성과 제어 연결을 유지합니다. 실제 화질과 지연은 네트워크 및 PC 부하에 따라 달라집니다.
 
-## Windows 중계 서버 실행
+### Windows 중계 서버 실행
 
 1. PC에 Node.js와 npm, [scrcpy 3.3.4 Windows 배포판](https://github.com/Genymobile/scrcpy/releases/tag/v3.3.4), [FFmpeg](https://ffmpeg.org/download.html), Tailscale을 준비합니다. 중계 코드는 scrcpy **3.3.4**의 프로토콜을 사용합니다. Windows 배포판의 `adb.exe`와 `scrcpy-server`를 같은 폴더에 둡니다.
 2. 개발자 옵션에서 USB 디버깅을 켠 폴드7을 PC에 연결하고, 폴드7에서 이 PC를 승인합니다. PowerShell에서 `C:\scrcpy\adb.exe devices -l`을 실행해 폴드7의 상태가 `device`인지 확인합니다.
@@ -56,7 +139,7 @@ tailscale serve status
 
 6. S24에서 `https://<relayHost>:9443/`을 열고 서버 창에 표시된 키를 입력합니다. 원격 사용 중에는 중계 서버, USB 연결, Tailscale이 켜져 있어야 합니다.
 
-## Android APK 빌드와 설치
+### 1.4 Android APK 빌드와 설치
 
 릴리스 ZIP에는 Android 앱의 전체 소스가 포함됩니다. 위에서 설정한 `relayHost`가 APK의 접속 주소로 들어갑니다. PC에 JDK 17, Gradle 8.7, Android SDK Platform 34 및 Build Tools 34.0.0을 준비하고 `ANDROID_HOME`을 SDK 경로로 설정합니다.
 
@@ -67,13 +150,13 @@ gradle assembleDebug
 
 생성 파일은 저장소 루트 기준 `android/app/build/outputs/apk/debug/app-debug.apk`입니다. 빌드 후 S24 브라우저로 중계 서버의 로그인 화면을 열고 **Android 앱 다운로드**를 누르거나, 해당 APK를 S24에 직접 설치합니다. 최소 지원 버전은 Android 8.0(API 26)입니다. 다른 PC 주소로 빌드하려면 Gradle 속성 `-PfoldRemoteHost=<호스트 이름>`으로 덮어쓸 수 있습니다.
 
-## 사용 중 확인할 점
+### 사용 중 확인할 점
 
 - **S24에서 소리가 작거나 안 들릴 때** 앱의 소리 버튼과 S24 미디어 음량을 확인합니다. PC에서도 S24의 scrcpy 창을 띄우려면 저장소 루트에서 `.\mirror-s24.ps1`을 실행합니다. 이 스크립트는 PC에 S24 화면만 보내고 소리는 S24에서 재생하게 합니다.
 - **접속 키를 바꿀 때** 서버를 종료한 뒤 로컬 `access-key.txt`를 새로 생성하도록 파일을 치우고 서버를 다시 시작합니다. 브라우저나 앱에 기억된 키는 해당 사이트 데이터 또는 앱 데이터를 지우면 삭제됩니다.
 - **화면 및 입력 범위** 단일 포인터 입력을 지원합니다. 잠금 해제는 폴드7의 기존 인증 절차를 사용하며, 보안 화면은 검게 표시될 수 있습니다.
 
-## 소스 위치
+### 소스 위치
 
 | 경로 | 역할 |
 | --- | --- |
@@ -84,3 +167,5 @@ gradle assembleDebug
 | `mirror-s24.ps1` | PC에서 S24 화면을 확인하는 실행 스크립트 |
 
 1.4는 USB로 연결된 S24 Ultra와 Z Fold7에서 확인했습니다. 유튜브 전체 화면 진입 후 두 기기가 가로로 전환됐고, 아래 스와이프 및 S24의 Android 회전 명령으로 세로 복귀를 확인했습니다. 회전 중에도 같은 연결에서 영상과 음성이 전달됐으며 S24 미디어 출력에서 스테레오 신호를 측정했습니다.
+
+</details>
