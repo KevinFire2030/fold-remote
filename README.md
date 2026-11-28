@@ -2,7 +2,7 @@
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**이전 릴리즈 v1.5.2 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.5.2/fold-remote-1.5.2.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.5.2/fold-remote-1.5.2-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.5.2)
+**v1.6 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.6/fold-remote-1.6.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.6/fold-remote-1.6-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.6)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
 
@@ -11,7 +11,7 @@
 | 버전 | 변경 사항 |
 | --- | --- |
 | **1.6** | 손가락을 누른 순간부터 이동하고 뗄 때까지 상대 폰의 한 번의 터치로 전달합니다. 드래그 중 화면을 더 자주 갱신하고, 전체 화면에서는 연결이 느려져도 캡처 해상도를 유지합니다. |
-| **1.5.2** | 폴드7 커버 화면을 원본 해상도로 전송합니다. 스크롤이 끝나면 고화질 프레임으로 글자와 아이콘을 다시 표시하고, 회전할 때는 이전 방향의 프레임을 정리해 새 화면이 멈추는 문제를 수정했습니다. |
+| **1.5.2** | 폴드7 커버 화면을 원본 해상도로 전송합니다. 스크롤이 끝나면 고화질 프레임으로 글자와 아이콘을 다시 표시하고, 회전할 때는 이전 방향의 프레임을 정리해 새 화면이 멈추는 문제를 수정했습니다. [v1.5.2 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.5.2) |
 | **1.5.1** | 재생음 공유 중에는 조작하는 기기에서만 소리가 납니다. 뷰어가 연결을 끊거나 공유를 종료하면 공유 폰의 기존 미디어 음량과 음소거 상태를 복원합니다. |
 | **1.5** | 같은 APK로 두 폰이 공유와 조작 역할을 바꿀 수 있습니다. Tailscale 계정의 기기 목록과 검색, 기기별 접속 허용, 웹 뷰어, 전체 화면 회전과 전용 런처 아이콘을 추가했습니다. |
 | **1.4** | Windows PC에 USB로 연결한 폴드7을 scrcpy로 중계합니다. 웹과 Android WebView에서 화면, 터치, 유튜브 전체 화면 회전, 재생음을 지원합니다. |
@@ -32,9 +32,15 @@
 
 1.6 전체 화면은 움직이는 동안에도 캡처 해상도를 유지합니다. 전송이나 디코딩이 밀리면 최신 프레임을 우선하고, 뷰어의 수신 확인을 기다리는 영상 프레임을 두 장에서 한 장으로 줄입니다. 일반 창에서는 연결이 느릴 때 움직이는 화면의 긴 변을 최대 1600픽셀로 줄였다가 정지하면 캡처 해상도로 복귀합니다. 재생음은 별도 대기열을 사용합니다. 일반 기기의 캡처 상한은 긴 변 3200픽셀과 약 460만 픽셀이고, Android 저메모리 기기는 긴 변 1920픽셀과 약 210만 픽셀입니다.
 
-## S24에서 측정한 터치 반응
+## v1.6 터치·스크롤 개선
 
-Galaxy S24 Ultra를 조작 기기, Galaxy Z Fold7 커버 화면을 공유 화면으로 사용했습니다. S24 전체 화면에서 같은 위치를 85ms 동안 누르거나 550ms 동안 스와이프하고, 폴드7 테스트 페이지의 변화가 S24에 처음 표시될 때까지 측정했습니다. 표의 값은 각 동작의 중앙값입니다.
+v1.5.2는 손가락을 뗀 뒤 폴드7에서 스와이프 경로를 재생했습니다. v1.6은 S24에서 누르는 즉시 폴드7의 터치를 시작합니다. 손가락이 움직이는 동안 Android의 연속 제스처에 최신 좌표를 전달하고, 손을 떼면 그 자리에서 터치를 끝냅니다. 회전하거나 연결을 끊으면 대기 중인 좌표도 정리합니다. [Android 연속 제스처 API](https://developer.android.com/reference/android/accessibilityservice/GestureDescription.StrokeDescription#continueStroke(android.graphics.Path,long,long,boolean))
+
+전송이 원활할 때는 터치 입력 후 0.5초 동안 캡처 최소 간격을 42ms에서 16ms로 줄입니다. S24 웹 뷰어는 디코딩한 프레임을 캔버스에 직접 표시합니다.
+
+### S24 전체 화면에서 측정한 결과
+
+Galaxy S24 Ultra에서 Tailscale로 Galaxy Z Fold7 커버 화면에 접속했습니다. S24에서 같은 위치를 85ms 동안 누르거나 550ms 동안 스와이프하고, 폴드7 테스트 페이지의 변화가 S24에 처음 보일 때까지 측정했습니다. 표는 각 동작의 중앙값입니다. v1.6은 설치 직후 4회와 연결이 안정된 상태에서 4회를 측정했습니다.
 
 | S24에서 관찰한 변화 | v1.5.2 · 각 4회 | v1.6 · 각 8회 |
 | --- | ---: | ---: |
@@ -42,7 +48,7 @@ Galaxy S24 Ultra를 조작 기기, Galaxy Z Fold7 커버 화면을 공유 화면
 | 첫 손가락 이동부터 스크롤 표시까지 | 710ms | 158ms |
 | 손가락을 뗀 시점과 첫 스크롤 표시의 관계 | 뗀 후 176ms | 떼기 전 375ms |
 
-이 연결의 Tailscale 평균 왕복 지연은 9ms였습니다. 영상 반환 시간을 제외하고 S24의 누름이 폴드7 앱에 도착하기까지는 6회 측정에서 6~14ms가 걸렸습니다. 1.6에서는 Android의 연속 제스처를 사용해 손가락을 댄 상태를 유지하며, 전송 중 새 위치가 들어오면 다음 이동에 최신 좌표를 반영합니다. [Android 연속 제스처 API](https://developer.android.com/reference/android/accessibilityservice/GestureDescription.StrokeDescription#continueStroke(android.graphics.Path,long,long,boolean))
+입력 전달 시간도 따로 측정했습니다. S24에서 누름을 감지한 시점부터 폴드7 앱이 터치를 받을 때까지는 6회 측정에서 **6~14ms**였고, 두 폰 사이의 Tailscale 평균 왕복 지연은 **9ms**였습니다.
 
 ## 기기 목록과 권한
 
@@ -55,19 +61,17 @@ PC에 공유할 폰의 scrcpy 창이 열려 있으면 먼저 닫고 Android 화�
 
 ## 실기기 검증
 
-Galaxy S24 Ultra와 Galaxy Z Fold7에서 다음 동작을 확인했습니다.
-
-| 항목 | 확인 결과 |
+| 검증 버전 | S24 Ultra와 Z Fold7에서 확인한 동작 |
 | --- | --- |
-| 양방향 접속 | 각 폰을 번갈아 공유하면서 상대 폰에서 화면, 터치, 뒤로 가기가 동작했습니다. 허용한 기기의 Chrome에서도 웹 뷰어로 재접속해 영상 수신을 확인했습니다. |
-| 재생음 | 폴드7에서 유튜브를 재생할 때 S24에서 소리가 나고 폴드7의 미디어 출력은 음소거됐습니다. 연결 종료 후 기존 음량이 복원됐습니다. 반대 방향을 포함한 재생음 전송은 523Hz 테스트음으로도 확인했습니다. |
-| 전체 화면과 회전 | S24가 수신해 디코딩한 폴드7 커버 화면은 세로 1080×2520, 가로 2520×1080이었습니다. 다시 세로로 돌아온 뒤에도 터치와 뒤로 가기가 동작했습니다. |
-| 느린 연결 | 1.6 전체 화면에서 프레임 수신 확인을 230ms 지연시켜도 스크롤 중과 멈춘 뒤 모두 1080×2520으로 표시됐습니다. |
-| 실제 조작 | S24의 스와이프로 폴드7 기본 설정 목록을 스크롤하고 **디스플레이** 항목을 탭해 열었습니다. 700ms 길게 누르기, 연속 탭 4회, 누르는 도중 연결을 끊은 뒤 다시 접속하는 동작도 확인했습니다. |
+| **1.6 · 실제 조작** | S24에서 폴드7 기본 설정 목록을 스크롤하고 **디스플레이** 항목을 탭해 열었습니다. 700ms 길게 누르기와 연속 탭 4회가 전달됐습니다. 누른 채 연결을 끊으면 폴드7의 터치가 종료됐고, S24 전체 화면에서 재접속할 수 있었습니다. |
+| **1.6 · 전체 화면과 회전** | S24가 디코딩한 폴드7 커버 화면은 세로 1080×2520, 가로 2520×1080이었습니다. 가로 화면에서 탭한 뒤 세로 전체 화면으로 복귀했습니다. |
+| **1.6 · 화질** | 프레임 수신 확인을 230ms 늦춰도 스크롤 중과 정지 후 모두 1080×2520을 유지했습니다. 정지된 설정 화면에서 폴드7 원본과 S24가 디코딩한 영상의 같은 1000×1200 영역을 비교한 밝기 PSNR은 57.3dB였습니다. |
+| **1.5 계열 · 양방향 접속과 탐색** | 두 폰의 역할을 바꿔 화면, 터치, 뒤로 가기를 확인했습니다. 허용한 기기의 Chrome에서도 재접속해 영상을 받았습니다. 가로에서 세로로 복귀한 뒤에도 터치와 뒤로 가기가 동작했습니다. |
+| **1.5 계열 · 재생음** | 폴드7 유튜브 재생 시 S24에서 소리가 났고, 폴드7의 기존 음량은 연결 종료 후 복원됐습니다. 양방향 전송은 523Hz 테스트음으로도 확인했습니다. |
 
 ## v1.6 APK 빌드
 
-`v1.6` 브랜치의 소스를 사용합니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 준비하고 저장소 루트에서 다음 명령을 실행합니다.
+이 릴리즈를 빌드하려면 위의 소스 ZIP을 풀거나 `git switch --detach refs/tags/v1.6`으로 릴리즈 커밋을 체크아웃합니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 준비하고 저장소 루트에서 다음 명령을 실행합니다.
 
 ```powershell
 Set-Location android
@@ -76,9 +80,11 @@ gradle assembleDebug lintDebug
 
 생성된 APK는 `android/app/build/outputs/apk/debug/app-debug.apk`에 있습니다. 같은 APK로 두 폰을 업데이트하면 공유 폰에서 v1.6 웹 뷰어도 함께 제공합니다.
 
+배포 APK는 `kr.local.foldremote` 버전 1.6(`versionCode 9`)입니다. S24와 폴드7에 설치해 검증한 APK의 SHA-256은 `4360a6ded4f73302ac355f8ba34940c97bd99879ac599744eb02ecc2ddbdf7d2`입니다.
+
 | 소스 위치 | 역할 |
 | --- | --- |
-| `android/app/src/main/java/kr/local/foldremote/` | `MainActivity`와 `RemoteAccess`가 기기 선택과 터치 입력을, `ViewerActivity`가 Android 뷰어를 담당합니다. |
+| `android/app/src/main/java/kr/local/foldremote/` | `MainActivity`가 기기 선택을, `RemoteAccess`와 `LiveTouch`가 원격 터치 전달을, `ViewerActivity`가 Android 뷰어를 담당합니다. |
 | 같은 폴더의 `SharingService`, `DirectServer`, `ProjectionStream` | 화면 공유 세션, 승인된 기기의 HTTP·WebSocket 접속, 화면 캡처와 전송 화질을 관리합니다. |
 | 같은 폴더의 `PlaybackStream`, `HostMediaMute` | 재생음 캡처와 공유 폰의 미디어 음소거·복원을 담당합니다. |
 | `public/direct/`, `public/viewer.js` | APK와 브라우저가 사용하는 웹 뷰어, 화면 표시, 전체 화면과 제스처를 구현합니다. |
