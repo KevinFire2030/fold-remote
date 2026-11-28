@@ -108,7 +108,8 @@ final class LiveTouch {
     path.moveTo(contact.sentX, contact.sentY);
     if (moved) path.lineTo(endX, endY);
     long now = SystemClock.uptimeMillis();
-    long duration = moved ? Math.max(1, Math.min(16, now - contact.sentAt)) : 1;
+    // The received position is already sampled. Apply it without another full display interval.
+    long duration = moved ? Math.max(1, Math.min(4, now - contact.sentAt)) : 1;
     contact.stroke = first
         ? new StrokeDescription(path, 0, duration, true)
         : contact.stroke.continueStroke(path, 0, duration, !finish);

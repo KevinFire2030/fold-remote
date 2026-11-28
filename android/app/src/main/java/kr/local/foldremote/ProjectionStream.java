@@ -20,9 +20,10 @@ import android.os.SystemClock;
 import android.view.Display;
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
+import java.util.concurrent.CompletionException;
 
 final class ProjectionStream implements DisplayManager.DisplayListener {
-  private static final int TOUCH_FRAME_MS = 16, MOTION_FRAME_MS = 42, STILL_FRAME_MS = 240;
+  private static final int TILE_TOUCH_MS = 8, TOUCH_FRAME_MS = 16, MOTION_FRAME_MS = 42, STILL_FRAME_MS = 240;
   private static final int PREVIEW_EDGE = 1600;
   private static final int DETAIL_QUALITY = 96, MOTION_QUALITY = 90, PREVIEW_QUALITY = 84;
   private final DisplayManager displays;
@@ -33,6 +34,8 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private final Runnable stopped;
   private final int dpi;
   private final int maxEdge, maxPixels;
+  private boolean tilesEnabled, lastWasTiled;
+  private TileEncoder tiles;
   private final ByteArrayOutputStream compressed = new ByteArrayOutputStream(160000);
   private VirtualDisplay virtual;
   private ImageReader reader;
@@ -47,15 +50,9 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private int images, published;
   private boolean frameScheduled;
   private volatile boolean closed;
-  private final Runnable readLatest =
-      () -> {
-        frameScheduled = false;
-        if (reader != null) image(reader);
-      };
-  private final Runnable sendDetail =
-      () -> {
-        if (!closed && bitmap != null) publish(bitmap, DETAIL_QUALITY);
-      };
+  private final Runnable readLatest = this::readQueuedImage;
+  private final Runnable resumeCapture = this::resumeRead;
+  private final Runnable sendDetail = () -> refreshImage(false);
   private final MediaProjection.Callback callback =
       new MediaProjection.Callback() {
         @Override
@@ -79,11 +76,22 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
     boolean lowMemory = context.getSystemService(ActivityManager.class).isLowRamDevice();
     maxEdge = lowMemory ? 1920 : 3200;
     maxPixels = lowMemory ? 2_100_000 : 4_608_000;
+    tilesEnabled = !lowMemory;
     thread.start();
     handler = new Handler(thread.getLooper());
   }
 
   void start() {
+    server.setCaptureCallbacks(() -> handler.post(() -> refreshImage(true)), () -> handler.post(() -> {
+      if (lastWasTiled && !tiles.last().detail) {
+        handler.removeCallbacks(sendDetail);
+        handler.postDelayed(sendDetail, STILL_FRAME_MS);
+      }
+      if (lastWasTiled && frameScheduled) {
+        handler.removeCallbacks(readLatest);
+        readQueuedImage();
+      }
+    }));
     projection.registerCallback(callback, handler);
     displays.registerDisplayListener(this, handler);
     handler.post(this::readDisplay);
@@ -170,8 +178,20 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private void scheduleFrame(ImageReader source) {
     if (closed || source != reader || frameScheduled) return;
     frameScheduled = true;
-    int interval = server.watching() ? (server.interacting() ? TOUCH_FRAME_MS : MOTION_FRAME_MS) : 250;
+    int interval = server.watching() ? MOTION_FRAME_MS : 250;
+    if (server.interacting()) interval = lastWasTiled ? TILE_TOUCH_MS : TOUCH_FRAME_MS;
     handler.postAtTime(readLatest, previous + interval);
+  }
+
+  private void resumeRead() {
+    handler.post(readLatest);
+  }
+
+  private void readQueuedImage() {
+    if (closed) return;
+    if (lastWasTiled && server.deferTileCapture(resumeCapture)) return;
+    frameScheduled = false;
+    if (reader != null) image(reader);
   }
 
   private void image(ImageReader source) {
@@ -182,25 +202,67 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
       long now = SystemClock.uptimeMillis();
       boolean moving = previous != 0 && now - previous < STILL_FRAME_MS;
       previous = now;
-      copyContent(frame.getPlanes()[0]);
       handler.removeCallbacks(sendDetail);
-      if (moving && server.prefersPreview() && Math.max(bitmap.getWidth(), bitmap.getHeight()) > PREVIEW_EDGE) {
-        publish(previewFrame(), PREVIEW_QUALITY);
-      } else {
-        publish(bitmap, moving ? MOTION_QUALITY : DETAIL_QUALITY);
+      Image.Plane plane = frame.getPlanes()[0];
+      int quality = moving ? MOTION_QUALITY : DETAIL_QUALITY;
+      lastWasTiled = false;
+      // Two RGBA references, the compressor bitmap and a packed patch can coexist per tile.
+      long tileBytes = 16L * crop.width() * crop.height();
+      if (tilesEnabled && tileBytes <= Runtime.getRuntime().maxMemory() / 2
+          && server.wantsTiles() && plane.getPixelStride() == 4) {
+        try {
+          if (tiles == null) tiles = new TileEncoder(crop.width(), crop.height());
+          server.tiles(tiles.capture(plane, crop, quality, server.canBuildOn(tiles.last()), server.displayEpoch()));
+          lastWasTiled = true;
+          if (bitmap != null) releaseBitmaps();
+        } catch (CompletionException | IllegalStateException e) {
+          android.util.Log.w("FoldCapture", "Switching to full frames", e);
+          tilesEnabled = false;
+        }
+      }
+      if (!lastWasTiled) {
+        if (tiles != null) { tiles.close(); tiles = null; }
+        copyContent(plane);
+        if (moving && server.prefersPreview() && Math.max(bitmap.getWidth(), bitmap.getHeight()) > PREVIEW_EDGE)
+          publish(previewFrame(), PREVIEW_QUALITY);
+        else publish(bitmap, quality);
       }
       // A static app drawer may produce no more ImageReader events after the last scroll frame.
-      if (moving) handler.postDelayed(sendDetail, STILL_FRAME_MS);
+      if (lastWasTiled ? !tiles.last().detail : moving) handler.postDelayed(sendDetail, STILL_FRAME_MS);
     } catch (IllegalStateException e) {
       if (!closed && images <= 3)
         android.util.Log.w("FoldCapture", "Capture buffer unavailable", e);
     }
   }
 
-  private void copyContent(Image.Plane plane) {
-    if (bitmap == null) {
-      bitmap = Bitmap.createBitmap(crop.width(), crop.height(), Bitmap.Config.ARGB_8888);
+  private void refreshImage(boolean force) {
+    if (closed) return;
+    if (lastWasTiled) {
+      if (tilesEnabled && server.wantsTiles()) {
+        try {
+          if (force) server.tiles(tiles.keyframe(DETAIL_QUALITY, server.displayEpoch()));
+          else if (!tiles.last().detail) {
+            if (server.canRefine(tiles.last())) server.tiles(tiles.refineOne(DETAIL_QUALITY, server.displayEpoch()));
+            if (!tiles.last().detail) handler.postDelayed(sendDetail, 32);
+          }
+          return;
+        } catch (CompletionException | IllegalStateException e) {
+          tilesEnabled = false;
+        }
+      }
+      ensureBitmap();
+      tiles.copyTo(bitmap);
     }
+    if (bitmap != null) publish(bitmap, DETAIL_QUALITY);
+  }
+
+  private void ensureBitmap() {
+    if (bitmap == null)
+      bitmap = Bitmap.createBitmap(crop.width(), crop.height(), Bitmap.Config.ARGB_8888);
+  }
+
+  private void copyContent(Image.Plane plane) {
+    ensureBitmap();
     ByteBuffer pixels = plane.getBuffer();
     int stride = plane.getRowStride();
     int first = pixels.position() + crop.top * stride + crop.left * plane.getPixelStride();
@@ -249,6 +311,12 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
 
   private void recycle() {
     handler.removeCallbacks(sendDetail);
+    if (tiles != null) { tiles.close(); tiles = null; }
+    lastWasTiled = false;
+    releaseBitmaps();
+  }
+
+  private void releaseBitmaps() {
     if (preview != null) preview.recycle();
     if (bitmap != null) bitmap.recycle();
     preview = null;

@@ -34,14 +34,17 @@ final class DirectServer extends NanoWSD {
   private AudioState audioState = AudioState.OFF;
   private boolean closed;
   private volatile long interactiveUntil;
+  private Runnable refreshImage, touchStarted, deferredCapture;
 
   private static final class Frame {
     final byte[] jpeg;
+    final TileEncoder.Snapshot tiles;
     final int epoch;
     final boolean fullSize;
 
-    Frame(byte[] jpeg, int epoch, boolean fullSize) {
+    Frame(byte[] jpeg, TileEncoder.Snapshot tiles, int epoch, boolean fullSize) {
       this.jpeg = jpeg;
+      this.tiles = tiles;
       this.epoch = epoch;
       this.fullSize = fullSize;
     }
@@ -95,7 +98,9 @@ final class DirectServer extends NanoWSD {
         type = "text/html; charset=utf-8";
         break;
       case "/direct.js":
-        file = "direct/direct.js";
+      case "/frames.js":
+      case "/stream-worker.js":
+        file = "direct" + req.getUri();
         type = "text/javascript; charset=utf-8";
         break;
       case "/viewer.js":
@@ -118,7 +123,7 @@ final class DirectServer extends NanoWSD {
       response.addHeader("X-Content-Type-Options", "nosniff");
       response.addHeader(
           "Content-Security-Policy",
-          "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:;"
+          "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:;"
               + " connect-src ws://"
               + authority
               + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
@@ -143,15 +148,70 @@ final class DirectServer extends NanoWSD {
       epoch++;
       latest = null;
       audio.clear();
+      wakeCapture();
       queue.notifyAll();
     }
   }
 
   void frame(byte[] jpeg, boolean fullSize) {
     synchronized (queue) {
-      latest = new Frame(jpeg, epoch, fullSize);
+      latest = new Frame(jpeg, null, epoch, fullSize);
       queue.notifyAll();
     }
+  }
+
+  void tiles(TileEncoder.Snapshot tiles) {
+    synchronized (queue) {
+      if (latest != null && latest.tiles == tiles) return;
+      latest = new Frame(null, tiles, epoch, true);
+      queue.notifyAll();
+    }
+  }
+
+  void setCaptureCallbacks(Runnable refresh, Runnable onTouchStart) {
+    synchronized (queue) {
+      refreshImage = refresh;
+      touchStarted = onTouchStart;
+    }
+  }
+
+  boolean canBuildOn(TileEncoder.Snapshot base) {
+    synchronized (queue) {
+      return base != null && client != null && client.sent != null
+          && client.sent.epoch == epoch && client.sent.tiles == base;
+    }
+  }
+
+  boolean canRefine(TileEncoder.Snapshot base) {
+    synchronized (queue) {
+      return canBuildOn(base) && client.sent == latest && client.inFlight.isEmpty();
+    }
+  }
+
+  // With a patch waiting to be sent, leave the newest image in the ImageReader.
+  // The writer wakes capture as soon as that patch becomes the new reference.
+  boolean deferTileCapture(Runnable resume) {
+    synchronized (queue) {
+      if (!wantsTiles() || latest == null || latest.tiles == null || client.sent == latest) return false;
+      deferredCapture = resume;
+      return true;
+    }
+  }
+
+  private void wakeCapture() {
+    if (deferredCapture != null) {
+      deferredCapture.run();
+      deferredCapture = null;
+    }
+  }
+
+  int displayEpoch() {
+    synchronized (queue) { return epoch; }
+  }
+
+  boolean wantsTiles() {
+    Session viewer = client;
+    return viewer != null && viewer.acceptsTiles && viewer.fullscreen;
   }
 
   void audioAvailable(boolean value) {
@@ -190,7 +250,8 @@ final class DirectServer extends NanoWSD {
   boolean interacting() {
     long now = SystemClock.uptimeMillis();
     Session viewer = client;
-    return viewer != null && now < interactiveUntil && now >= viewer.previewUntil;
+    return viewer != null && now < interactiveUntil
+        && ((viewer.fullscreen && viewer.acceptsTiles) || now >= viewer.previewUntil);
   }
 
   boolean prefersPreview() {
@@ -202,6 +263,9 @@ final class DirectServer extends NanoWSD {
     synchronized (queue) {
       if (closed) return;
       closed = true;
+      refreshImage = null;
+      touchStarted = null;
+      wakeCapture();
       if (client != null) RemoteAccess.resetTouch();
       client = null;
       updateAudio();
@@ -216,14 +280,29 @@ final class DirectServer extends NanoWSD {
     private final ArrayDeque<Long> inFlight = new ArrayDeque<>(MAX_IN_FLIGHT);
     private volatile long previewUntil;
     private volatile boolean fullscreen;
+    private volatile boolean acceptsTiles;
+    private Frame sent;
 
     Session(IHTTPSession req) {
       super(req);
       List<String> ack = req.getParameters().get("frameAck");
       frameAcks = ack != null && ack.contains("1");
+      List<String> tiles = req.getParameters().get("tiles");
+      acceptsTiles = frameAcks && tiles != null && tiles.contains("1");
+      List<String> full = req.getParameters().get("fullscreen");
+      fullscreen = full != null && full.contains("1");
     }
 
-    private boolean hasNextFrame(Frame sent) {
+    private boolean hasNextFrame() {
+      if (latest != null && latest.tiles != null) {
+        boolean hasBase = latest.tiles.base == 0 || (sent != null && sent.epoch == epoch
+            && sent.tiles != null && sent.tiles.id == latest.tiles.base);
+        // An ordered, small input update can follow a frame already on the wire. The viewer
+        // decodes them in order and holds at most one waiting frame.
+        boolean smallUpdate = latest.tiles.base != 0 && latest.tiles.packet().length <= 8192
+            && interacting() && inFlight.size() < MAX_IN_FLIGHT;
+        return acceptsTiles && fullscreen && latest != sent && hasBase && (inFlight.isEmpty() || smallUpdate);
+      }
       int limit = fullscreen && SystemClock.uptimeMillis() < previewUntil ? 1 : MAX_IN_FLIGHT;
       return latest != null && latest.epoch == epoch && latest != sent && (!fullscreen || latest.fullSize)
           && (!frameAcks || inFlight.size() < limit);
@@ -246,6 +325,7 @@ final class DirectServer extends NanoWSD {
         }
         client = this;
         updateAudio();
+        if (refreshImage != null) refreshImage.run();
       }
       Thread writer = new Thread(this::write, "fold-peer-output");
       writer.setDaemon(true);
@@ -253,7 +333,6 @@ final class DirectServer extends NanoWSD {
     }
 
     private void write() {
-      Frame sent = null;
       int sentEpoch = -1;
       AudioState sentAudio = null;
       try {
@@ -264,7 +343,7 @@ final class DirectServer extends NanoWSD {
           synchronized (queue) {
             while (!closed
                 && client == this
-                && !hasNextFrame(sent)
+                && !hasNextFrame()
                 && audio.isEmpty()
                 && sentEpoch == epoch
                 && sentAudio == audioState) queue.wait();
@@ -283,7 +362,8 @@ final class DirectServer extends NanoWSD {
               sentEpoch = epoch;
               sentAudio = audioState;
             }
-            next = hasNextFrame(sent) ? latest : null;
+            next = hasNextFrame() ? latest : null;
+            if (next != null) { sent = next; wakeCapture(); }
             if (next != null && frameAcks) inFlight.addLast(SystemClock.uptimeMillis());
             pcm = audio.pollFirst();
           }
@@ -291,9 +371,8 @@ final class DirectServer extends NanoWSD {
           if (pcm != null) send(pcm);
           if (next != null) {
             long started = SystemClock.uptimeMillis();
-            send(next.jpeg);
+            send(next.tiles != null ? next.tiles.packet() : next.jpeg);
             if (!frameAcks) noteDelivery(started);
-            sent = next;
           }
         }
       } catch (IOException | JSONException e) {
@@ -314,6 +393,7 @@ final class DirectServer extends NanoWSD {
           RemoteAccess.resetTouch();
           interactiveUntil = 0;
           client = null;
+          wakeCapture();
           updateAudio();
         }
       }
@@ -344,13 +424,25 @@ final class DirectServer extends NanoWSD {
         synchronized (queue) {
           if (client != this || closed) return;
           if ("fullscreen".equals(type)) {
-            fullscreen = cmd.optBoolean("active");
+            boolean active = cmd.optBoolean("active");
+            if (fullscreen != active) {
+              fullscreen = active;
+              wakeCapture();
+              if (refreshImage != null) refreshImage.run();
+            }
             queue.notifyAll();
             return;
           }
           if ("frame-ready".equals(type)) {
             if (!inFlight.isEmpty()) {
               noteDelivery(inFlight.removeFirst());
+              boolean refresh = cmd.optBoolean("keyframe");
+              if (refresh) sent = null;
+              if (cmd.optBoolean("disableTiles") && acceptsTiles) {
+                acceptsTiles = false;
+                refresh = true;
+              }
+              if (refresh) { wakeCapture(); if (refreshImage != null) refreshImage.run(); }
               queue.notifyAll();
             }
             return;
@@ -390,6 +482,7 @@ final class DirectServer extends NanoWSD {
       if ("down".equals(action) || "move".equals(action) || "up".equals(action))
         interactiveUntil = SystemClock.uptimeMillis() + 500;
       RemoteAccess.touch(action, px, py);
+      if ("down".equals(action) && fullscreen && acceptsTiles && touchStarted != null) touchStarted.run();
     }
   }
 }

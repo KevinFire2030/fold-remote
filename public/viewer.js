@@ -1,6 +1,6 @@
 function createFoldViewer(send, unlockAudio, status) {
   const viewer = document.querySelector('#viewer');
-  const image = document.querySelector('#screen');
+  const screenArea = viewer.querySelector('.screen');
   const button = document.querySelector('#fullscreen');
   const viewport = matchMedia('(orientation: landscape)');
   const handheld = matchMedia('(pointer: coarse)');
@@ -38,7 +38,7 @@ function createFoldViewer(send, unlockAudio, status) {
     }
   }
   function point(event) {
-    const rect = image.getBoundingClientRect();
+    const rect = viewer.querySelector('#screen').getBoundingClientRect();
     const clamp = n => Math.min(1, Math.max(0, n));
     let x = clamp((event.clientX - rect.left) / rect.width);
     let y = clamp((event.clientY - rect.top) / rect.height);
@@ -49,26 +49,26 @@ function createFoldViewer(send, unlockAudio, status) {
   function touch(action, position) {
     send({type:'touch', action, epoch:display?.epoch, ...position});
   }
-  image.onpointerdown = event => {
-    if (gesture) return;
+  screenArea.onpointerdown = event => {
+    if (gesture || event.target.id !== 'screen') return;
     event.preventDefault();
-    unlockAudio();
     const start = point(event);
     gesture = {id:event.pointerId, start, last:start};
-    image.setPointerCapture(event.pointerId);
+    event.target.setPointerCapture(event.pointerId);
     touch('down', start);
+    unlockAudio();
   };
-  image.onpointermove = event => {
+  screenArea.onpointermove = event => {
     if (gesture?.id !== event.pointerId) return;
     gesture.last = point(event);
     touch('move', gesture.last);
   };
-  image.onpointercancel = event => {
+  screenArea.onpointercancel = event => {
     if (gesture?.id !== event.pointerId) return;
     touch('cancel', point(event));
     gesture = null;
   };
-  image.onpointerup = event => {
+  screenArea.onpointerup = event => {
     if (gesture?.id !== event.pointerId) return;
     const start = gesture.start;
     const end = point(event);
