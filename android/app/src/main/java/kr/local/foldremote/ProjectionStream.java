@@ -1,7 +1,9 @@
 package kr.local.foldremote;
 
 import android.app.ActivityManager;
+import android.content.ComponentCallbacks;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -18,6 +20,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.SystemClock;
 import android.view.Display;
+import android.view.WindowManager;
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
 import java.util.concurrent.CompletionException;
@@ -27,6 +30,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private static final int PREVIEW_EDGE = 1600;
   private static final int DETAIL_QUALITY = 96, MOTION_QUALITY = 90, PREVIEW_QUALITY = 84;
   private final DisplayManager displays;
+  private final Context displayWindow;
   private final DirectServer server;
   private final MediaProjection projection;
   private final HandlerThread thread = new HandlerThread("fold-screen");
@@ -46,6 +50,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private ByteBuffer packedRows;
   private int surfaceWidth, surfaceHeight;
   private int width, height;
+  private boolean captureSizeReported, fullDisplay;
   private long previous;
   private int images, published;
   private boolean frameScheduled;
@@ -53,6 +58,13 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private final Runnable readLatest = this::readQueuedImage;
   private final Runnable resumeCapture = this::resumeRead;
   private final Runnable sendDetail = () -> refreshImage(false);
+  private final ComponentCallbacks displayConfiguration = new ComponentCallbacks() {
+    @Override public void onConfigurationChanged(Configuration config) {
+      handler.post(ProjectionStream.this::readDisplay);
+    }
+
+    @Override public void onLowMemory() {}
+  };
   private final MediaProjection.Callback callback =
       new MediaProjection.Callback() {
         @Override
@@ -62,7 +74,9 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
 
         @Override
         public void onCapturedContentResize(int w, int h) {
-          resize(w, h);
+          if (w <= 0 || h <= 0) return;
+          captureSizeReported = true;
+          resize(w, h, displayBounds());
         }
       };
 
@@ -72,6 +86,10 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
     this.server = server;
     this.stopped = stopped;
     displays = context.getSystemService(DisplayManager.class);
+    Display screen = displays.getDisplay(Display.DEFAULT_DISPLAY);
+    displayWindow = Build.VERSION.SDK_INT >= 30 && screen != null
+        ? context.createDisplayContext(screen).createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION, null)
+        : null;
     dpi = context.getResources().getConfiguration().densityDpi;
     boolean lowMemory = context.getSystemService(ActivityManager.class).isLowRamDevice();
     maxEdge = lowMemory ? 1920 : 3200;
@@ -94,15 +112,27 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
     }));
     projection.registerCallback(callback, handler);
     displays.registerDisplayListener(this, handler);
+    if (displayWindow != null) displayWindow.registerComponentCallbacks(displayConfiguration);
     handler.post(this::readDisplay);
   }
 
-  private void readDisplay() {
+  private Rect displayBounds() {
+    if (Build.VERSION.SDK_INT >= 30 && displayWindow != null) {
+      return displayWindow.getSystemService(WindowManager.class).getMaximumWindowMetrics().getBounds();
+    }
     Display screen = displays.getDisplay(Display.DEFAULT_DISPLAY);
-    if (screen == null) return;
     Point size = new Point();
-    screen.getRealSize(size);
-    resize(size.x, size.y);
+    if (screen != null) screen.getRealSize(size);
+    return new Rect(0, 0, size.x, size.y);
+  }
+
+  private void readDisplay() {
+    if (closed) return;
+    Rect bounds = displayBounds();
+    // The screen configuration and the captured region can arrive in either order.
+    // On Android 14+ only MediaProjection knows the dimensions of the selected region.
+    if (Build.VERSION.SDK_INT >= 34 && captureSizeReported) resize(width, height, bounds);
+    else resize(bounds.width(), bounds.height(), bounds);
   }
 
   @Override
@@ -113,13 +143,24 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
 
   @Override
   public void onDisplayChanged(int id) {
-    if (id == Display.DEFAULT_DISPLAY && Build.VERSION.SDK_INT < 34) readDisplay();
+    if (id == Display.DEFAULT_DISPLAY) readDisplay();
   }
 
-  private void resize(int w, int h) {
-    if (closed || w <= 0 || h <= 0 || (w == width && h == height)) return;
+  private void resize(int w, int h, Rect bounds) {
+    if (closed || w <= 0 || h <= 0) return;
+    boolean whole = (Build.VERSION.SDK_INT < 34 || captureSizeReported)
+        && w == bounds.width() && h == bounds.height();
+    if (w == width && h == height) {
+      if (whole != fullDisplay) {
+        fullDisplay = whole;
+        server.size(w, h, whole);
+        refreshImage(true); // The new input epoch needs a baseline even on a static screen.
+      }
+      return;
+    }
     width = w;
     height = h;
+    fullDisplay = whole;
     // Since Android 12L the compositor fits and centers the captured display on the surface.
     // Keeping that surface alive also keeps Samsung's frame producer attached across rotations.
     boolean centered = Build.VERSION.SDK_INT >= 32;
@@ -131,13 +172,10 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
     int sourceW = centered ? edge : sw, sourceH = centered ? edge : sh;
     int left = (sourceW - sw) / 2, top = (sourceH - sh) / 2;
     crop.set(left, top, left + sw, top + sh);
-    Display physical = displays.getDisplay(Display.DEFAULT_DISPLAY);
-    Point bounds = new Point();
-    if (physical != null) physical.getRealSize(bounds);
     android.util.Log.d(
         "FoldCapture",
-        "Resize " + w + "x" + h + " after " + images + " images, " + published + " frames");
-    boolean whole = (w == bounds.x && h == bounds.y) || (w == bounds.y && h == bounds.x);
+        "Resize " + w + "x" + h + ", display " + bounds.width() + "x" + bounds.height()
+            + " after " + images + " images, " + published + " frames");
     recycle();
     previous = 0;
     images = 0;
@@ -327,6 +365,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
 
   void close() {
     closed = true;
+    if (displayWindow != null) displayWindow.unregisterComponentCallbacks(displayConfiguration);
     displays.unregisterDisplayListener(this);
     handler.post(
         () -> {

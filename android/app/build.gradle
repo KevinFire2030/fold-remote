@@ -7,8 +7,8 @@ android {
         applicationId 'kr.local.foldremote'
         minSdk 26
         targetSdk 34
-        versionCode 10
-        versionName '1.7'
+        versionCode 11
+        versionName '1.9'
     }
     sourceSets.main.assets.srcDirs += '../../public'
 }
