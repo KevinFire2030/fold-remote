@@ -33,7 +33,7 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 @media print{main{max-width:none;padding:0}.directory,.files{display:none}.bubble{border:1px solid #dce6f1}pre{white-space:pre-wrap}.turn{break-inside:auto}}
 </style>
 </head>
-<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:61:432" data-sealed="60">
+<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:61:433" data-sealed="61">
 <header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 61개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-2">안보여 -&gt; 다시 실행</a></li>
 <li><a href="#turn-3">scrcpy -&gt; 실행해줘</a></li>
@@ -864,7 +864,11 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 </section>
 <section class="turn" id="turn-61"><time class="when" datetime="2026-11-29T20:55:46+09:00">2026년 11월 29일 오후 8:55</time>
 <article class="user" aria-label="사용자"><div class="bubble"><p>v2.1 -&gt; 앱 실행·전경 확인 개선 내용이랑 S24 재시험 결과(38개 확인, Knox Teams 미확인)를 README.md에 정리 -&gt; 깃허브 v2.1 브랜치에 푸쉬 -&gt; v2.1 릴리즈에 검증한 APK랑 소스 ZIP, 개선 전후 HTML 보고서 올려줘</p></div></article>
-<details class="work"><summary>진행 기록</summary><ol><li><time class="time">20:55</time><p>README에 S24의 39개 앱 재시험 결과와 전경 확인 기준을 정리하겠습니다. GitHub에 v2.1 브랜치와 릴리즈를 올린 뒤, 공개된 APK·소스 ZIP·HTML 보고서를 다시 내려받아 로컬 파일과 대조하겠습니다.</p></li><li><time class="time">20:58</time><p>README와 HTML의 수치를 실기기 기록과 대조했습니다. 39개 모두 Android에 실행 요청이 전달됐고, Knox Teams만 후속 조회에서 전경을 확인하지 못했습니다. 배포할 APK의 SHA-256도 S24에 설치했던 파일과 일치합니다.</p></li></ol></details>
+<details class="work"><summary>6분 55초 작업함</summary><ol><li><time class="time">20:55</time><p>README에 S24의 39개 앱 재시험 결과와 전경 확인 기준을 정리하겠습니다. GitHub에 v2.1 브랜치와 릴리즈를 올린 뒤, 공개된 APK·소스 ZIP·HTML 보고서를 다시 내려받아 로컬 파일과 대조하겠습니다.</p></li><li><time class="time">20:58</time><p>README와 HTML의 수치를 실기기 기록과 대조했습니다. 39개 모두 Android에 실행 요청이 전달됐고, Knox Teams만 후속 조회에서 전경을 확인하지 못했습니다. 배포할 APK의 SHA-256도 S24에 설치했던 파일과 일치합니다.</p></li></ol></details>
+<article class="reply" aria-label="Codex"><p><strong>Fold Remote v2.1을 GitHub에 배포했습니다.</strong> 앱 실행·전경 확인 개선 내용과 S24 재시험 결과를 README에 정리해 <code>v2.1</code> 브랜치에 푸시했습니다. 릴리즈 태그는 커밋 <code>937c2c7</code>을 가리킵니다. <a href="https://github.com/KevinFire2030/fold-remote/blob/v2.1/README.md">v2.1 README</a> · <a href="https://github.com/KevinFire2030/fold-remote/releases/tag/v2.1">릴리즈 페이지</a></p>
+<p>S24에서 v2.0이 거절했던 <strong>39개 앱 모두 Android에 실행 요청이 전달됐고, 38개는 후속 조회에서도 실제 전경을 확인했습니다.</strong> Knox Teams는 다시 실행한 뒤 약 14초 동안 12회 조회했지만 전경을 확인할 수 없었습니다.</p>
+<p><a href="https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/fold-remote-2.1.apk">검증한 Android APK</a> · <a href="https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/fold-remote-2.1-source.zip">소스 ZIP</a> · <a href="https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/claude-s24-v2.0-v2.1-39-apps.html">앱별 개선 전후 HTML 보고서</a></p>
+<p>세 파일 모두 공개 링크에서 다시 내려받아 SHA-256을 대조했습니다. 배포된 APK는 S24에 설치해 검증한 파일과 일치합니다.</p></article>
 <details class="files"><summary>README.md 수정됨<span class="totals"><span class="plus">+19</span> <span class="minus">−3</span></span></summary><ul><li>README.md <span class="plus">+19</span> <span class="minus">−3</span></li></ul></details>
 </section>
 <details class="plain"><summary>전체 대화 원문</summary><pre>2026년 11월 23일 오전 9:53
@@ -2669,5 +2673,14 @@ Codex · 진행
 README에 S24의 39개 앱 재시험 결과와 전경 확인 기준을 정리하겠습니다. GitHub에 v2.1 브랜치와 릴리즈를 올린 뒤, 공개된 APK·소스 ZIP·HTML 보고서를 다시 내려받아 로컬 파일과 대조하겠습니다.
 
 Codex · 진행
-README와 HTML의 수치를 실기기 기록과 대조했습니다. 39개 모두 Android에 실행 요청이 전달됐고, Knox Teams만 후속 조회에서 전경을 확인하지 못했습니다. 배포할 APK의 SHA-256도 S24에 설치했던 파일과 일치합니다.</pre></details>
+README와 HTML의 수치를 실기기 기록과 대조했습니다. 39개 모두 Android에 실행 요청이 전달됐고, Knox Teams만 후속 조회에서 전경을 확인하지 못했습니다. 배포할 APK의 SHA-256도 S24에 설치했던 파일과 일치합니다.
+
+Codex
+**Fold Remote v2.1을 GitHub에 배포했습니다.** 앱 실행·전경 확인 개선 내용과 S24 재시험 결과를 README에 정리해 `v2.1` 브랜치에 푸시했습니다. 릴리즈 태그는 커밋 `937c2c7`을 가리킵니다. [v2.1 README](https://github.com/KevinFire2030/fold-remote/blob/v2.1/README.md) · [릴리즈 페이지](https://github.com/KevinFire2030/fold-remote/releases/tag/v2.1)
+
+S24에서 v2.0이 거절했던 **39개 앱 모두 Android에 실행 요청이 전달됐고, 38개는 후속 조회에서도 실제 전경을 확인했습니다.** Knox Teams는 다시 실행한 뒤 약 14초 동안 12회 조회했지만 전경을 확인할 수 없었습니다.
+
+[검증한 Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/fold-remote-2.1.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/fold-remote-2.1-source.zip) · [앱별 개선 전후 HTML 보고서](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/claude-s24-v2.0-v2.1-39-apps.html)
+
+세 파일 모두 공개 링크에서 다시 내려받아 SHA-256을 대조했습니다. 배포된 APK는 S24에 설치해 검증한 파일과 일치합니다.</pre></details>
 </main></body></html>
