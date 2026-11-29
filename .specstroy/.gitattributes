@@ -1,3 +1,4 @@
-history.html text eol=lf -diff -whitespace linguist-generated
+history.html text eol=lf linguist-generated
+specstory_*v*.html text eol=lf -diff -whitespace linguist-generated
 *.py text eol=lf
 *.html.in text eol=lf

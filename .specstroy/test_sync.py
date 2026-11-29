@@ -8,8 +8,10 @@ import tempfile
 import time
 import unittest
 import uuid
+from datetime import date
 
-from archive import HERE, markdown, render
+from archive import HERE, checkpoint, markdown, render, snapshot_parts
+from versions import DIRECTORY, FILENAME, plan
 
 THREAD = "00000000-1111-4222-8333-444444444444"
 PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jLwAAAABJRU5ErkJggg=="
@@ -81,6 +83,54 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 render(log, "another-session", "테스트")
 
+    def test_legacy_copy_frozen_and_only_new_material_appended(self):
+        day = date(2026, 11, 29)
+        with tempfile.TemporaryDirectory() as wd:
+            log = Path(wd) / "chat.jsonl"
+            record(log, "session_meta", {"id": THREAD})
+            begin(log, "one", "첫 요청")
+            end(log, "one", "보관할 답변")
+            old = render(log, THREAD, "기록")[0].replace(b' data-sealed="1"', b"")
+            files = {DIRECTORY: old}
+            older = ".specstroy/specstory_20261129v1.8.html"
+            newer = ".specstroy/specstory_20261129v1.9.html"
+            delta, edition, _ = plan(files, files.__getitem__, "refs/heads/v1.8", requested="v1.9", today=day)
+            self.assertEqual(edition.path, newer)
+            self.assertEqual(delta[older], old)
+            self.assertEqual(delta[newer], old)
+            files.update(delta)
+            for filename in (older, newer):
+                self.assertIn(Path(filename).name.encode(), files[DIRECTORY])
+            begin(log, "two", "다음 요청")
+            end(log, "two", "새 답변")
+            later = date(2026, 12, 4)
+            def append(previous):
+                return render(log, THREAD, "기록", previous=previous)
+            delta, active, _ = plan(files, files.__getitem__, "v1.8", render=append, today=later)
+            self.assertEqual(set(delta), {newer})
+            self.assertEqual(active.path, newer)
+            files.update(delta)
+            old_toc, old_turns, old_text = snapshot_parts(old)
+            toc, turns, text = snapshot_parts(files[newer])
+            self.assertEqual(toc[:1], old_toc)
+            self.assertEqual(turns[:1], old_turns)
+            self.assertTrue(text.startswith(old_text + "\n\n"))
+            self.assertEqual(len(turns), 2)
+            self.assertEqual(files[older], old)
+            self.assertFalse(plan(files, files.__getitem__, "v1.9", render=append, today=later)[0])
+            self.assertFalse(plan(files, files.__getitem__, "v1.8", requested="v1.9", today=later)[0])
+            with self.assertRaisesRegex(ValueError, "precedes"):
+                plan(files, files.__getitem__, "v1.8", requested="v1.8", today=later)
+            # The first message, counts and timestamps alone cannot detect an edited middle entry.
+            lines = [json.loads(s) for s in log.read_text(encoding="utf-8").splitlines()]
+            for row in lines:
+                for part in row["payload"].get("item", {}).get("content", []):
+                    if part.get("text") == "보관할 답변":
+                        part["text"] = "다른 답변"
+            log.write_text("\n".join(json.dumps(row) for row in lines) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "replace"):
+                append(files[newer])
+
 
 class PushTests(unittest.TestCase):
     def setUp(self):
@@ -97,7 +147,7 @@ class PushTests(unittest.TestCase):
         git(self.repo, "remote", "add", "origin", str(self.remote))
         target = self.repo / ".specstroy"
         target.mkdir()
-        for name in ("archive.py", "sync.py", "template.html.in", ".gitattributes"):
+        for name in ("archive.py", "sync.py", "versions.py", "template.html.in", ".gitattributes"):
             shutil.copyfile(HERE / name, target / name)
         record(self.log, "session_meta", {"id":THREAD})
         begin(self.log, "first", "첫 요청")
@@ -109,8 +159,16 @@ class PushTests(unittest.TestCase):
         git(self.repo, "commit", "-m", "initial")
         git(self.repo, "push", "-u", "origin", "v1.8")
 
-    def remote_text(self):
-        return git(self.remote, "show", "v1.8:.specstroy/history.html")
+    def archive_path(self, version="v1.8", branch="v1.8"):
+        names = git(self.remote, "ls-tree", "-r", "--name-only", branch, "--", ".specstroy").splitlines()
+        return next(p for p in names if (m := FILENAME.fullmatch(p)) and m["label"] == version)
+
+    def remote_text(self, version="v1.8", branch="v1.8"):
+        return git(self.remote, "show", f"{branch}:{self.archive_path(version, branch)}")
+
+    def sync(self, *args, check=True):
+        return subprocess.run([sys.executable, "-B", ".specstroy/sync.py", *args], cwd=self.repo,
+                              capture_output=True, check=check)
 
     def test_push_with_staged_work_and_noop_push(self):
         begin(self.log, "next", "두 번째 요청")
@@ -126,7 +184,7 @@ class PushTests(unittest.TestCase):
         tip = git(self.remote, "rev-parse", "refs/heads/v1.8")
         self.assertNotEqual(tip, code)
         self.assertEqual(git(self.repo, "rev-parse", "HEAD"), tip)
-        self.assertEqual(git(self.repo, "diff", "--name-only", code, tip), ".specstroy/history.html")
+        self.assertEqual(git(self.repo, "diff", "--name-only", code, tip), self.archive_path())
         self.assertEqual(git(self.repo, "diff", "--cached", "--name-only"), "staged.txt")
         self.assertEqual(git(self.repo, "diff", "--name-only"), "notes.txt")
         self.assertIn("두 번째 응답", self.remote_text())
@@ -155,6 +213,68 @@ class PushTests(unittest.TestCase):
         self.assertEqual(git(self.repo, "rev-parse", "HEAD"), head)
         self.assertNotIn("거부된 푸시", self.remote_text())
 
+    def test_rollover_preview_and_newer_version_branch(self):
+        frozen = self.remote_text()
+        (self.repo / "staged.txt").write_text("unrelated")
+        git(self.repo, "add", "staged.txt")
+        self.sync("next", "v1.9")
+        tip = git(self.repo, "rev-parse", "HEAD")
+        self.sync("next", "v1.9")
+        self.assertEqual(git(self.repo, "rev-parse", "HEAD"), tip)
+        self.assertEqual(git(self.repo, "diff", "--cached", "--name-only"), "staged.txt")
+        git(self.repo, "push")
+        self.assertEqual(self.remote_text("v1.9"), frozen)
+        begin(self.log, "next", "지금부터 v1.9")
+        self.sync("export")
+        path = self.repo / self.archive_path("v1.9")
+        preview = path.read_bytes()
+        end(self.log, "next", "v1.9의 답변")
+        path.write_bytes(preview + b"manual edit")
+        git(self.repo, "push")
+        self.assertEqual(self.remote_text("v1.9"), frozen)
+        self.assertEqual(path.read_bytes(), preview + b"manual edit")
+        path.write_bytes(preview)
+        git(self.repo, "push")
+        self.assertEqual(self.remote_text(), frozen)
+        second = self.remote_text("v1.9")
+        self.assertIn("v1.9의 답변", second)
+        self.assertEqual(git(self.repo, "diff", "--cached", "--name-only"), "staged.txt")
+        self.assertEqual(git(self.repo, "diff", "--name-only", tip, "HEAD"), self.archive_path("v1.9"))
+        self.assertNotEqual(self.sync("next", "v1.8", check=False).returncode, 0)
+        git(self.repo, "switch", "-c", "v1.10")
+        begin(self.log, "third", "세 번째 버전")
+        end(self.log, "third", "새 브랜치 답변")
+        git(self.repo, "push", "-u", "origin", "v1.10")
+        self.assertEqual(self.remote_text("v1.9", "v1.10"), second)
+        self.assertIn("새 브랜치 답변", self.remote_text("v1.10", "v1.10"))
+        self.assertNotIn("새 브랜치 답변", self.remote_text("v1.9"))
+
+    def test_version_switch_during_open_turn(self):
+        begin(self.log, "open", "버전 경계의 요청")
+        git(self.repo, "push")
+        frozen = self.remote_text()
+        self.sync("next", "v1.9")
+        git(self.repo, "push")
+        self.assertEqual(self.remote_text("v1.9"), frozen)
+        end(self.log, "open", "경계 이후의 최종 답변")
+        for _ in range(60):
+            current = self.remote_text("v1.9")
+            if "경계 이후의 최종 답변" in current:
+                break
+            time.sleep(0.3)
+        self.assertEqual(self.remote_text(), frozen)
+        self.assertIn("경계 이후의 최종 답변", current)
+        self.assertEqual(checkpoint(current.encode())[1:], (2, 4, 2))
+        self.wait_for_finisher()
+
+    def wait_for_finisher(self):
+        state = self.repo / ".git" / "specstroy-state"
+        for _ in range(50):
+            if not list(state.glob("finish-*")):
+                return
+            time.sleep(0.1)
+        self.fail("The background export did not finish")
+
     def test_reply_saved_after_push_is_included_without_later_turn(self):
         begin(self.log, "active", "진행 중인 요청")
         git(self.repo, "push")
@@ -169,11 +289,7 @@ class PushTests(unittest.TestCase):
             time.sleep(0.3)
         self.assertIn("푸시가 끝난 후의 실제 최종 답변", text)
         self.assertNotIn("아직 푸시하지 않은 새 요청", text)
-        state = self.repo / ".git" / "specstroy-state"
-        for _ in range(30):
-            if not list(state.glob("finish-*")):
-                break
-            time.sleep(0.1)
+        self.wait_for_finisher()
         self.assertEqual(git(self.repo, "rev-parse", "HEAD"), git(self.remote, "rev-parse", "refs/heads/v1.8"))
 
 

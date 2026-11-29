@@ -316,25 +316,82 @@ def turn_html(turn, number):
     return "\n".join(parts) + "\n</section>"
 
 
-def render(source, thread, title, through=None):
-    turns = [t for t in load_turns(source, thread, through) if t["events"]]
-    sections, index, transcript = [], [], []
-    for n, turn in enumerate(turns, 1):
-        label = next((ev[1] for ev in turn["events"] if ev[0] == "user"), "대화")
-        label = " ".join(unescape(public_text(label)).replace("**", "").split())
-        index.append(f'<li><a href="#turn-{n}">{escape(label[:82])}{"…" if len(label)>82 else ""}</a></li>')
-        sections.append(turn_html(turn, n))
+CHECKPOINT = re.compile(rb'<main data-checkpoint="([0-9a-f]{64}):(\d+):(\d+)"(?: data-sealed="(\d+)")?>')
+INDEX_START = '<details class="directory"><summary>대화 목차</summary><ol>'
+INDEX_END = '</ol></details></header>\n'
+TEXT_START = '\n<details class="plain"><summary>전체 대화 원문</summary><pre>'
+TEXT_END = '</pre></details>\n</main></body></html>\n'
+
+
+def checkpoint(page):
+    match = CHECKPOINT.search(page, 0, 12000)
+    if not match:
+        raise ValueError("Unrecognized conversation HTML")
+    sealed = int(match[4]) if match[4] is not None else None
+    return match[1], int(match[2]), int(match[3]), sealed
+
+
+def snapshot_parts(page):
+    html = page.decode("utf-8").replace("\r\n", "\n")
+    _, has_index, rest = html.partition(INDEX_START)
+    toc, has_turns, rest = rest.partition(INDEX_END)
+    body, has_text, plain = rest.partition(TEXT_START)
+    if not (has_index and has_turns and has_text and plain.endswith(TEXT_END)):
+        raise ValueError("Incomplete conversation HTML")
+    sections = re.split(r'\n(?=<section class="turn" id="turn-\d+">)', body)
+    index = toc.splitlines()
+    if len(index) != len(sections):
+        raise ValueError("Conversation index and sections disagree")
+    for n, (entry, section) in enumerate(zip(index, sections), 1):
+        if not (entry.startswith(f'<li><a href="#turn-{n}">')
+                and section.startswith(f'<section class="turn" id="turn-{n}">')
+                and section.endswith("\n</section>")):
+            raise ValueError("Conversation sections are out of order")
+    return index, sections, plain.removesuffix(TEXT_END)
+
+
+def render(source, thread, title, through=None, *, previous=None):
+    loaded = load_turns(source, thread, through)
+    turns = [t for t in loaded if t["events"]]
+    turns[-1]["offset"] = loaded[-1]["offset"]
+    first_hash = hashlib.sha256(turns[0]["events"][0][1].encode()).hexdigest()
+    messages = sum(len(t["events"]) for t in turns)
+    transcript = []
+    for turn in turns:
         transcript.append(date_label(turn)[1])
         for role, text, images, _ in turn["events"]:
             speaker = {"user":"사용자", "progress":"Codex · 진행", "reply":"Codex", "image":"Codex"}[role]
             body = public_text(text)
             attachment_names = "\n".join(name for _, name in images)
             transcript.append(speaker + "\n" + "\n".join(part for part in (body, attachment_names) if part))
+    plain = escape("\n\n".join(transcript))
+    index, sections = [], []
+    if previous is not None:
+        old_hash, count, events, sealed = checkpoint(previous)
+        old_index, old_sections, old_plain = snapshot_parts(previous)
+        if (old_hash.decode() != first_hash or count != len(old_sections) or not 1 <= count <= len(turns)
+                or events > messages or (plain != old_plain and not plain.startswith(old_plain + "\n\n"))):
+            raise ValueError("Session source would shorten or replace the saved conversation")
+        if sealed is None:  # The original exporter did not mark its last turn as complete.
+            last_old = turns[count - 1]
+            sealed = count if last_old["done"] and turn_html(last_old, count) == old_sections[-1] else count - 1
+        if sealed not in (count - 1, count):
+            raise ValueError("Invalid completed-turn count")
+        index, sections = old_index[:sealed], old_sections[:sealed]
+    for n in range(len(sections) + 1, len(turns) + 1):
+        turn = turns[n - 1]
+        label = next((ev[1] for ev in turn["events"] if ev[0] == "user"), "대화")
+        label = " ".join(unescape(public_text(label)).replace("**", "").split())
+        index.append(f'<li><a href="#turn-{n}">{escape(label[:82])}{"…" if len(label)>82 else ""}</a></li>')
+        sections.append(turn_html(turn, n))
     first, last = (date_label(t)[0][:10].replace("-", ".") for t in (turns[0], turns[-1]))
+    completed = len(turns) if turns[-1]["done"] else len(turns) - 1
     values = {"TITLE":escape(title), "META":f"{first} – {last} · {len(turns)}개 대화 · 한국 시간",
-              "INDEX":"\n".join(index), "TURNS":"\n".join(sections), "TEXT":escape("\n\n".join(transcript))}
+              "INDEX":"\n".join(index), "TURNS":"\n".join(sections), "TEXT":plain,
+              "CHECKPOINT":f"{first_hash}:{len(turns)}:{messages}", "SEALED":str(completed)}
     template = (HERE / "template.html.in").read_text(encoding="utf-8")
-    first_text = turns[0]["events"][0][1].encode("utf-8")
-    values["CHECKPOINT"] = f'{hashlib.sha256(first_text).hexdigest()}:{len(turns)}:{sum(len(t["events"]) for t in turns)}'
-    output = re.sub(r"{{(TITLE|META|INDEX|TURNS|TEXT|CHECKPOINT)}}", lambda m: values[m[1]], template)
-    return output.encode("utf-8"), turns[-1]
+    output = re.sub(r"{{(TITLE|META|INDEX|TURNS|TEXT|CHECKPOINT|SEALED)}}", lambda m: values[m[1]], template).encode()
+    if previous and b' data-sealed="' not in previous[:12000]:
+        if previous == output.replace(f' data-sealed="{completed}"'.encode(), b"", 1):
+            return previous, turns[-1]
+    return output, turns[-1]

@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
@@ -14,10 +13,9 @@ import uuid
 
 sys.dont_write_bytecode = True
 from archive import render
+from versions import DIRECTORY, plan
 
-HISTORY = ".specstroy/history.html"
 INNER = "SPECSTROY_INNER"
-CHECKPOINT = re.compile(rb'data-checkpoint="([0-9a-f]{64}):(\d+):(\d+)"')
 OWNER = "# Installed by Fold Remote .specstroy"
 SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parent.parent
@@ -63,18 +61,25 @@ def atomic_file(path, data):
         tmp.unlink(missing_ok=True)
 
 
-def checkpoint(html):
-    m = CHECKPOINT.search(html[:12000])
-    if not m:
-        raise ValueError("Unrecognized history file")
-    return m[1], int(m[2]), int(m[3])
+def working_plan(source, thread, title):
+    paths = [p.relative_to(ROOT).as_posix() for p in SCRIPT.parent.glob("*.html")]
+    return plan(paths, lambda p: (ROOT / p).read_bytes(), branch_ref(),
+                render=lambda old: render(source, thread, title, previous=old))
 
 
-def keep_history(old, new):
-    if old:
-        a, b = checkpoint(old), checkpoint(new)
-        if a[0] != b[0] or a[1] > b[1] or a[2] > b[2]:
-            raise ValueError("The session source would shorten or replace the existing history")
+def committed_plan(base, branch, **options):
+    names = git("ls-tree", "-r", "--name-only", "-z", base, "--", ".specstroy").stdout
+    paths = names.decode("utf-8").split("\0")
+    return plan(paths, lambda p: git("cat-file", "blob", f"{base}:{p}").stdout, branch, **options)
+
+
+def write_html(changes):
+    # Save snapshots first so an interrupted migration can still recover the legacy transcript.
+    for path in sorted(changes, key=lambda p: p == DIRECTORY):
+        atomic_file(ROOT / path, changes[path])
+    if changes:
+        digests = {p: hashlib.sha256(content).hexdigest() for p, content in changes.items()}
+        atomic_file(state_dir() / "preview.json", json.dumps([branch_ref(), digests]).encode())
 
 
 def install(args):
@@ -82,9 +87,7 @@ def install(args):
         raise ValueError("Run from the checkout containing .specstroy")
     source = Path(args.session).resolve(strict=True)
     thread = str(uuid.UUID(args.thread))
-    content, _ = render(source, thread, args.title)
-    dest = ROOT / HISTORY
-    keep_history(dest.read_bytes() if dest.exists() else b"", content)
+    changes, edition, _ = working_plan(source, thread, args.title)
     url = value("remote", "get-url", "--push", args.remote)
     if git("config", "--get", "core.hooksPath", check=False).returncode == 0:
         raise ValueError("This checkout has a custom hooksPath. Its hooks need to be composed explicitly.")
@@ -114,8 +117,8 @@ def install(args):
         h = hooks / name
         atomic_file(h, shim.encode("utf-8"))
         h.chmod(0o755)
-    atomic_file(dest, content)
-    print("Installed chat history hooks and exported " + HISTORY)
+    write_html(changes)
+    print("Installed chat history hooks and exported " + edition.path)
 
 
 def parent_identity():
@@ -180,15 +183,62 @@ def private_git_env():
     return env
 
 
-def history_commit(base, content, env):
+def history_commit(base, changes, env, message):
     # Build from the pushed tree using a private index, even when other files are staged.
     with tempfile.TemporaryDirectory(dir=state_dir()) as tmp:
         local = dict(env, GIT_INDEX_FILE=str(Path(tmp) / "index"))
         git("read-tree", base, env=local)
-        blob = git("hash-object", "-w", "--stdin", data=content, env=local).stdout.decode().strip()
-        git("update-index", "--add", "--cacheinfo", f"100644,{blob},{HISTORY}", env=local)
+        for path, content in changes.items():
+            blob = git("hash-object", "-w", "--stdin", data=content, env=local).stdout.decode().strip()
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=local)
         tree = git("write-tree", env=local).stdout.decode().strip()
-        return git("commit-tree", tree, "-p", base, "-m", "Update Codex conversation history", env=local).stdout.decode().strip()
+        return git("commit-tree", tree, "-p", base, "-m", message, env=local).stdout.decode().strip()
+
+
+def apply_history_commit(branch, base, changes, message, *, advance_preview=False):
+    env = private_git_env()
+    ready, refresh, preview = [], {}, {}
+    receipt = state_dir() / "preview.json"
+    if advance_preview and receipt.exists():
+        preview_branch, digests = json.loads(receipt.read_bytes())
+        if preview_branch == branch:
+            preview = digests
+    for path, content in changes.items():
+        status = git("status", "--porcelain=v1", "-z", "--untracked-files=all", "--", path).stdout
+        if not status:
+            continue
+        if status[:2] not in (b" M", b"??", b"M ", b"A "):
+            raise ValueError(f"Local changes to {path} were preserved")
+        existing = (ROOT / path).read_bytes()
+        if existing != content:
+            # More messages can arrive between a local export and the next push.
+            if hashlib.sha256(existing).hexdigest() != preview.get(path):
+                raise ValueError(f"Local changes to {path} were preserved")
+            refresh[path] = existing
+        if path in refresh or status[:2] in (b" M", b"??"):
+            ready.append(path)
+    tip = history_commit(base, changes, env, message)
+    if branch_ref() != branch or value("rev-parse", "HEAD") != base:
+        raise ValueError("The branch changed during export. Retry on the intended branch.")
+    for path, existing in refresh.items():
+        if (ROOT / path).read_bytes() != existing:
+            raise ValueError(f"Local changes to {path} were preserved")
+        atomic_file(ROOT / path, changes[path])
+    if ready:
+        git("add", "--", *ready, env=env)
+    git("merge", "--ff-only", "--no-edit", "--no-autostash", tip, env=env)
+    return tip
+
+
+def next_edition(version):
+    branch = branch_ref()
+    if not branch:
+        raise ValueError("Check out the branch that will hold the versioned history")
+    base = value("rev-parse", "HEAD")
+    changes, edition, _ = committed_plan(base, branch, requested=version)
+    if changes:
+        apply_history_commit(branch, base, changes, "Start conversation history " + version)
+    print("Active conversation history " + edition.path)
 
 
 def publish(remote, branch, base, through=None):
@@ -197,23 +247,18 @@ def publish(remote, branch, base, through=None):
     tracked = "refs/remotes/" + remote + "/" + branch.removeprefix("refs/heads/")
     if value("rev-parse", tracked) != base:
         return
-    if git("status", "--porcelain", "--", HISTORY).stdout:
-        raise ValueError("The history HTML has local edits. They were preserved.")
-    source, thread = setting("sessionFile"), setting("thread")
-    content, last = render(source, thread, setting("title"), through)
-    old = git("cat-file", "blob", f"{base}:{HISTORY}").stdout.replace(b"\r\n", b"\n")
-    keep_history(old, content)
+    source, thread, title = setting("sessionFile"), setting("thread"), setting("title")
+    changes, edition, last = committed_plan(base, branch,
+        render=lambda old: render(source, thread, title, through, previous=old))
     tip = base
-    if old != content:
+    if changes:
         env = private_git_env()
-        tip = history_commit(base, content, env)
-        if branch_ref() != branch or value("rev-parse", "HEAD") != base:
-            return
-        git("merge", "--ff-only", "--no-edit", "--no-autostash", tip, env=env)
+        tip = apply_history_commit(branch, base, changes, "Update Codex conversation history " + edition.label,
+                                   advance_preview=True)
         # This commit has exactly one parent, base. Require that exact parent at the remote too.
         git("push", "--no-follow-tags", "--recurse-submodules=no", f"--force-with-lease={branch}:{base}",
             remote, f"{tip}:{branch}", env=env)
-        print(f"[.specstroy] Published {HISTORY} at {tip[:10]}", file=sys.stderr)
+        print(f"[.specstroy] Published {edition.path} at {tip[:10]}", file=sys.stderr)
     if not through and not last["done"]:
         start_finisher(remote, branch, tip, last)
 
@@ -295,14 +340,17 @@ def main():
         bind.add_argument("--title", required=True)
         bind.add_argument("--remote", default="origin")
         commands.add_parser("export")
+        next_parser = commands.add_parser("next", help="Copy the active archive into a new version and commit it locally")
+        next_parser.add_argument("version", metavar="vMAJOR.MINOR")
         result = parser.parse_args()
         if result.command == "install":
             install(result)
+        elif result.command == "next":
+            next_edition(result.version)
         else:
-            content, _ = render(setting("sessionFile"), setting("thread"), setting("title"))
-            dest = ROOT / HISTORY
-            keep_history(dest.read_bytes() if dest.exists() else b"", content)
-            atomic_file(dest, content)
+            changes, edition, _ = working_plan(setting("sessionFile"), setting("thread"), setting("title"))
+            write_html(changes)
+            print("Exported " + edition.path)
 
 
 if __name__ == "__main__":

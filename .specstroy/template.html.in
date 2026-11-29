@@ -33,7 +33,7 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 @media print{main{max-width:none;padding:0}.directory,.files{display:none}.bubble{border:1px solid #dce6f1}pre{white-space:pre-wrap}.turn{break-inside:auto}}
 </style>
 </head>
-<body><main data-checkpoint="{{CHECKPOINT}}">
+<body><main data-checkpoint="{{CHECKPOINT}}" data-sealed="{{SEALED}}">
 <header><h1>{{TITLE}}</h1><p>{{META}}</p><details class="directory"><summary>대화 목차</summary><ol>{{INDEX}}</ol></details></header>
 {{TURNS}}
 <details class="plain"><summary>전체 대화 원문</summary><pre>{{TEXT}}</pre></details>
