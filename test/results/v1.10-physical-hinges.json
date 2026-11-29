@@ -1,0 +1,2246 @@
+{
+  "branch": "v1.10",
+  "source_release": "v1.9",
+  "release_commit": "32ae62c239debc1ed79be2bf099e459aadd1b0e4",
+  "apk_version": "1.9 (11)",
+  "apk_sha256_verified_on_all_three": "e0b087fb279d1c9c4338c7de1a8d9e858d4504a635202a4df855800dd9191876",
+  "devices": {
+    "S24": "Galaxy S24 Ultra SM-S928N, Android 17",
+    "Fold7": "Galaxy Z Fold7 SM-F966N, Android 16",
+    "Flip3": "Galaxy Z Flip3 SM-F711N, Android 15"
+  },
+  "transport": "Fold Remote direct TCP 9425 over Tailscale. USB ADB for observing devices, serving the test chart to host Chrome on loopback, and operating ordinary Android UI.",
+  "method": {
+    "cycles_per_direction": 3,
+    "posture": "dumpsys device_state mBaseState CLOSED or OPENED, checked mOverrideState is empty. The host folds if foldable. When the host is S24, the folding device is the viewer.",
+    "first_verified_frame_ms": "Measured from the first observed target physical base state through observing a visible decoded canvas with a new per-transition chart color and both anchors. Expected frame and advertised dimensions must agree; both devices awake, Chrome and ViewerActivity foreground, source logical dimensions equal decoded dimensions where available. Polling bounds per event in poll_bracket_ms. Includes the marker update, transport, and sampling.",
+    "observation_window_ms": 13500,
+    "tap": "One trusted Android WebView touchscreen event at canvas center; the host test page must register exactly one click. Baseline and restored sessions verified separately. No tap is sent to an unidentified or locked screen.",
+    "audio": "523.25 Hz oscillator on the host, verified by non-silent waveform and frequency in audio buffers scheduled on the receiver's running AudioContext. Per-phase positive observations use samples at least 400ms after hinge detection. Native speaker route is included when sampled. This is a digital playback check.",
+    "reconnect": "The document instance and connection session identify automatic retries; an increment need not be a successful reconnection. host_grant denotes Android sharing reapproval. viewer_reselected denotes a separate manual peer selection on the viewer.",
+    "late_recovery": "after_window_marker_ms, when sampled, is a later marker observation. verified_ms_after_hinge is the time until verified recovery including operator wait, permission UI and verification, and is an upper bound on the first restored frame."
+  },
+  "directions": [
+    {
+      "viewer": "S24",
+      "host": "Fold7",
+      "hinge": "Fold7",
+      "started": "2026-11-29T01:54:30.922Z",
+      "baseline": {
+        "frame": [
+          1968,
+          2184
+        ],
+        "meta": [
+          1968,
+          2184
+        ],
+        "full": true,
+        "visible": true,
+        "control": true,
+        "epoch": 2,
+        "session": 1,
+        "instance": "hcw6t5d09m",
+        "audio": true
+      },
+      "phases": [
+        {
+          "trial": 1,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T01:55:08.685Z",
+          "poll_bracket_ms": 389,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 163,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1968,
+                  2184
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "hcw6t5d09m",
+                "audio": true
+              }
+            },
+            {
+              "ms": 292,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1080,
+                  2520
+                ],
+                "full": true,
+                "visible": false,
+                "control": false,
+                "epoch": 3,
+                "session": 1,
+                "instance": "hcw6t5d09m",
+                "audio": true
+              }
+            },
+            {
+              "ms": 415,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 1,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2975,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 5548,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 3,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 8119,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 4,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 10680,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 5,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 13249,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 6,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            }
+          ],
+          "marker_set_ms": 124,
+          "samples": 110,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "projection": false
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 6,
+            "instance": "hcw6t5d09m",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 1,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T01:56:53.838Z",
+          "poll_bracket_ms": 293,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": true,
+          "observations": [
+            {
+              "ms": 105,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 34,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 358,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 35,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 4278,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 36,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 9690,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 37,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            }
+          ],
+          "marker_set_ms": 98,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "projection": false
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 37,
+            "instance": "hcw6t5d09m",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "recovery": {
+            "actions": {
+              "manual_reconnect": true,
+              "host_grant": true,
+              "viewer_reselected": false
+            },
+            "verified": {
+              "frame": [
+                1968,
+                2184
+              ],
+              "meta": [
+                1968,
+                2184
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 52,
+              "instance": "hcw6t5d09m",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 100276
+          }
+        },
+        {
+          "trial": 2,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T01:59:06.028Z",
+          "poll_bracket_ms": 321,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 162,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1968,
+                  2184
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 52,
+                "instance": "hcw6t5d09m",
+                "audio": true
+              }
+            },
+            {
+              "ms": 292,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 52,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2862,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 53,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 6774,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 54,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 11987,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 55,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            }
+          ],
+          "marker_set_ms": 116,
+          "samples": 110,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "projection": false
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 55,
+            "instance": "hcw6t5d09m",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 2,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:00:48.088Z",
+          "poll_bracket_ms": 332,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": true,
+          "observations": [
+            {
+              "ms": 145,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 77,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2102,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 78,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 6389,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 79,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 10552,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 80,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            }
+          ],
+          "marker_set_ms": 137,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "projection": false
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 80,
+            "instance": "hcw6t5d09m",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "recovery": {
+            "actions": {
+              "host_grant": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": true,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1968,
+                2184
+              ],
+              "meta": [
+                1968,
+                2184
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 81,
+              "instance": "hcw6t5d09m",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 26625
+          }
+        },
+        {
+          "trial": 3,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:01:56.051Z",
+          "poll_bracket_ms": 356,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 218,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1968,
+                  2184
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 81,
+                "instance": "hcw6t5d09m",
+                "audio": true
+              }
+            },
+            {
+              "ms": 511,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 81,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2960,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 82,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 5640,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 83,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 8212,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 84,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 10912,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 85,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            }
+          ],
+          "marker_set_ms": 160,
+          "samples": 109,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "projection": false
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 85,
+            "instance": "hcw6t5d09m",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 3,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:02:38.754Z",
+          "poll_bracket_ms": 310,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": true,
+          "observations": [
+            {
+              "ms": 99,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 93,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 6097,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 94,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            },
+            {
+              "ms": 12572,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 95,
+                "instance": "hcw6t5d09m",
+                "audio": false
+              }
+            }
+          ],
+          "marker_set_ms": 91,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "projection": false
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 95,
+            "instance": "hcw6t5d09m",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "recovery": {
+            "actions": {
+              "host_grant": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": true,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1968,
+                2184
+              ],
+              "meta": [
+                1968,
+                2184
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 96,
+              "instance": "hcw6t5d09m",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 25583
+          }
+        }
+      ],
+      "finished": "2026-11-29T02:03:04.253Z"
+    },
+    {
+      "viewer": "S24",
+      "host": "Flip3",
+      "hinge": "Flip3",
+      "started": "2026-11-29T02:03:16.724Z",
+      "baseline": {
+        "frame": [
+          1080,
+          2640
+        ],
+        "meta": [
+          1080,
+          2640
+        ],
+        "full": true,
+        "visible": true,
+        "control": true,
+        "epoch": 2,
+        "session": 1,
+        "instance": "0yaiejil4goe",
+        "audio": true
+      },
+      "phases": [
+        {
+          "trial": 1,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:03:23.767Z",
+          "poll_bracket_ms": 293,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 214,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "0yaiejil4goe",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 193,
+          "samples": 88,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false"
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "0yaiejil4goe",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 1,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:04:01.417Z",
+          "poll_bracket_ms": 345,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 169,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "0yaiejil4goe",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 140,
+          "samples": 92,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false"
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "0yaiejil4goe",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1080,
+                2640
+              ],
+              "meta": [
+                1080,
+                2640
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "0yaiejil4goe",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 111660
+          }
+        },
+        {
+          "trial": 2,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:06:15.150Z",
+          "poll_bracket_ms": 295,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 258,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "0yaiejil4goe",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 208,
+          "samples": 86,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 3
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "0yaiejil4goe",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 2,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:06:34.202Z",
+          "poll_bracket_ms": 367,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 199,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "0yaiejil4goe",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 152,
+          "samples": 92,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 3
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "0yaiejil4goe",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 16895,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1080,
+                2640
+              ],
+              "meta": [
+                1080,
+                2640
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "0yaiejil4goe",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 21510
+          }
+        },
+        {
+          "trial": 3,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:07:27.008Z",
+          "poll_bracket_ms": 329,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 246,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "0yaiejil4goe",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 202,
+          "samples": 86,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 3
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "0yaiejil4goe",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 3,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:07:46.479Z",
+          "poll_bracket_ms": 357,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 161,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "0yaiejil4goe",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 140,
+          "samples": 92,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 3
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "0yaiejil4goe",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 16885,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1080,
+                2640
+              ],
+              "meta": [
+                1080,
+                2640
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "0yaiejil4goe",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 21355
+          }
+        }
+      ],
+      "finished": "2026-11-29T02:08:07.704Z"
+    },
+    {
+      "viewer": "Fold7",
+      "host": "Flip3",
+      "hinge": "Flip3",
+      "started": "2026-11-29T02:08:22.890Z",
+      "baseline": {
+        "frame": [
+          1080,
+          2640
+        ],
+        "meta": [
+          1080,
+          2640
+        ],
+        "full": true,
+        "visible": true,
+        "control": true,
+        "epoch": 2,
+        "session": 1,
+        "instance": "816k29e5net",
+        "audio": true
+      },
+      "phases": [
+        {
+          "trial": 1,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:09:00.544Z",
+          "poll_bracket_ms": 328,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 178,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "816k29e5net",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 143,
+          "samples": 91,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "816k29e5net",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 1,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:09:34.415Z",
+          "poll_bracket_ms": 325,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 141,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "816k29e5net",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 119,
+          "samples": 94,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "816k29e5net",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 16679,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1080,
+                2640
+              ],
+              "meta": [
+                1080,
+                2640
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "816k29e5net",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 21192
+          }
+        },
+        {
+          "trial": 2,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:10:40.168Z",
+          "poll_bracket_ms": 390,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 220,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "816k29e5net",
+                "audio": true
+              }
+            }
+          ],
+          "marker_set_ms": 178,
+          "samples": 90,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "816k29e5net",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        }
+      ]
+    },
+    {
+      "viewer": "Fold7",
+      "host": "S24",
+      "hinge": "Fold7",
+      "phases": []
+    },
+    {
+      "viewer": "Flip3",
+      "host": "S24",
+      "hinge": "Flip3",
+      "phases": []
+    },
+    {
+      "viewer": "Flip3",
+      "host": "Fold7",
+      "hinge": "Fold7",
+      "phases": []
+    }
+  ],
+  "updated_utc": "2026-11-29T02:26:43+00:00",
+  "speaker_checks": [
+    {
+      "viewer": "S24",
+      "host": "Flip3",
+      "source": "owner_response_during_hinge_tests",
+      "heard": false,
+      "summary_ko": "S24 → Flip3 측정 중 사용자는 S24에서 일정한 시험음이 들리지 않는다고 답했다. 당시 S24의 미디어 출력은 내장 스피커, 음소거 해제, 볼륨 3/15였다. 수신 PCM의 피크는 0.060 FS, RMS는 0.042 FS였다."
+    },
+    {
+      "viewer": null,
+      "source": "owner_followup_during_fold7_viewer_tests",
+      "heard": true,
+      "speaker_identified": false,
+      "summary_ko": "이어서 사용자는 약한 소리가 들리지만 어느 폰에서 나오는지 구별하기 어렵다고 말했다. 이 시점에 Fold7 뷰어는 내장 스피커, 음소거 해제, 볼륨 5로 수신하고 있었다."
+    }
+  ],
+  "receiver_signal_diagnostics": {
+    "S24": {
+      "at": "2026-11-29T02:07:46.094Z",
+      "viewer": "S24",
+      "host": "Flip3",
+      "route": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 3
+      },
+      "samples": [
+        {
+          "rms": 0.04237752711768967,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042494415671590104,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04237031040841742,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.0424795345453968,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04237634870969504,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04247344375033223,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042382897393043455,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042437906953947474,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042492504088933354,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        }
+      ]
+    },
+    "Fold7": {
+      "at": "2026-11-29T02:09:09.242Z",
+      "viewer": "Fold7",
+      "host": "Flip3",
+      "route": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 5
+      },
+      "samples": [
+        {
+          "rms": 0.042466458263319073,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04236381582691851,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042488819784505895,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042366042533005015,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042461495837309925,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042357859358439935,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04249360224752982,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04235591216948636,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042490378887318284,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        }
+      ]
+    }
+  }
+}
