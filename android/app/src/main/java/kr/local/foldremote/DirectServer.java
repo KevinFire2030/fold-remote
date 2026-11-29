@@ -19,6 +19,8 @@ final class DirectServer extends NanoWSD {
   private final Context context;
   private final String authority, origin;
   private final HostMediaMute hostMediaMute;
+  final AgentEndpoint agent;
+  private String frameApp = "";
   private final Object queue = new Object();
   private final ArrayDeque<byte[]> audio = new ArrayDeque<>();
   private volatile Session client;
@@ -50,12 +52,13 @@ final class DirectServer extends NanoWSD {
     }
   }
 
-  DirectServer(Context context, String local, String allowed, HostMediaMute hostMediaMute) {
+  DirectServer(Context context, String local, String allowed, HostMediaMute hostMediaMute, boolean ai) {
     super(local, Tailnet.PORT);
     this.context = context;
     this.hostMediaMute = hostMediaMute;
     authority = local + ":" + Tailnet.PORT;
     origin = Tailnet.url(local);
+    agent = ai ? new AgentEndpoint(context,this,local,allowed) : null;
     // Authorize the actual TCP peer before any HTTP headers are parsed.
     setServerSocketFactory(
         () ->
@@ -77,8 +80,9 @@ final class DirectServer extends NanoWSD {
 
   @Override
   public Response serve(IHTTPSession req) {
-    if (!authority.equals(req.getHeaders().get("host")) || req.getMethod() != Method.GET)
-      return denied();
+    if (!authority.equals(req.getHeaders().get("host"))) return denied();
+    if (agent != null) return agent.serve(req);
+    if (req.getMethod() != Method.GET) return denied();
     if (isWebsocketRequested(req)
         && (!"/live".equals(req.getUri()) || !origin.equals(req.getHeaders().get("origin"))))
       return denied();
@@ -147,16 +151,32 @@ final class DirectServer extends NanoWSD {
       fullDisplay = full;
       epoch++;
       latest = null;
+      frameApp = "";
       audio.clear();
       wakeCapture();
       queue.notifyAll();
     }
   }
 
-  void frame(byte[] jpeg, boolean fullSize) {
+  void frame(byte[] jpeg, boolean fullSize, String capturedApp) {
     synchronized (queue) {
       latest = new Frame(jpeg, null, epoch, fullSize);
+      frameApp = capturedApp;
       queue.notifyAll();
+    }
+  }
+
+  static final class AgentImage {
+    final byte[] jpeg;
+    final int width, height, epoch;
+    AgentImage(byte[] jpeg,int w,int h,int e) { this.jpeg=jpeg; width=w; height=h; epoch=e; }
+  }
+
+  AgentImage agentImage(String app) {
+    synchronized (queue) {
+      if (closed || agent==null || !fullDisplay || app.isEmpty() || !app.equals(frameApp)
+          || latest==null || latest.jpeg==null || !latest.fullSize || latest.epoch!=epoch) return null;
+      return new AgentImage(latest.jpeg,width,height,epoch);
     }
   }
 
@@ -256,10 +276,11 @@ final class DirectServer extends NanoWSD {
 
   boolean prefersPreview() {
     Session viewer = client;
-    return viewer == null || (!viewer.fullscreen && SystemClock.uptimeMillis() < viewer.previewUntil);
+    return agent==null && (viewer == null || (!viewer.fullscreen && SystemClock.uptimeMillis() < viewer.previewUntil));
   }
 
   void shutdown() {
+    if (agent != null) agent.stop();
     synchronized (queue) {
       if (closed) return;
       closed = true;

@@ -11,5 +11,7 @@ android/local.properties
 *.aab
 *.keystore
 *.jks
+*.key
+.fold-remote/
 dist/
 .release-work/

@@ -5,8 +5,62 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <queries><package android:name="com.tailscale.ipn"/></queries>
+    <queries>
+        <package android:name="com.tailscale.ipn"/><package android:name="com.google.android.youtube"/>
+        <package android:name="com.sec.android.app.popupcalculator"/><package android:name="com.google.android.calculator"/><package android:name="com.android.calculator2"/>
+        <package android:name="com.sec.android.app.clockpackage"/><package android:name="com.google.android.deskclock"/><package android:name="com.android.deskclock"/>
+        <package android:name="com.google.android.gms"/>
+        <package android:name="com.google.android.tts"/>
+        <package android:name="com.android.chrome"/>
+        <package android:name="com.google.android.apps.maps"/>
+        <package android:name="com.google.android.gm"/>
+        <package android:name="com.google.android.googlequicksearchbox"/>
+        <package android:name="com.google.android.marvin.talkback"/>
+        <package android:name="com.google.android.webview"/>
+        <package android:name="com.google.android.apps.restore"/>
+        <package android:name="com.google.android.apps.photos"/>
+        <package android:name="com.google.android.apps.docs"/>
+        <package android:name="com.google.android.apps.tachyon"/>
+        <package android:name="com.google.android.inputmethod.latin"/>
+        <package android:name="com.google.android.projection.gearhead"/>
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.google.android.videos"/>
+        <package android:name="com.facebook.katana"/>
+        <package android:name="com.google.android.apps.messaging"/>
+        <package android:name="com.google.android.apps.wellbeing"/>
+        <package android:name="com.google.android.calendar"/>
+        <package android:name="com.sec.spp.push"/>
+        <package android:name="com.google.android.apps.youtube.music"/>
+        <package android:name="com.google.ar.core"/>
+        <package android:name="com.google.android.apps.nbu.files"/>
+        <package android:name="com.facebook.orca"/>
+        <package android:name="com.instagram.android"/>
+        <package android:name="com.google.android.ims"/>
+        <package android:name="com.google.android.as"/>
+        <package android:name="com.google.android.as.oss"/>
+        <package android:name="com.google.android.contacts"/>
+        <package android:name="com.google.android.apps.googleassistant"/>
+        <package android:name="com.google.android.play.games"/>
+        <package android:name="com.microsoft.skydrive"/>
+        <package android:name="com.sec.android.app.myfiles"/>
+        <package android:name="com.google.android.dialer"/>
+        <package android:name="com.samsung.android.lool"/>
+        <package android:name="com.zhiliaoapp.musically"/>
+        <package android:name="com.snapchat.android"/>
+        <package android:name="com.google.android.apps.magazines"/>
+        <package android:name="com.facebook.lite"/>
+        <package android:name="com.google.android.keep"/>
+        <package android:name="com.google.ar.lens"/>
+        <package android:name="com.sec.android.app.sbrowser"/>
+        <package android:name="com.miui.player"/>
+        <package android:name="com.google.android.apps.books"/>
+        <package android:name="com.google.android.apps.subscriptions.red"/>
+        <package android:name="com.mi.android.globalFileexplorer"/>
+        <package android:name="com.android.vending"/>
+    </queries>
     <application android:name=".FoldRemoteApp" android:label="Fold Remote" android:allowBackup="false" android:dataExtractionRules="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
@@ -17,9 +71,13 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".PublicPreviewActivity" android:exported="false"/>
         <activity android:name=".ViewerActivity" android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
+        <activity android:name=".PatternActivity" android:label="Fold Remote 작업 저장" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter>
+        </activity>
         <activity android:name=".UnfoldReturnActivity" android:exported="false"
             android:taskAffinity="kr.local.foldremote.unfold" android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>

@@ -4,5 +4,6 @@
     <string name="cannot_connect">%1$s에 연결할 수 없습니다</string>
     <string name="connection_help">상대 폰에서 Fold Remote를 열고 ‘공유 시작’에서 이 기기를 허용하세요. 두 폰의 Tailscale 연결도 확인하세요.</string>
     <string name="access_name">Fold Remote 기기 목록 및 터치</string>
-    <string name="access_description">‘기기 목록 가져오기’를 누르면 Tailscale 기기 목록 화면의 이메일, 기기 이름, 주소를 이 폰에 저장합니다. 화면 공유 중에는 직접 허용한 상대 기기의 터치와 탐색 버튼을 전달합니다.</string>
+    <string name="access_description">목록 가져오기 동안 Tailscale 기기 목록을 읽고, 승인한 화면 공유 중 상대 기기의 터치와 탐색을 전달합니다. 사용 패턴을 별도로 켜면 유튜브·브라우저·GitHub의 앱 열림 횟수를 이 폰에 집계합니다.</string>
+    <string name="pattern_learning_off">학습과 PC 조회가 꺼져 있습니다.</string>
 </resources>

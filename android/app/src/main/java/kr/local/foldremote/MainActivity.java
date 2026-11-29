@@ -38,9 +38,9 @@ public final class MainActivity extends Activity {
   private LinearLayout page, devices;
   private EditText search;
   private TextView account, connection, shareState, initials, rosterTitle, updated;
-  private Button share, copyUrl;
+  private Button share, copyUrl, aiButton;
   private String self = "", pendingViewer, accessAction = "";
-  private boolean wantAudio;
+  private boolean wantAudio, pendingAi;
   private PeerReachability reachability;
   private final Runnable update =
       new Runnable() {
@@ -58,6 +58,7 @@ public final class MainActivity extends Activity {
       pendingViewer = state.getString("viewer");
       accessAction = state.getString("action", "");
       wantAudio = state.getBoolean("audio");
+      pendingAi = state.getBoolean("ai");
     }
     getWindow().setStatusBarColor(PALE);
     getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
@@ -99,7 +100,7 @@ public final class MainActivity extends Activity {
     share.setOnClickListener(
         v -> {
           if (SharingService.active()) stopSharing();
-          else beginShare();
+          else beginShare(false);
         });
     copyUrl = button("웹 접속 주소 복사");
     copyUrl.setVisibility(View.GONE);
@@ -137,6 +138,18 @@ public final class MainActivity extends Activity {
     page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
     devices = column();
     scroll.addView(devices);
+    LinearLayout aiRow = row();
+    page.addView(aiRow);
+    aiButton = button("AI PC 연결");
+    aiRow.addView(aiButton, weight());
+    aiButton.setOnClickListener(v -> {
+      if (SharingService.agent()!=null) agentInfo();
+      else if (SharingService.active()) message("화면 공유 중", "현재 공유를 종료한 뒤 AI PC를 선택하세요.");
+      else beginShare(true);
+    });
+    Button patterns = button("사용 패턴");
+    aiRow.addView(patterns, weight());
+    patterns.setOnClickListener(v -> patternOptions());
     if (Build.VERSION.SDK_INT >= 30
         && getPackageManager().hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)) {
       Button folding = button("접고 펼칠 때 화면 공유");
@@ -194,6 +207,7 @@ public final class MainActivity extends Activity {
     state.putString("viewer", pendingViewer);
     state.putString("action", accessAction);
     state.putBoolean("audio", wantAudio);
+    state.putBoolean("ai", pendingAi);
   }
 
   private void handleResult(Intent intent) {
@@ -216,9 +230,11 @@ public final class MainActivity extends Activity {
     setLabel(initials, email.isEmpty() ? "TS" : email.substring(0, 1).toUpperCase(Locale.ROOT));
     setLabel(connection, self.isEmpty() ? "Tailscale 열기 · 연결 필요" : "● 연결됨  ·  " + self);
     String target = SharingService.viewer();
-    setLabel(shareState, target == null ? "공유 꺼짐" : Tailnet.name(this, self, target) + " 허용");
+    boolean ai = SharingService.agent()!=null;
+    setLabel(shareState, target == null ? "공유 꺼짐" : (ai ? "AI PC · " : "") + Tailnet.name(this, self, target) + " 허용");
     setLabel(share, target == null ? "공유 시작" : "공유 종료");
-    copyUrl.setVisibility(target == null ? View.GONE : View.VISIBLE);
+    setLabel(aiButton, ai ? "AI 연결 정보" : "AI PC 연결");
+    copyUrl.setVisibility(target == null || ai ? View.GONE : View.VISIBLE);
     setLabel(
         updated,
         email.isEmpty()
@@ -323,13 +339,14 @@ public final class MainActivity extends Activity {
         .show();
   }
 
-  private void beginShare() {
+  private void beginShare(boolean ai) {
+    pendingAi = ai;
     if (self.isEmpty()) {
       openTailscale();
       return;
     }
     if (!RemoteAccess.enabled()) {
-      access("share");
+      access(ai ? "ai" : "share");
       return;
     }
     ArrayList<String> ips = new ArrayList<>(), labels = new ArrayList<>();
@@ -347,11 +364,17 @@ public final class MainActivity extends Activity {
       return;
     }
     new AlertDialog.Builder(this)
-        .setTitle("이 화면을 보고 제어할 기기")
+        .setTitle(ai ? "AI를 사용할 PC 선택" : "이 화면을 보고 제어할 기기")
         .setItems(
             labels.toArray(new String[0]),
             (dlg, i) -> {
               pendingViewer = ips.get(i);
+              if (ai) {
+                new AlertDialog.Builder(this).setTitle("AI PC 공유 시작")
+                    .setMessage(labels.get(i) + "의 MCP가 앱을 열고 미디어 음량을 조절하며 지원 앱을 보고 터치할 수 있습니다. 패턴 학습이 켜져 있으면 작업 요약도 조회합니다. 첫 등록은 ‘AI 연결 정보’에서 PC 코드를 확인하세요.")
+                    .setNegativeButton("취소", null).setPositiveButton("AI 공유 시작",(d,w) -> permissions(false)).show();
+                return;
+              }
               new AlertDialog.Builder(this)
                   .setTitle("화면 공유 시작")
                   .setMessage(
@@ -418,7 +441,7 @@ public final class MainActivity extends Activity {
           () -> {
             if (RemoteAccess.enabled()) {
               if ("sync".equals(action)) beginSync();
-              else if ("share".equals(action)) beginShare();
+              else if ("share".equals(action) || "ai".equals(action)) beginShare("ai".equals(action));
             }
           },
           350);
@@ -430,6 +453,7 @@ public final class MainActivity extends Activity {
           new Intent(this, SharingService.class)
               .putExtra("projection", data)
               .putExtra("viewer", pendingViewer)
+              .putExtra("ai",pendingAi)
               .putExtra("audio", wantAudio));
       pendingViewer = null;
     }
@@ -438,6 +462,48 @@ public final class MainActivity extends Activity {
   private void stopSharing() {
     stopService(new Intent(this, SharingService.class));
     handler.postDelayed(this::refresh, 200);
+  }
+
+  private void patternOptions() {
+    boolean enabled = TaskPatterns.enabled(this);
+    new AlertDialog.Builder(this).setTitle("사용 패턴")
+        .setMessage("학습은 현재 " + (enabled ? "켜져" : "꺼져") + " 있습니다. 잠금을 푼 동안 유튜브·브라우저·GitHub를 연 횟수와 직접 저장하거나 Fold Remote에서 실행한 작업을 이 폰에 보관합니다. AI 공유 중에 등록한 PC에서 요약을 조회할 수 있습니다.")
+        .setNegativeButton("닫기", null)
+        .setNeutralButton("작업 관리", (d,w) -> startActivity(new Intent(this,PatternActivity.class)))
+        .setPositiveButton(enabled ? "학습 끄기" : "학습 켜기", (d,w) -> TaskPatterns.enable(this,!enabled)).show();
+  }
+
+  private void agentInfo() {
+    AgentEndpoint endpoint=SharingService.agent();
+    if (endpoint==null) return;
+    String peer=SharingService.viewer();
+    String heading=Tailnet.name(this,self,peer)+" · "+peer+"\n폰 주소 "+self+"\n\n";
+    String[] displayed={null};
+    AlertDialog dialog=new AlertDialog.Builder(this).setTitle("AI 연결 정보").setMessage(heading)
+        .setNegativeButton("닫기",null).setNeutralButton("등록 해제",(d,w)->endpoint.pairing.revoke())
+        .setPositiveButton("이 PC 등록",null).create();
+    // The number is a public fingerprint. The key never appears in this dialog.
+    dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    dialog.show();
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setFilterTouchesWhenObscured(true);
+    Runnable redraw=new Runnable() {
+      @Override public void run() {
+        if (!dialog.isShowing()) return;
+        if (SharingService.agent()!=endpoint || isFinishing() || isDestroyed()) { dialog.dismiss(); return; }
+        displayed[0]=endpoint.pairing.pending();
+        dialog.setMessage(heading+(displayed[0]==null ? "PC에서 pair.mjs를 실행하면 여기에 확인 코드가 표시됩니다."
+            : "PC에 표시된 코드와 일치하면 등록하세요.\n\n"+AgentPairing.digits(displayed[0])));
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(displayed[0]!=null);
+        handler.postDelayed(this,600);
+      }
+    };
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+      if (SharingService.agent()==endpoint && endpoint.pairing.approve(displayed[0])) {
+        dialog.dismiss(); Toast.makeText(this,"이 PC를 등록했습니다.",Toast.LENGTH_SHORT).show();
+      }
+    });
+    dialog.setOnDismissListener(d -> handler.removeCallbacks(redraw));
+    redraw.run();
   }
 
   private void connect(String ip, String name) {

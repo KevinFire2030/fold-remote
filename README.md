@@ -1,15 +1,87 @@
-# Fold Remote 1.10
+# Fold Remote 2.0
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**v1.10 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.10)
+**이전 정식 릴리즈 v1.10** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.10)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
+
+## v2.0 · PC의 AI에서 폰 사용하기
+
+PC의 Codex 또는 Claude Code가 로컬 MCP 어댑터를 시작합니다. 어댑터는 해당 폰의 Tailscale IPv4 주소와 TCP 9425 포트로 연결합니다. 각 폰에서 선택한 PC의 Tailscale 주소와 등록한 키가 일치해야 합니다. APK를 설치한 뒤에는 USB와 ADB를 분리해도 원격 명령이 전달됩니다.
+
+v2.0 APK는 이 브랜치의 소스로 빌드합니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 설치한 PC에서 저장소 루트를 열고 `gradle -p android assembleDebug`를 실행합니다. 생성 파일은 `android/app/build/outputs/apk/debug/app-debug.apk`입니다.
+
+1. 같은 tailnet의 PC와 폰에서 Tailscale을 연결합니다. 폰에서 v2.0 APK를 열고 기존 접근성 서비스를 켠 뒤 **목록 가져오기**로 해당 PC를 불러옵니다.
+2. 폰의 **AI PC 연결**에서 PC를 선택하고 **AI 공유 시작**과 Android **전체 화면 공유**를 승인합니다. PC에는 Node.js 22 이상과 이 저장소의 `mcp` 폴더가 필요합니다.
+3. PC에서 아래 명령을 실행합니다. 폰의 **AI 연결 정보**에 표시된 여덟 자리 코드와 PC의 코드가 일치하면 폰에서 **이 PC 등록**을 누릅니다. 아래 예시의 IP를 대상 폰의 주소로 바꿀 수 있습니다.
+
+```powershell
+npm ci --prefix mcp
+node mcp/pair.mjs --phone 100.64.85.91
+```
+
+4. 사용할 클라이언트에 어댑터를 등록합니다. 아래 PowerShell 명령은 저장소 최상위에서 실행합니다. 두 폰을 등록할 때는 각각 다른 이름과 주소를 사용합니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/) · [Claude Code MCP 설정](https://code.claude.com/docs/en/mcp)
+
+```powershell
+$adapter = (Resolve-Path mcp/server.mjs).Path
+codex mcp add fold7 -- node $adapter --phone 100.64.85.91
+claude mcp add --transport stdio fold7 -- node $adapter --phone 100.64.85.91
+```
+
+등록 키는 기본적으로 해당 PC 사용자 폴더의 `.fold-remote/<폰 IP>.key`에 보관합니다. 폰에서는 키의 지문만 저장합니다. **공유 종료**를 누르면 TCP 세션이 닫힙니다. **등록 해제**는 이 PC의 기존 키도 무효화합니다. 다음 세션을 열 때는 폰에서 Android 화면 공유 승인이 필요합니다.
+
+| 작업 | MCP 도구와 동작 |
+| --- | --- |
+| 기기·설정 | `phone_status`, `phone_device_state`, `phone_settings`, `phone_settings_read`로 상태와 설정 화면 표시를 확인합니다. `phone_theme`는 삼성 디스플레이 설정에서 라이트·다크를 선택합니다. `phone_stream_volume`은 미디어·알람·벨소리·알림 음량을 설정합니다. |
+| 시계 | `phone_clock`으로 이름 있는 알람이나 타이머를 만들거나, 이 도구로 만든 이름의 알람을 해제합니다. `phone_clock_read`로 시계의 표시를 확인합니다. |
+| 화면·터치 | `phone_open`으로 앱을 열고 `phone_screen`으로 유튜브·계산기·시계의 JPEG를 받습니다. `phone_tap`과 `phone_swipe`는 해당 스냅샷의 0~1 좌표를 사용합니다. 스냅샷은 20초 동안 한 번 유효합니다. `phone_navigate`는 홈·뒤로를 요청합니다. |
+| Play 앱 | `phone_play`로 카탈로그 순위별 설치 여부를 조회하고 공식 스토어 페이지, 앱 또는 정해진 일상 작업을 엽니다. `inspect`는 대상 화면과 완료 표시, `advance`는 그 작업의 다음 버튼을 확인합니다. 앱에서 Google 로그인을 제공하면 `google_sign_in`으로 시작합니다. [대상 앱과 작업](android/app/src/main/assets/play-catalog.json) |
+| 작업 추천 | `phone_search`, `phone_remember`, `phone_patterns`, `phone_suggest`, `phone_resume`으로 조사 주제를 저장하거나 이어서 엽니다. |
+
+### 유튜브와 조사 주제 자동완성
+
+폰에서 **사용 패턴 → 학습 켜기**를 선택하면, 잠금을 푼 동안 유튜브·브라우저·GitHub 앱을 연 횟수를 10분 단위로 집계합니다. 검색어·채널·영상은 Fold Remote에서 실행하거나 명시적으로 저장한 작업에서 가져옵니다. Android 공유 메뉴의 **Fold Remote 작업 저장**으로 공개 채널이나 검색 주소도 저장할 수 있습니다. 기록은 기기별로 최근 90일, 최대 80개입니다. **작업 관리 → 기록 삭제**로 지울 수 있습니다.
+
+- 부자회사원 채널을 저장한 뒤 `유튜브`를 입력하면 채널이 후보에 들어갑니다. `phone_suggest`의 `check_updates`를 켜면 PC가 해당 채널의 공개 피드에서 영상 ID와 게시 시간을 검사합니다. 지난 기록 이후 올라온 영상만 새 영상으로 표시합니다. 피드를 확인할 수 없으면 채널 열기를 제안합니다. [YouTube 공개 채널 피드](https://developers.google.com/youtube/v3/guides/push_notifications)
+- `온톨로지`를 입력하면 일치하는 웹 검색, 강의 검색, GitHub 조사를 사용 횟수와 최근 사용 순으로 제안합니다. `continue_phone_task` 프롬프트의 `topic` 인수가 표준 MCP 자동완성을 제공합니다. 일반 채팅 입력 중 추천을 표시하는지는 클라이언트에 따라 다릅니다. 같은 후보를 `phone_suggest`로도 조회할 수 있습니다. [MCP completion](https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/completion)
+
+화면 잠금, Google 로그인, 기기 제조사 정책과 앱별 접근성 지원이 실제 조작 범위를 결정합니다. 설정이나 외부 앱의 실행 요청과 최종 화면 확인은 각각 별도 결과로 표시합니다.
+
+### Fold7·Flip3 실사용 시험
+
+2026년 11월 29일, 같은 v2.0 APK를 설치한 두 폰에 PC의 표준 MCP 클라이언트가 Tailscale로 접속했습니다. 기기마다 기본 기능 50개와 Google Play 앱 50개의 대표 작업을 실행했습니다. 성공은 1점, 앱 열기 등 중간 단계까지만 확인한 경우는 0.5점, 진행 제한과 실패는 0점입니다. 각 보고서에는 기대 동작, 실측 결과, 걸린 시간, 설치 여부와 재시험 이력이 들어 있습니다.
+
+| 기기 | 기본 기능 / 50 | 앱 작업 / 50 | 종합 / 100 | 성공 | 부분 성공 | 진행 제한 | 실패 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fold7 · Android 16 | 46.5 | 20 | **66.5** | 55 | 23 | 21 | 1 |
+| Flip3 · Android 15 | 47 | 18.5 | **65.5** | 55 | 21 | 22 | 2 |
+
+[두 기기 비교 HTML](test/results/v2.0/index.html) · [Fold7 상세 HTML](test/results/v2.0/fold7.html) · [Flip3 상세 HTML](test/results/v2.0/flip3.html). 파일을 내려받아 브라우저에서 열면 앱 이름, 기능 종류, 판정으로 찾아볼 수 있습니다.
+
+- 두 폰 모두 이름을 지정해 알람을 만들고, 3초 타이머와 Google 계산기의 `2 + 3 = 5`를 확인했습니다. 알람 해제 뒤 Fold7에서는 Android의 다음 알람이 원래 값으로 돌아왔습니다. Flip3에서는 해제 요청까지만 확인해 부분 성공으로 기록했습니다.
+- Flip3에서 디스플레이 설정을 다시 열면 직전의 앱 정보 화면이 나타나는 원인을 재현했습니다. 기존 설정 화면을 앞으로 가져오도록 수정한 뒤, 두 기기 모두 다크 적용과 라이트 복원 결과를 시스템 값으로 확인했습니다. 최종 APK로 각 100개를 다시 실행한 결과, 첫 실행 대비 점수가 Fold7은 63.5점에서 66.5점으로, Flip3는 61점에서 65.5점으로 올랐습니다.
+- 두 기기에서 야간 화면 보호 설정의 외부 실행은 Android가 거부했습니다. Flip3에서 벨소리 음량을 올리는 작업도 소리 모드 권한으로 제한됐습니다. 앱이 별도 계정이나 새 Android 권한을 요구한 경우와 화면은 열렸지만 목표를 확인하지 못한 경우를 상세 보고서에서 구분합니다.
+- Fold7 커버 화면에서 1080×2520, 펼친 Flip3에서 1080×2640 JPEG를 수신했습니다. 두 폰 모두 새 스냅샷에 대한 스와이프와 탭의 Android 완료 응답을 받았습니다. Fold7의 삼성 계산기에서 일부 입력 화면을 읽을 수 없어, `phone_open`은 사용 가능한 Google 계산기를 우선 엽니다.
+- 두 폰 모두 Google Drive에서 지정한 기존 Google 계정이 활성 상태임을 확인했습니다. 다운로드 순위에는 기본 탑재 구성요소도 포함됩니다. Fold7은 기존 설치 26개와 Play 신규 설치 21개, Flip3는 기존 25개와 신규 22개로 각각 47개를 확인했습니다. 두 기기의 Play에서 Google 디지털 웰빙(20위), 글로벌 TikTok(39위), Xiaomi 파일 관리자(50위)는 설치할 수 없었습니다. 앱마다 대표 작업 하나를 선정했습니다. 공개 집계는 앱별 누적 설치 수를 제공합니다. [전 세계 누적 설치 순위](https://appsxray.com/most-downloaded) · [집계 방법](https://appsxray.com/about)
+- 두 폰 모두 `온톨로지`로 저장한 GitHub 조사가 자동완성됐고, 부자회사원 채널 제안에서 실제 영상 ID와 게시일을 확인했습니다. Codex 데스크톱에서 MCP 도구 20개를 조회했고 Claude Code에서도 연결 상태를 확인했습니다. S24는 이 회차의 실기기 점수에서 제외했습니다.
+- 두 폰의 AI 공유에서 키가 없거나 다른 키로 보낸 요청은 HTTP 401, 브라우저의 `Origin` 헤더가 붙은 요청은 HTTP 403으로 거부됐습니다.
+
+다음 명령은 로컬 검증과 보고서 재생성에 사용합니다. 실기기 시험은 위의 페어링을 먼저 완료한 폰에서 실행합니다. 시계 시험은 이름이 `Fold Remote · QA`로 시작하는 알람과 타이머를 생성합니다.
+
+```powershell
+npm test --prefix mcp
+node mcp/usability/run.mjs --phone 100.64.85.91
+node mcp/usability/report.mjs
+```
+
+보고서 생성기는 실측 파일을 읽으며, 이 저장소만 내려받았을 때는 배포한 HTML에 포함된 측정값으로 세 파일을 다시 생성할 수 있습니다.
 
 ## 버전별 변경 사항
 
 | 버전 | 변경 사항 |
 | --- | --- |
+| **2.0** | Tailscale PC용 MCP, 로컬 PC 등록, Android 설정·알람과 Play 앱 작업, 폰에 저장한 패턴 기반 추천을 추가했습니다. |
 | **1.10** | 원격 세션 중 폴더블을 다시 펼치면 보안 자격 증명이 없는 드래그 잠금에서 공유 앱 또는 뷰어로 복귀합니다. Fold7에서 닫힌 커버로 공유를 이어 가는 설정과 실기기 결과를 아래에 정리했습니다. |
 | **1.9** | 공유 폰의 해상도가 바뀐 뒤에도 전체 화면에서 원격 터치를 계속할 수 있습니다. S24 Ultra와 Z Flip3에서 양방향으로 확인했습니다. [v1.9 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9) |
 | **1.7** | 전체 화면에서는 바뀐 영역을 원본 해상도로 보내고, S24는 화면 수신·디코딩·그리기를 전용 워커에서 처리합니다. [v1.7 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.7) |

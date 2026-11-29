@@ -1,0 +1,821 @@
+[
+  {
+    "rank": 1,
+    "pkg": "com.google.android.gms",
+    "name": "Google Play services",
+    "installs": 27497027208,
+    "task": "Google 서비스 설정 열기",
+    "route": "google_settings",
+    "steps": [],
+    "markers": [
+      "Google 서비스",
+      "Google services",
+      "모든 서비스"
+    ]
+  },
+  {
+    "rank": 2,
+    "pkg": "com.google.android.youtube",
+    "name": "YouTube",
+    "installs": 24033667272,
+    "task": "유튜브에서 온톨로지 강의 검색",
+    "route": "https://www.youtube.com/results?search_query=온톨로지%20강의",
+    "steps": [],
+    "markers": [
+      "온톨로지 강의"
+    ]
+  },
+  {
+    "rank": 3,
+    "pkg": "com.google.android.tts",
+    "name": "Speech Recognition & Synthesis",
+    "installs": 23985656492,
+    "task": "음성 합성 속도 설정 찾기",
+    "route": "tts",
+    "steps": [],
+    "markers": [
+      "말하기 속도",
+      "음성 속도",
+      "Speech rate"
+    ]
+  },
+  {
+    "rank": 4,
+    "pkg": "com.android.chrome",
+    "name": "Google Chrome",
+    "installs": 23435347880,
+    "task": "Chrome에서 위키백과 온톨로지 문서 읽기",
+    "route": "wiki",
+    "steps": [],
+    "markers": [
+      "온톨로지"
+    ]
+  },
+  {
+    "rank": 5,
+    "pkg": "com.google.android.apps.maps",
+    "name": "Google Maps",
+    "installs": 22867562626,
+    "task": "지도에서 서울역 찾기",
+    "route": "geo:0,0?q=서울역",
+    "steps": [],
+    "markers": [
+      "서울역",
+      "Seoul Station"
+    ]
+  },
+  {
+    "rank": 6,
+    "pkg": "com.google.android.gm",
+    "name": "Gmail",
+    "installs": 22529494666,
+    "task": "Gmail에서 받는 사람을 비워 둔 새 메일 열기",
+    "route": "mail",
+    "steps": [],
+    "markers": [
+      "받는사람",
+      "받는 사람",
+      "Recipients",
+      "To"
+    ]
+  },
+  {
+    "rank": 7,
+    "pkg": "com.google.android.googlequicksearchbox",
+    "name": "Google",
+    "installs": 21926168357,
+    "task": "Google에서 서울 날씨 찾기",
+    "route": "google_search",
+    "steps": [],
+    "markers": [
+      "서울 날씨"
+    ]
+  },
+  {
+    "rank": 8,
+    "pkg": "com.google.android.marvin.talkback",
+    "name": "Android Accessibility Suite",
+    "installs": 18736638596,
+    "task": "접근성 설정에서 TalkBack 항목 찾기",
+    "route": "accessibility",
+    "steps": [],
+    "markers": [
+      "TalkBack",
+      "스크린 리더"
+    ]
+  },
+  {
+    "rank": 9,
+    "pkg": "com.google.android.webview",
+    "name": "Android System WebView",
+    "installs": 18077245211,
+    "task": "앱 안에서 WebView 문서 열기",
+    "route": "webview",
+    "steps": [],
+    "markers": [
+      "WebView 문서"
+    ]
+  },
+  {
+    "rank": 10,
+    "pkg": "com.google.android.apps.restore",
+    "name": "Android Switch",
+    "installs": 16101338926,
+    "task": "새 기기로 데이터 복사 안내 열기",
+    "route": "launch",
+    "steps": [],
+    "markers": [
+      "데이터 복사",
+      "데이터 전송",
+      "Copy data",
+      "Get started"
+    ]
+  },
+  {
+    "rank": 11,
+    "pkg": "com.google.android.apps.photos",
+    "name": "Google Photos",
+    "installs": 14964476948,
+    "task": "Google 포토 컬렉션 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "컬렉션",
+        "Collections"
+      ]
+    ],
+    "markers": [
+      "즐겨찾기",
+      "Favorites",
+      "기기에 있는 사진",
+      "On this device"
+    ]
+  },
+  {
+    "rank": 12,
+    "pkg": "com.google.android.apps.docs",
+    "name": "Google Drive",
+    "installs": 14750952782,
+    "task": "Drive에서 별표 표시한 파일 보기",
+    "route": "launch",
+    "steps": [
+      [
+        "중요 문서함",
+        "별표표시",
+        "Starred"
+      ]
+    ],
+    "markers": [
+      "중요 문서함",
+      "별표표시",
+      "Starred"
+    ]
+  },
+  {
+    "rank": 13,
+    "pkg": "com.google.android.apps.tachyon",
+    "name": "Google Meet",
+    "installs": 14186357835,
+    "task": "Meet에서 회의 코드 입력 화면 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "코드로 참여",
+        "코드 입력",
+        "Join with a code"
+      ]
+    ],
+    "markers": [
+      "회의 코드",
+      "Meeting code",
+      "코드 입력"
+    ]
+  },
+  {
+    "rank": 14,
+    "pkg": "com.google.android.inputmethod.latin",
+    "name": "Gboard - the Google Keyboard",
+    "installs": 14093801295,
+    "task": "Gboard 테마 선택 화면 열기",
+    "route": "ime",
+    "steps": [
+      [
+        "테마",
+        "Theme"
+      ]
+    ],
+    "markers": [
+      "내 테마",
+      "My themes",
+      "기본",
+      "Default"
+    ]
+  },
+  {
+    "rank": 15,
+    "pkg": "com.google.android.projection.gearhead",
+    "name": "Android Auto",
+    "installs": 12869422759,
+    "task": "Android Auto의 차량 연결 설정 열기",
+    "route": "android_auto",
+    "steps": [],
+    "markers": [
+      "자동차 연결",
+      "차량 연결",
+      "Connect a car"
+    ]
+  },
+  {
+    "rank": 16,
+    "pkg": "com.whatsapp",
+    "name": "WhatsApp",
+    "installs": 12562125755,
+    "task": "WhatsApp에서 보낼 연락처 선택 화면 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "새 채팅",
+        "New chat"
+      ]
+    ],
+    "markers": [
+      "연락처 선택",
+      "Select contact"
+    ]
+  },
+  {
+    "rank": 17,
+    "pkg": "com.google.android.videos",
+    "name": "Google TV",
+    "installs": 12296473447,
+    "task": "Google TV에서 콘텐츠 검색 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "검색",
+        "Search"
+      ]
+    ],
+    "markers": [
+      "영화 및 TV 프로그램 검색",
+      "Search movies and shows",
+      "영화 및 프로그램 검색"
+    ]
+  },
+  {
+    "rank": 18,
+    "pkg": "com.facebook.katana",
+    "name": "Facebook",
+    "installs": 12268213543,
+    "task": "Facebook에서 NASA 공개 페이지 보기",
+    "route": "https://www.facebook.com/NASA/",
+    "steps": [],
+    "markers": [
+      "NASA"
+    ]
+  },
+  {
+    "rank": 19,
+    "pkg": "com.google.android.apps.messaging",
+    "name": "Google Messages",
+    "installs": 12052764029,
+    "task": "Google 메시지에서 빈 대화 작성 열기",
+    "route": "sms",
+    "steps": [],
+    "markers": [
+      "받는사람",
+      "받는 사람",
+      "수신자",
+      "Recipients",
+      "To"
+    ]
+  },
+  {
+    "rank": 20,
+    "pkg": "com.google.android.apps.wellbeing",
+    "name": "Digital Wellbeing",
+    "installs": 11253192985,
+    "task": "디지털 웰빙의 사용 시간 대시보드 열기",
+    "route": "wellbeing",
+    "steps": [],
+    "markers": [
+      "스크린 타임",
+      "사용 시간",
+      "Screen time",
+      "Dashboard"
+    ]
+  },
+  {
+    "rank": 21,
+    "pkg": "com.google.android.calendar",
+    "name": "Google Calendar",
+    "installs": 10512222840,
+    "task": "Google 캘린더에서 지정한 날짜로 이동",
+    "route": "calendar",
+    "steps": [],
+    "markers": [
+      "12월 1일",
+      "12월 1일 화요일",
+      "December 1",
+      "Dec 1"
+    ]
+  },
+  {
+    "rank": 22,
+    "pkg": "com.sec.spp.push",
+    "name": "Samsung Push Service",
+    "installs": 9123249191,
+    "task": "Samsung Push Service의 알림 허용 상태 보기",
+    "route": "notifications",
+    "steps": [],
+    "markers": [
+      "알림 허용",
+      "Allow notifications",
+      "알림 받기"
+    ]
+  },
+  {
+    "rank": 23,
+    "pkg": "com.google.android.apps.youtube.music",
+    "name": "YouTube Music",
+    "installs": 8304528267,
+    "task": "YouTube Music에서 피아노 음악 검색",
+    "route": "https://music.youtube.com/search?q=피아노",
+    "steps": [],
+    "markers": [
+      "피아노"
+    ]
+  },
+  {
+    "rank": 24,
+    "pkg": "com.google.ar.core",
+    "name": "Google Play Services for AR",
+    "installs": 8263559013,
+    "task": "Google AR 뷰어에서 우주인 3D 모델 열기",
+    "route": "ar",
+    "steps": [],
+    "markers": [
+      "내 공간에서 보기",
+      "View in your space",
+      "AR로 보기",
+      "3D로 보기"
+    ]
+  },
+  {
+    "rank": 25,
+    "pkg": "com.google.android.apps.nbu.files",
+    "name": "Files by Google",
+    "installs": 8118336979,
+    "task": "Files by Google에서 다운로드 폴더 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "다운로드",
+        "Downloads"
+      ]
+    ],
+    "markers": [
+      "다운로드",
+      "Downloads"
+    ]
+  },
+  {
+    "rank": 26,
+    "pkg": "com.facebook.orca",
+    "name": "Messenger",
+    "installs": 7995695372,
+    "task": "Messenger에서 새 메시지 작성 화면 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "새 메시지",
+        "New message",
+        "작성",
+        "Compose"
+      ]
+    ],
+    "markers": [
+      "받는 사람",
+      "받는사람",
+      "To"
+    ]
+  },
+  {
+    "rank": 27,
+    "pkg": "com.instagram.android",
+    "name": "Instagram",
+    "installs": 7907528421,
+    "task": "Instagram에서 NASA 공개 프로필 보기",
+    "route": "https://www.instagram.com/nasa/",
+    "steps": [],
+    "markers": [
+      "NASA",
+      "nasa"
+    ]
+  },
+  {
+    "rank": 28,
+    "pkg": "com.google.android.ims",
+    "name": "Carrier Services",
+    "installs": 7804482504,
+    "task": "통신사 서비스의 RCS 채팅 설정 찾기",
+    "route": "rcs",
+    "steps": [],
+    "markers": [
+      "RCS 채팅",
+      "RCS chats",
+      "채팅 기능"
+    ]
+  },
+  {
+    "rank": 29,
+    "pkg": "com.google.android.as",
+    "name": "Android System Intelligence",
+    "installs": 7533602247,
+    "task": "실시간 자막 설정 찾기",
+    "route": "live_caption",
+    "steps": [],
+    "markers": [
+      "실시간 자막",
+      "Live Caption"
+    ]
+  },
+  {
+    "rank": 30,
+    "pkg": "com.google.android.as.oss",
+    "name": "Private Compute Services",
+    "installs": 7286786333,
+    "task": "Private Compute Services의 저장공간 항목 보기",
+    "route": "app_info",
+    "steps": [
+      [
+        "저장공간",
+        "Storage"
+      ]
+    ],
+    "markers": [
+      "캐시",
+      "Cache"
+    ]
+  },
+  {
+    "rank": 31,
+    "pkg": "com.google.android.contacts",
+    "name": "Contacts",
+    "installs": 6810136683,
+    "task": "Google 연락처에서 빈 연락처 작성 화면 열기",
+    "route": "contact",
+    "steps": [],
+    "markers": [
+      "이름",
+      "First name",
+      "성명"
+    ]
+  },
+  {
+    "rank": 32,
+    "pkg": "com.google.android.apps.googleassistant",
+    "name": "Google Assistant",
+    "installs": 6292290432,
+    "task": "Google 어시스턴트의 질문 입력 화면 열기",
+    "route": "assistant",
+    "steps": [],
+    "markers": [
+      "무엇을 도와드릴까요",
+      "무엇을 도와드릴까요?",
+      "How can I help",
+      "Ask anything"
+    ]
+  },
+  {
+    "rank": 33,
+    "pkg": "com.google.android.play.games",
+    "name": "Google Play Games",
+    "installs": 6190303713,
+    "task": "Play 게임의 게임 탐색 화면 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "탐색",
+        "둘러보기",
+        "Explore",
+        "라이브러리",
+        "Library"
+      ]
+    ],
+    "markers": [
+      "탐색",
+      "둘러보기",
+      "Explore",
+      "라이브러리",
+      "Library"
+    ]
+  },
+  {
+    "rank": 34,
+    "pkg": "com.microsoft.skydrive",
+    "name": "Microsoft OneDrive",
+    "installs": 6182197498,
+    "task": "OneDrive에서 공유 탭 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "공유",
+        "공유됨",
+        "Shared"
+      ]
+    ],
+    "markers": [
+      "공유",
+      "공유됨",
+      "Shared"
+    ]
+  },
+  {
+    "rank": 35,
+    "pkg": "com.sec.android.app.myfiles",
+    "name": "Samsung My Files",
+    "installs": 6080582857,
+    "task": "삼성 내 파일에서 다운로드 폴더 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "다운로드",
+        "Downloads"
+      ]
+    ],
+    "markers": [
+      "다운로드",
+      "Downloads"
+    ]
+  },
+  {
+    "rank": 36,
+    "pkg": "com.google.android.dialer",
+    "name": "Phone by Google",
+    "installs": 6012590371,
+    "task": "Google 전화의 다이얼패드 열기",
+    "route": "dial",
+    "steps": [],
+    "markers": [
+      "키패드",
+      "다이얼패드",
+      "Keypad",
+      "1"
+    ]
+  },
+  {
+    "rank": 37,
+    "pkg": "com.samsung.android.lool",
+    "name": "Device Care",
+    "installs": 5469027431,
+    "task": "디바이스 케어에서 배터리 사용량 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "배터리",
+        "Battery"
+      ]
+    ],
+    "markers": [
+      "배터리 사용량",
+      "Battery usage",
+      "배터리 활동"
+    ]
+  },
+  {
+    "rank": 38,
+    "pkg": "com.sec.android.app.clockpackage",
+    "name": "Clock",
+    "installs": 5291245493,
+    "task": "삼성 시계에서 스톱워치 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "스톱워치",
+        "Stopwatch"
+      ]
+    ],
+    "markers": [
+      "시작",
+      "Start"
+    ]
+  },
+  {
+    "rank": 39,
+    "pkg": "com.zhiliaoapp.musically",
+    "name": "TikTok - Videos, Shop & LIVE",
+    "installs": 4800658875,
+    "task": "TikTok에서 고양이 공개 영상 찾기",
+    "route": "https://www.tiktok.com/search?q=고양이",
+    "steps": [],
+    "markers": [
+      "고양이"
+    ]
+  },
+  {
+    "rank": 40,
+    "pkg": "com.snapchat.android",
+    "name": "Snapchat: Chat with friends",
+    "installs": 4371243734,
+    "task": "Snapchat에서 렌즈 탐색 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "렌즈 탐색",
+        "Explore Lenses",
+        "탐색",
+        "Explore"
+      ]
+    ],
+    "markers": [
+      "렌즈",
+      "Lenses",
+      "렌즈 탐색"
+    ]
+  },
+  {
+    "rank": 41,
+    "pkg": "com.google.android.apps.magazines",
+    "name": "Google News - Daily Headlines",
+    "installs": 4327929587,
+    "task": "Google 뉴스에서 주요 뉴스 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "헤드라인",
+        "Headlines",
+        "주요 뉴스"
+      ]
+    ],
+    "markers": [
+      "주요 뉴스",
+      "헤드라인",
+      "Headlines"
+    ]
+  },
+  {
+    "rank": 42,
+    "pkg": "com.facebook.lite",
+    "name": "Facebook Lite",
+    "installs": 4302210162,
+    "task": "Facebook Lite에서 NASA 공개 페이지 열기",
+    "route": "https://www.facebook.com/NASA/",
+    "steps": [],
+    "markers": [
+      "NASA"
+    ]
+  },
+  {
+    "rank": 43,
+    "pkg": "com.google.android.keep",
+    "name": "Google Keep - Notes and lists",
+    "installs": 4187002399,
+    "task": "Keep에서 빈 텍스트 메모 열기",
+    "route": "note",
+    "steps": [],
+    "markers": [
+      "제목",
+      "Title",
+      "메모",
+      "Note"
+    ]
+  },
+  {
+    "rank": 44,
+    "pkg": "com.google.ar.lens",
+    "name": "Google Lens",
+    "installs": 4039230559,
+    "task": "Google 렌즈에서 번역 모드 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "번역",
+        "Translate"
+      ]
+    ],
+    "markers": [
+      "번역",
+      "Translate"
+    ]
+  },
+  {
+    "rank": 45,
+    "pkg": "com.sec.android.app.sbrowser",
+    "name": "Samsung Browser",
+    "installs": 4038420090,
+    "task": "삼성 인터넷에서 위키백과 온톨로지 문서 읽기",
+    "route": "wiki",
+    "steps": [],
+    "markers": [
+      "온톨로지"
+    ]
+  },
+  {
+    "rank": 46,
+    "pkg": "com.miui.player",
+    "name": "Mi Music",
+    "installs": 3922600806,
+    "task": "Mi Music에서 음악 검색 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "검색",
+        "Search"
+      ]
+    ],
+    "markers": [
+      "노래 검색",
+      "Search songs",
+      "음악 검색"
+    ]
+  },
+  {
+    "rank": 47,
+    "pkg": "com.google.android.apps.books",
+    "name": "Google Play Books & Audiobooks",
+    "installs": 3861410585,
+    "task": "Google Play 북에서 오디오북 둘러보기",
+    "route": "launch",
+    "steps": [
+      [
+        "오디오북",
+        "Audiobooks"
+      ]
+    ],
+    "markers": [
+      "오디오북",
+      "Audiobooks"
+    ]
+  },
+  {
+    "rank": 48,
+    "pkg": "com.google.android.apps.subscriptions.red",
+    "name": "Google One",
+    "installs": 3769154929,
+    "task": "Google One에서 저장용량 요약 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "저장용량",
+        "저장공간",
+        "Storage"
+      ]
+    ],
+    "markers": [
+      "저장용량",
+      "저장공간",
+      "Storage"
+    ]
+  },
+  {
+    "rank": 49,
+    "pkg": "com.google.android.calculator",
+    "name": "Calculator",
+    "installs": 3709933874,
+    "task": "Google 계산기로 2 더하기 3 계산",
+    "route": "launch",
+    "steps": [
+      [
+        "2"
+      ],
+      [
+        "+",
+        "더하기",
+        "plus"
+      ],
+      [
+        "3"
+      ],
+      [
+        "=",
+        "같음",
+        "계산",
+        "등호",
+        "계산 결과",
+        "equals"
+      ]
+    ],
+    "markers": [
+      "5"
+    ]
+  },
+  {
+    "rank": 50,
+    "pkg": "com.mi.android.globalFileexplorer",
+    "name": "File Manager",
+    "installs": 3688337830,
+    "task": "파일 관리자에서 다운로드 폴더 열기",
+    "route": "launch",
+    "steps": [
+      [
+        "다운로드",
+        "Downloads"
+      ]
+    ],
+    "markers": [
+      "다운로드",
+      "Downloads"
+    ]
+  }
+]

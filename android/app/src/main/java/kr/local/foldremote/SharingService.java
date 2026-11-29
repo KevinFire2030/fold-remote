@@ -46,6 +46,11 @@ public final class SharingService extends Service {
     return service != null && service.server.watching();
   }
 
+  static AgentEndpoint agent() {
+    SharingService s=current;
+    return s==null ? null : s.server.agent;
+  }
+
   private final Runnable check =
       () -> {
         if (server != null && !local.equals(Tailnet.local(this))) stopSelf();
@@ -76,6 +81,7 @@ public final class SharingService extends Service {
     }
     if (server != null) return START_NOT_STICKY;
     String peer = intent.getStringExtra("viewer");
+    boolean ai = intent.getBooleanExtra("ai",false);
     local = Tailnet.local(this);
     Intent consent = intent.getParcelableExtra("projection");
     getSystemService(NotificationManager.class)
@@ -93,7 +99,7 @@ public final class SharingService extends Service {
     Notification note =
         new Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.presence_video_online)
-            .setContentTitle("Fold Remote 화면 공유 중")
+            .setContentTitle(ai ? "Fold Remote · AI PC 공유 중" : "Fold Remote 화면 공유 중")
             .setContentText(
                 Tailnet.name(this, local, peer == null ? "" : peer) + "에서 화면과 터치를 사용할 수 있습니다")
             .setContentIntent(open)
@@ -122,11 +128,11 @@ public final class SharingService extends Service {
               .getMediaProjection(Activity.RESULT_OK, consent);
       if (projection == null) throw new IllegalStateException("Missing projection");
       server =
-          new DirectServer(this, local, peer, ((FoldRemoteApp) getApplication()).hostMediaMute());
+          new DirectServer(this, local, peer, ((FoldRemoteApp) getApplication()).hostMediaMute(), ai);
       server.start(15000, true);
       video = new ProjectionStream(this, projection, server, this::stopSelf);
       video.start();
-      if (Build.VERSION.SDK_INT >= 29 && intent.getBooleanExtra("audio", false)) {
+      if (!ai && Build.VERSION.SDK_INT >= 29 && intent.getBooleanExtra("audio", false)) {
         try {
           audio = new PlaybackStream(this, projection, server);
         } catch (RuntimeException e) {
@@ -135,6 +141,7 @@ public final class SharingService extends Service {
       }
       allowed = peer;
       current = this;
+      if(ai)RemoteAccess.configureEvents();
       unfold = new UnfoldRecovery(this, SharingService::connected,
           () -> UnfoldReturnActivity.forSharedScreen(this));
       unfold.start();
@@ -154,6 +161,7 @@ public final class SharingService extends Service {
   @Override
   public void onDestroy() {
     if (current == this) current = null;
+    if(server!=null && server.agent!=null)RemoteAccess.configureEvents();
     if (unfold != null) unfold.stop();
     main.removeCallbacksAndMessages(null);
     if (networks != null) {

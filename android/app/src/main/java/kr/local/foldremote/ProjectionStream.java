@@ -44,6 +44,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private VirtualDisplay virtual;
   private ImageReader reader;
   private Bitmap bitmap, preview;
+  private String capturedApp = "";
   private Canvas previewCanvas;
   private final Paint previewFilter = new Paint(Paint.FILTER_BITMAP_FLAG);
   private final Rect crop = new Rect(), previewBounds = new Rect();
@@ -69,6 +70,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
       new MediaProjection.Callback() {
         @Override
         public void onStop() {
+          if (server.agent != null) server.agent.stop();
           android.util.Log.i("FoldCapture", "Android ended the screen sharing session");
           stopped.run();
         }
@@ -261,7 +263,9 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
       }
       if (!lastWasTiled) {
         if (tiles != null) { tiles.close(); tiles = null; }
+        String app = server.agent == null ? "" : RemoteAccess.agentSurface();
         copyContent(plane);
+        capturedApp = !app.isEmpty() && app.equals(RemoteAccess.agentSurface()) ? app : "";
         if (moving && server.prefersPreview() && Math.max(bitmap.getWidth(), bitmap.getHeight()) > PREVIEW_EDGE)
           publish(previewFrame(), PREVIEW_QUALITY);
         else publish(bitmap, quality);
@@ -342,13 +346,14 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
   private void publish(Bitmap picture, int quality) {
     compressed.reset();
     if (!picture.compress(Bitmap.CompressFormat.JPEG, quality, compressed)) return;
-    server.frame(compressed.toByteArray(), picture == bitmap);
+    server.frame(compressed.toByteArray(), picture == bitmap, capturedApp);
     if (published++ == 0)
       android.util.Log.d(
           "FoldCapture", "First frame " + picture.getWidth() + "x" + picture.getHeight());
   }
 
   private void recycle() {
+    capturedApp = "";
     handler.removeCallbacks(sendDetail);
     if (tiles != null) { tiles.close(); tiles = null; }
     lastWasTiled = false;
