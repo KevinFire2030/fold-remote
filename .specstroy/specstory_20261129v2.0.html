@@ -33,8 +33,8 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 @media print{main{max-width:none;padding:0}.directory,.files{display:none}.bubble{border:1px solid #dce6f1}pre{white-space:pre-wrap}.turn{break-inside:auto}}
 </style>
 </head>
-<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:52:333" data-sealed="52">
-<header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 52개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
+<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:53:359" data-sealed="52">
+<header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 53개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-2">안보여 -&gt; 다시 실행</a></li>
 <li><a href="#turn-3">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-4">승인</a></li>
@@ -85,7 +85,8 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 <li><a href="#turn-49">v1.9 기준으로 -&gt; v1.10 브랜치 생성 -&gt; S24에서 Fold7과 Flip3에 각각 접속 -&gt; 실제로 접고 펼치기 3회씩 -&gt; 해상도 자동…</a></li>
 <li><a href="#turn-50">v1.10 -&gt; Fold7 접었다 펼치면 화면 공유 재승인이 필요한 문제랑 Flip3 화면을 직접 깨워야 하는 문제 -&gt; 원인 확인하고 자동 복구되…</a></li>
 <li><a href="#turn-51">v1.10 -&gt; 접고 펼칠 때 자동 복구 개선 내용이랑 6방향 실기기 비교 결과, 닫힌 Flip3의 제한을 정리한 README.md 포함해서 -&gt; …</a></li>
-<li><a href="#turn-52">v1.10 릴리즈 기준으로 -&gt; v2.0 브랜치 생성 -&gt; 깃허브에 푸쉬해줘</a></li></ol></details></header>
+<li><a href="#turn-52">v1.10 릴리즈 기준으로 -&gt; v2.0 브랜치 생성 -&gt; 깃허브에 푸쉬해줘</a></li>
+<li><a href="#turn-53">v2.0 -&gt; 지금까지는(\~1.10) 사람이 폰 to 폰 원격 접속 -&gt; 조작할수 있는 기능 중심 -&gt; v2.x는 Tailscale이 설치된 다른…</a></li></ol></details></header>
 <section class="turn" id="turn-1"><time class="when" datetime="2026-11-23T09:53:37+09:00">2026년 11월 23일 오전 9:53</time>
 <article class="user" aria-label="사용자"><div class="bubble"><p>scrcpy -&gt; 실행해줘</p></div></article>
 <details class="work"><summary>17초 작업함</summary><ol><li><time class="time">09:53</time><p>scrcpy를 실행하고 연결 상태를 확인하겠습니다.</p></li></ol></details>
@@ -690,6 +691,28 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 <details class="work"><summary>1분 14초 작업함</summary><ol><li><time class="time">13:21</time><p><code>v1.10</code> 릴리즈 태그가 가리키는 커밋을 확인한 뒤, 그 커밋에서 <code>v2.0</code> 브랜치를 만들어 GitHub에 푸시하겠습니다.</p></li></ol></details>
 <article class="reply" aria-label="Codex"><p><code>v1.10</code> 릴리즈 커밋 <code>c8a2e71</code>에서 <strong><code>v2.0</code> 브랜치를 생성해 GitHub에 푸시했습니다.</strong> <a href="https://github.com/KevinFire2030/fold-remote/tree/v2.0">GitHub v2.0 브랜치</a></p>
 <p>로컬 작업 브랜치도 <code>v2.0</code>으로 전환했습니다. 첫 푸시에서 v2.0 대화 기록이 자동으로 추가됐고, 로컬과 원격 커밋이 일치하는 것을 확인했습니다.</p></article>
+</section>
+<section class="turn" id="turn-53"><time class="when" datetime="2026-11-29T13:43:08+09:00">2026년 11월 29일 오후 1:43</time>
+<article class="user" aria-label="사용자"><div class="bubble"><p>v2.0 -&gt; 지금까지는(\~1.10) 사람이 폰 to 폰 원격 접속 -&gt; 조작할수 있는 기능 중심 -&gt; v2.x는 Tailscale이 설치된 다른 PC의 ai(codex, claude)가 Tailscale에 접속된 폰을 지금까지 구현한 remote 기능을 바탕으로 완벽하게 100% 조작(컨트롤, 설정부터 앱 실행 등)하는 mcp 구현 -&gt; 다시말해, 지금처럼 USB -&gt; adb가 아니라 -&gt; Tailscale 위에서 TCP/IP로 폰 조작 -&gt; 다른 PC의 ai agent에서 mcp 등록하면 폰을 제어할수 있도록</p>
+<p>mcp -&gt; 자동완성 기능 구현 -&gt; 폰에서 사용자의 폰 사용 패턴을 읽와서 -&gt; 프롬프트 자동 완성 -&gt; 예를 들면, 유튜브 -&gt; 부자회사원 채널 자주봄 -&gt; 프롬프트에 유튜브라고 입력하면 -&gt; 자주쓰는 패턴을 읽어와서 -&gt; 유뷰브 -&gt; 부자회사원 채널 -&gt; 새로 등록한 영상이 있는데 시청하겠어요? -&gt; 이런 식으로 제안 -&gt; 다른 예시로 -&gt; 프롬프트에 온톨로지라고 입려하면 평소 폰에서 -&gt; 온톨로지 관련 -&gt; 했던 -&gt; 일(task)들 (웹검색, 관련 강의 검색, 깃허브 등)을 보고 -&gt; 이어서 진행할수 있게 제안 -&gt; 최근에 깃허브 -&gt; 엔비디어 오토 온톨로지 -&gt; 검색 -&gt; 과거 했던 패턴을 보고 -&gt; 이어서 할수 있는 작업 제안</p>
+<p>이 기능 구현을 위해 -&gt; apk에 -&gt; 폰이 켜져 있는동안 -&gt; 사용자가 무슨 조작을 하는지 -&gt; 백그라운에서 관찰 -&gt; 저장하는 기능이 추가 구현 필요 -&gt; 사용자 패턴 분석 -&gt; mcp에서 폰에 저장되어 있는 사용자 패턴 데이터 -&gt; 조회 할수 있게 -&gt; 기능 구현</p>
+<p>1차 기능 구현 완료 -&gt; 3대의 폰에서 -&gt; 동작 확인 -&gt; 필요시 수정 -&gt; 깃허브에 푸쉬까지 -&gt; 이어서 진행 </p>
+<p>나 -&gt; 이제 -&gt; 외출함 -&gt; 중간에 승인 할수 없으니까 -&gt; 필요한거 있으면 -&gt; 알려주고 -&gt; 나머지는 니가 알아서 -&gt; 판단 -&gt; 진행</p></div></article>
+<details class="work"><summary>진행 메시지</summary><ol><li><time class="time">13:43</time><p><code>v2.0</code>에서 PC의 AI가 Tailscale로 폰에 접속하는 MCP와, 폰에 저장한 사용 패턴으로 다음 작업을 제안하는 기능을 구현하겠습니다. 먼저 기존 원격 제어 코드와 세 기기의 연결·승인 상태를 확인하겠습니다. Android가 기기에서 직접 승인을 요구하는 부분과 실제로 원격 검증한 범위는 구분해 기록하겠습니다.</p></li><li><time class="time">13:44</time><p>세 폰 모두 USB와 Tailscale에 연결돼 있습니다. 개발 중 APK 설치에는 USB를 쓰고, 제어 시험은 PC에서 각 폰의 Tailscale 주소로 보내겠습니다. 다른 PC에서 따라 할 수 있도록 <code>openai-docs</code> 스킬과 실제 CLI 도움말로 Codex의 MCP 등록 방식도 확인하겠습니다.</p></li><li><time class="time">13:48</time><p>PC에 등록할 MCP는 폰 앱의 Tailscale 주소로 직접 연결하도록 구성하겠습니다. 폰에서 선택한 PC만 제어할 수 있게 하고, 자동완성에는 사용자가 켠 앱 사용 집계와 저장하거나 실행한 검색·채널 작업을 쓰겠습니다. 유튜브의 새 영상은 공개 피드에서 확인된 경우에만 제안합니다. Android 보안 잠금과 화면 공유 승인은 그대로 적용됩니다.</p></li></ol></details>
+<article class="reply" aria-label="Codex"><p>v2.0 APK 빌드가 끝나기 전 S24의 USB가 분리됐습니다. S24는 Tailscale에 온라인이지만 설치된 v1.10에는 APK를 원격 업데이트하는 기능이 없습니다. S24까지 이번 실기기 검증에 포함하려면 데이터 USB로 다시 연결하거나, 나중에 S24에서 v2.0 APK를 설치하고 AI 공유를 한 번 승인해야 합니다. 답변을 기다리지 않고 Fold7·Flip3 검증과 GitHub 푸시는 계속하겠습니다.</p></article>
+<article class="user" aria-label="사용자"><div class="bubble"><p>s24 -&gt; 외출해야해서 -&gt; 이 PC usb에 분리 -&gt; 기본 테스트는 fold7, flip3로 하고 -&gt; s24 테스트가 필요하면 -&gt; tailscale -&gt; tip/ip로 조작 해줘</p></div></article>
+<details class="work"><summary>진행 메시지</summary><ol><li><time class="time">13:57</time><p>기본 실기기 검증은 Fold7과 Flip3로 진행하겠습니다. S24는 USB 분리 상태로 두고, 추가 확인이 필요할 때만 Tailscale TCP/IP로 접근하겠습니다.</p></li><li><time class="time">14:00</time><p>Fold7과 Flip3에 v2.0 테스트 APK를 설치했습니다. 이제 PC에서 Tailscale 주소로 두 폰에 연결해 앱 실행, 화면 확인, 터치, 작업 제안이 실제로 동작하는지 검증하겠습니다. S24는 외출 중에도 그대로 쓰실 수 있게 USB 테스트에서 제외했습니다.</p></li></ol></details>
+<article class="user" aria-label="사용자"><div class="bubble"><p>기본 구현이 끝나면 -&gt; 100가지 실 사용성 테스트 시나리오 작성 -&gt; mcp 연결 -&gt; flod/flip에서 제대로 동작하는지 채점 -&gt; html 분석 리포트 -&gt; 3종 생성</p></div></article>
+<details class="work"><summary>진행 메시지</summary><ol><li><time class="time">14:02</time><p>100개 시나리오를 Fold7과 Flip3에 같은 기준으로 적용하겠습니다. HTML은 두 기기를 나란히 보는 종합 보고서와 기기별 상세 보고서 두 개로 만들고, 각 항목에 기대 동작과 실제 측정값을 남기겠습니다.</p></li></ol></details>
+<article class="user" aria-label="사용자"><div class="bubble"><p>100개 시나리오 -&gt; 폰 설정 시나리오 -&gt; 예를 들면, 알람 설정, 테마바꾸기 등 -&gt; 폰 기본 기능 제어 관련 50개 -&gt; 나머지 50개는 -&gt; 구글 플레이 -&gt; 다운로드 기준 -&gt; top50개 설치 -&gt; 자주 사용하는 앱 -&gt; 가장 많이 사용하는 시나리오 작성 -&gt; 동작 테스트</p></div></article>
+<details class="work"><summary>진행 메시지</summary><ol><li><time class="time">14:05</time><p>말씀하신 대로 <strong>폰 기본 기능 50개와 인기 앱 50개</strong>로 구성하겠습니다. 알람과 테마 변경은 설정 후 실제 상태까지 확인하고, 인기 앱은 다운로드 순위의 출처와 기준일을 기록하겠습니다. 로그인이나 본인 인증이 필요한 경우에는 실제로 도달한 단계까지 채점하겠습니다.</p></li></ol></details>
+<article class="user" aria-label="사용자"><div class="bubble"><p>로그인은 -&gt; 가능하면 -&gt; 구글 로그인으로 진행</p></div></article>
+<details class="work"><summary>진행 메시지</summary><ol><li><time class="time">14:05</time><p>로그인이 필요한 앱은 기존 Google 계정으로 진행하겠습니다. 각 보고서에는 로그인 성공, 추가 본인 인증에서 중단, 앱 기능까지 완료를 구분해 실제로 확인한 범위를 표시하겠습니다.</p></li><li><time class="time">14:11</time><p>인기 앱은 전 세계 Google Play 누적 설치 수 1~50위로 확정했습니다. 순위에는 Android System WebView처럼 원래 폰에 들어 있는 구성요소도 있습니다. 이런 항목은 해당 기능을 쓰는 앱에서 시험하고, 이미 설치된 앱과 이번에 Play에서 새로 설치한 앱을 따로 기록하겠습니다. <a href="https://appsxray.com/most-downloaded">순위와 설치 수</a></p></li><li><time class="time">14:21</time><p>Fold7에서는 원래 있던 26개에 더해 14개가 새로 설치된 것을 확인했습니다. 나머지는 다운로드 대기와 Play 호환 제한을 구분해 다시 확인하고 있습니다. Flip3는 같은 앱 상세 페이지에서도 다른 화면이 떠서 설치가 어디에서 멈추는지 확인 중입니다.</p></li><li><time class="time">14:29</time><p>두 폰 모두 상위 50개 중 <strong>47개 설치</strong>를 확인했습니다. Fold7에는 21개, Flip3에는 22개를 새로 설치했습니다. 나머지 3개는 두 기기 모두 공식 Play 스토어에서 제공되지 않아 해당 순위 그대로 ‘설치 제한’으로 기록합니다.</p></li><li><time class="time">14:34</time><p>두 폰 모두 PC의 등록 키를 인증했고, Tailscale TCP로 실제 모델명과 음량을 읽었습니다. 등록하지 않은 요청은 두 기기에서 모두 <code>401</code>, 브라우저에서 보낸 요청은 <code>403</code>으로 거부됐습니다. 이제 같은 MCP 연결에서 알람·테마 변경과 앱별 작업의 최종 화면을 채점하고 있습니다.</p></li><li><time class="time">14:36</time><p>첫 측정에서 Android가 설정 화면을 실제로 열었는데도 MCP는 이전 앱을 보고하는 경우를 찾았습니다. 이 문제는 테마 변경과 앱별 채점에 모두 영향을 줘서, AI 공유 중에는 현재 포커스를 가진 창을 확인하도록 수정했습니다. 같은 100개 시나리오를 다시 실행해 결과를 비교하겠습니다.</p></li><li><time class="time">14:46</time><p>Fold7에서 다크 테마를 실제로 적용하고 라이트 테마로 복원한 뒤 시스템 값까지 확인했습니다. Flip3에서는 측정 준비 중 화면 자동 꺼짐이 반복돼, 재시험 동안만 USB 충전 시 화면을 유지하고 종료 후 원래 설정으로 복원하겠습니다. 채점하는 앱·설정 명령은 계속 Tailscale MCP로 보냅니다.</p></li><li><time class="time">14:58</time><p>Flip3에서는 실제 1080×2640 화면을 받아 탭과 스크롤 완료 응답까지 확인했습니다. 두 폰 모두 저장한 온톨로지 작업이 MCP 자동완성에 나타났고, 부자회사원 채널은 공개 영상 ID와 게시일을 확인했습니다. Google 계정으로 진행한 경우와 앱이 추가 인증이나 권한을 요구한 경우도 보고서에 구분하고 있습니다.</p></li></ol></details>
+<article class="user" aria-label="사용자"><div class="bubble"><p>중간보고 -&gt; 진행경과와 완료 예상 시간</p></div></article>
+<details class="work"><summary>진행 메시지</summary><ol><li><time class="time">15:09</time><p>Fold7과 Flip3에서 각각 기본 기능 50개와 앱 50개를 실행했습니다. 지금은 재시험 결과를 대조하고 있습니다. 남은 작업은 테스트 설정 복원, HTML 보고서 3종 검증, GitHub 푸시입니다.</p></li></ol></details>
+<article class="reply" aria-label="Codex"><p><strong>15:09 한국시간 기준, GitHub 푸시까지 15:35~15:50 완료 예상입니다.</strong> Fold7·Flip3에서 총 200건을 실행했고, 다운로드 상위 50개 중 47개를 두 폰에 각각 설치·확인했습니다. 두 폰 모두 Tailscale을 통한 화면 수신·탭·스크롤과 작업 자동완성이 동작했습니다. Fold7의 기본 계산기와 일부 앱의 로그인·권한 화면에서 차이가 있어, 성공·부분 성공·실패를 나눠 기록 중입니다.</p></article>
+<details class="work"><summary>진행 기록</summary><ol><li><time class="time">15:18</time><p>Flip3에서 디스플레이 설정을 요청해도 직전에 열었던 ‘앱 정보’가 다시 나타나는 경우를 재현했습니다. 요청한 설정 화면을 앞으로 가져오도록 수정했고, 최종 APK로 두 폰의 100개 시나리오를 다시 측정하겠습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태인 것도 확인했습니다.</p></li><li><time class="time">15:24</time><p>최종 APK로 200건을 다시 실행했습니다. 두 폰 모두 다크 모드 적용과 라이트 모드 복원이 확인됐고, 점수는 Fold7이 63.5점에서 66.5점으로, Flip3가 61점에서 65.5점으로 올랐습니다. 지금은 테스트 알람과 PC 등록을 정리하고, 보고서에 표시되는 수치를 원자료와 대조하고 있습니다.</p></li></ol></details>
+<details class="files"><summary>변경 파일 27개<span class="totals"><span class="plus">+2279</span> <span class="minus">−212</span></span></summary><ul><li>mcp/package.json <span class="plus">+14</span> <span class="minus">−1</span></li><li>android/app/build.gradle <span class="plus">+2</span> <span class="minus">−2</span></li><li>android/app/src/main/java/kr/local/foldremote/TaskPatterns.java <span class="plus">+168</span> <span class="minus">−0</span></li><li>android/app/src/main/AndroidManifest.xml <span class="plus">+11</span> <span class="minus">−1</span></li><li>android/app/src/main/res/values/strings.xml <span class="plus">+2</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentApps.java <span class="plus">+60</span> <span class="minus">−0</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentPairing.java <span class="plus">+89</span> <span class="minus">−20</span></li><li>android/app/src/main/java/kr/local/foldremote/PatternActivity.java <span class="plus">+124</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/RemoteAccess.java <span class="plus">+130</span> <span class="minus">−12</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentEndpoint.java <span class="plus">+300</span> <span class="minus">−11</span></li><li>android/app/src/main/java/kr/local/foldremote/ProjectionStream.java <span class="plus">+6</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/DirectServer.java <span class="plus">+26</span> <span class="minus">−5</span></li><li>android/app/src/main/java/kr/local/foldremote/SharingService.java <span class="plus">+11</span> <span class="minus">−3</span></li><li>android/app/src/main/java/kr/local/foldremote/MainActivity.java <span class="plus">+79</span> <span class="minus">−13</span></li><li>mcp/pair.mjs <span class="plus">+57</span> <span class="minus">−12</span></li><li>mcp/phone.mjs <span class="plus">+61</span> <span class="minus">−0</span></li><li>mcp/youtube.mjs <span class="plus">+88</span> <span class="minus">−0</span></li><li>mcp/server.mjs <span class="plus">+161</span> <span class="minus">−38</span></li><li>android/app/src/main/java/kr/local/foldremote/DeviceActions.java <span class="plus">+174</span> <span class="minus">−4</span></li><li>android/app/src/main/java/kr/local/foldremote/PublicPreviewActivity.java <span class="plus">+17</span> <span class="minus">−0</span></li><li>android/app/src/main/java/kr/local/foldremote/PlayTasks.java <span class="plus">+184</span> <span class="minus">−10</span></li><li>mcp/usability/run.mjs <span class="plus">+252</span> <span class="minus">−40</span></li><li>mcp/usability/report.mjs <span class="plus">+142</span> <span class="minus">−31</span></li><li>mcp/test/protocol.test.mjs <span class="plus">+38</span> <span class="minus">−0</span></li><li>README.md <span class="plus">+78</span> <span class="minus">−6</span></li><li>.gitignore <span class="plus">+2</span> <span class="minus">−0</span></li><li>android/app/src/main/assets/play-catalog.json <span class="plus">+3</span> <span class="minus">−0</span></li></ul></details>
 </section>
 <details class="plain"><summary>전체 대화 원문</summary><pre>2026년 11월 23일 오전 9:53
 
@@ -2093,5 +2116,93 @@ Codex · 진행
 Codex
 `v1.10` 릴리즈 커밋 `c8a2e71`에서 **`v2.0` 브랜치를 생성해 GitHub에 푸시했습니다.** [GitHub v2.0 브랜치](https://github.com/KevinFire2030/fold-remote/tree/v2.0)
 
-로컬 작업 브랜치도 `v2.0`으로 전환했습니다. 첫 푸시에서 v2.0 대화 기록이 자동으로 추가됐고, 로컬과 원격 커밋이 일치하는 것을 확인했습니다.</pre></details>
+로컬 작업 브랜치도 `v2.0`으로 전환했습니다. 첫 푸시에서 v2.0 대화 기록이 자동으로 추가됐고, 로컬과 원격 커밋이 일치하는 것을 확인했습니다.
+
+2026년 11월 29일 오후 1:43
+
+사용자
+v2.0 -&gt; 지금까지는(\~1.10) 사람이 폰 to 폰 원격 접속 -&gt; 조작할수 있는 기능 중심 -&gt; v2.x는 Tailscale이 설치된 다른 PC의 ai(codex, claude)가 Tailscale에 접속된 폰을 지금까지 구현한 remote 기능을 바탕으로 완벽하게 100% 조작(컨트롤, 설정부터 앱 실행 등)하는 mcp 구현 -&gt; 다시말해, 지금처럼 USB -&gt; adb가 아니라 -&gt; Tailscale 위에서 TCP/IP로 폰 조작 -&gt; 다른 PC의 ai agent에서 mcp 등록하면 폰을 제어할수 있도록
+
+mcp -&gt; 자동완성 기능 구현 -&gt; 폰에서 사용자의 폰 사용 패턴을 읽와서 -&gt; 프롬프트 자동 완성 -&gt; 예를 들면, 유튜브 -&gt; 부자회사원 채널 자주봄 -&gt; 프롬프트에 유튜브라고 입력하면 -&gt; 자주쓰는 패턴을 읽어와서 -&gt; 유뷰브 -&gt; 부자회사원 채널 -&gt; 새로 등록한 영상이 있는데 시청하겠어요? -&gt; 이런 식으로 제안 -&gt; 다른 예시로 -&gt; 프롬프트에 온톨로지라고 입려하면 평소 폰에서 -&gt; 온톨로지 관련 -&gt; 했던 -&gt; 일(task)들 (웹검색, 관련 강의 검색, 깃허브 등)을 보고 -&gt; 이어서 진행할수 있게 제안 -&gt; 최근에 깃허브 -&gt; 엔비디어 오토 온톨로지 -&gt; 검색 -&gt; 과거 했던 패턴을 보고 -&gt; 이어서 할수 있는 작업 제안
+
+이 기능 구현을 위해 -&gt; apk에 -&gt; 폰이 켜져 있는동안 -&gt; 사용자가 무슨 조작을 하는지 -&gt; 백그라운에서 관찰 -&gt; 저장하는 기능이 추가 구현 필요 -&gt; 사용자 패턴 분석 -&gt; mcp에서 폰에 저장되어 있는 사용자 패턴 데이터 -&gt; 조회 할수 있게 -&gt; 기능 구현
+
+1차 기능 구현 완료 -&gt; 3대의 폰에서 -&gt; 동작 확인 -&gt; 필요시 수정 -&gt; 깃허브에 푸쉬까지 -&gt; 이어서 진행&amp;#x20;
+
+나 -&gt; 이제 -&gt; 외출함 -&gt; 중간에 승인 할수 없으니까 -&gt; 필요한거 있으면 -&gt; 알려주고 -&gt; 나머지는 니가 알아서 -&gt; 판단 -&gt; 진행
+
+Codex · 진행
+`v2.0`에서 PC의 AI가 Tailscale로 폰에 접속하는 MCP와, 폰에 저장한 사용 패턴으로 다음 작업을 제안하는 기능을 구현하겠습니다. 먼저 기존 원격 제어 코드와 세 기기의 연결·승인 상태를 확인하겠습니다. Android가 기기에서 직접 승인을 요구하는 부분과 실제로 원격 검증한 범위는 구분해 기록하겠습니다.
+
+Codex · 진행
+세 폰 모두 USB와 Tailscale에 연결돼 있습니다. 개발 중 APK 설치에는 USB를 쓰고, 제어 시험은 PC에서 각 폰의 Tailscale 주소로 보내겠습니다. 다른 PC에서 따라 할 수 있도록 `openai-docs` 스킬과 실제 CLI 도움말로 Codex의 MCP 등록 방식도 확인하겠습니다.
+
+Codex · 진행
+PC에 등록할 MCP는 폰 앱의 Tailscale 주소로 직접 연결하도록 구성하겠습니다. 폰에서 선택한 PC만 제어할 수 있게 하고, 자동완성에는 사용자가 켠 앱 사용 집계와 저장하거나 실행한 검색·채널 작업을 쓰겠습니다. 유튜브의 새 영상은 공개 피드에서 확인된 경우에만 제안합니다. Android 보안 잠금과 화면 공유 승인은 그대로 적용됩니다.
+
+Codex
+v2.0 APK 빌드가 끝나기 전 S24의 USB가 분리됐습니다. S24는 Tailscale에 온라인이지만 설치된 v1.10에는 APK를 원격 업데이트하는 기능이 없습니다. S24까지 이번 실기기 검증에 포함하려면 데이터 USB로 다시 연결하거나, 나중에 S24에서 v2.0 APK를 설치하고 AI 공유를 한 번 승인해야 합니다. 답변을 기다리지 않고 Fold7·Flip3 검증과 GitHub 푸시는 계속하겠습니다.
+
+사용자
+s24 -&gt; 외출해야해서 -&gt; 이 PC usb에 분리 -&gt; 기본 테스트는 fold7, flip3로 하고 -&gt; s24 테스트가 필요하면 -&gt; tailscale -&gt; tip/ip로 조작 해줘
+
+Codex · 진행
+기본 실기기 검증은 Fold7과 Flip3로 진행하겠습니다. S24는 USB 분리 상태로 두고, 추가 확인이 필요할 때만 Tailscale TCP/IP로 접근하겠습니다.
+
+Codex · 진행
+Fold7과 Flip3에 v2.0 테스트 APK를 설치했습니다. 이제 PC에서 Tailscale 주소로 두 폰에 연결해 앱 실행, 화면 확인, 터치, 작업 제안이 실제로 동작하는지 검증하겠습니다. S24는 외출 중에도 그대로 쓰실 수 있게 USB 테스트에서 제외했습니다.
+
+사용자
+기본 구현이 끝나면 -&gt; 100가지 실 사용성 테스트 시나리오 작성 -&gt; mcp 연결 -&gt; flod/flip에서 제대로 동작하는지 채점 -&gt; html 분석 리포트 -&gt; 3종 생성
+
+Codex · 진행
+100개 시나리오를 Fold7과 Flip3에 같은 기준으로 적용하겠습니다. HTML은 두 기기를 나란히 보는 종합 보고서와 기기별 상세 보고서 두 개로 만들고, 각 항목에 기대 동작과 실제 측정값을 남기겠습니다.
+
+사용자
+100개 시나리오 -&gt; 폰 설정 시나리오 -&gt; 예를 들면, 알람 설정, 테마바꾸기 등 -&gt; 폰 기본 기능 제어 관련 50개 -&gt; 나머지 50개는 -&gt; 구글 플레이 -&gt; 다운로드 기준 -&gt; top50개 설치 -&gt; 자주 사용하는 앱 -&gt; 가장 많이 사용하는 시나리오 작성 -&gt; 동작 테스트
+
+Codex · 진행
+말씀하신 대로 **폰 기본 기능 50개와 인기 앱 50개**로 구성하겠습니다. 알람과 테마 변경은 설정 후 실제 상태까지 확인하고, 인기 앱은 다운로드 순위의 출처와 기준일을 기록하겠습니다. 로그인이나 본인 인증이 필요한 경우에는 실제로 도달한 단계까지 채점하겠습니다.
+
+사용자
+로그인은 -&gt; 가능하면 -&gt; 구글 로그인으로 진행
+
+Codex · 진행
+로그인이 필요한 앱은 기존 Google 계정으로 진행하겠습니다. 각 보고서에는 로그인 성공, 추가 본인 인증에서 중단, 앱 기능까지 완료를 구분해 실제로 확인한 범위를 표시하겠습니다.
+
+Codex · 진행
+인기 앱은 전 세계 Google Play 누적 설치 수 1~50위로 확정했습니다. 순위에는 Android System WebView처럼 원래 폰에 들어 있는 구성요소도 있습니다. 이런 항목은 해당 기능을 쓰는 앱에서 시험하고, 이미 설치된 앱과 이번에 Play에서 새로 설치한 앱을 따로 기록하겠습니다. [순위와 설치 수](https://appsxray.com/most-downloaded)
+
+Codex · 진행
+Fold7에서는 원래 있던 26개에 더해 14개가 새로 설치된 것을 확인했습니다. 나머지는 다운로드 대기와 Play 호환 제한을 구분해 다시 확인하고 있습니다. Flip3는 같은 앱 상세 페이지에서도 다른 화면이 떠서 설치가 어디에서 멈추는지 확인 중입니다.
+
+Codex · 진행
+두 폰 모두 상위 50개 중 **47개 설치**를 확인했습니다. Fold7에는 21개, Flip3에는 22개를 새로 설치했습니다. 나머지 3개는 두 기기 모두 공식 Play 스토어에서 제공되지 않아 해당 순위 그대로 ‘설치 제한’으로 기록합니다.
+
+Codex · 진행
+두 폰 모두 PC의 등록 키를 인증했고, Tailscale TCP로 실제 모델명과 음량을 읽었습니다. 등록하지 않은 요청은 두 기기에서 모두 `401`, 브라우저에서 보낸 요청은 `403`으로 거부됐습니다. 이제 같은 MCP 연결에서 알람·테마 변경과 앱별 작업의 최종 화면을 채점하고 있습니다.
+
+Codex · 진행
+첫 측정에서 Android가 설정 화면을 실제로 열었는데도 MCP는 이전 앱을 보고하는 경우를 찾았습니다. 이 문제는 테마 변경과 앱별 채점에 모두 영향을 줘서, AI 공유 중에는 현재 포커스를 가진 창을 확인하도록 수정했습니다. 같은 100개 시나리오를 다시 실행해 결과를 비교하겠습니다.
+
+Codex · 진행
+Fold7에서 다크 테마를 실제로 적용하고 라이트 테마로 복원한 뒤 시스템 값까지 확인했습니다. Flip3에서는 측정 준비 중 화면 자동 꺼짐이 반복돼, 재시험 동안만 USB 충전 시 화면을 유지하고 종료 후 원래 설정으로 복원하겠습니다. 채점하는 앱·설정 명령은 계속 Tailscale MCP로 보냅니다.
+
+Codex · 진행
+Flip3에서는 실제 1080×2640 화면을 받아 탭과 스크롤 완료 응답까지 확인했습니다. 두 폰 모두 저장한 온톨로지 작업이 MCP 자동완성에 나타났고, 부자회사원 채널은 공개 영상 ID와 게시일을 확인했습니다. Google 계정으로 진행한 경우와 앱이 추가 인증이나 권한을 요구한 경우도 보고서에 구분하고 있습니다.
+
+사용자
+중간보고 -&gt; 진행경과와 완료 예상 시간
+
+Codex · 진행
+Fold7과 Flip3에서 각각 기본 기능 50개와 앱 50개를 실행했습니다. 지금은 재시험 결과를 대조하고 있습니다. 남은 작업은 테스트 설정 복원, HTML 보고서 3종 검증, GitHub 푸시입니다.
+
+Codex
+**15:09 한국시간 기준, GitHub 푸시까지 15:35~15:50 완료 예상입니다.** Fold7·Flip3에서 총 200건을 실행했고, 다운로드 상위 50개 중 47개를 두 폰에 각각 설치·확인했습니다. 두 폰 모두 Tailscale을 통한 화면 수신·탭·스크롤과 작업 자동완성이 동작했습니다. Fold7의 기본 계산기와 일부 앱의 로그인·권한 화면에서 차이가 있어, 성공·부분 성공·실패를 나눠 기록 중입니다.
+
+Codex · 진행
+Flip3에서 디스플레이 설정을 요청해도 직전에 열었던 ‘앱 정보’가 다시 나타나는 경우를 재현했습니다. 요청한 설정 화면을 앞으로 가져오도록 수정했고, 최종 APK로 두 폰의 100개 시나리오를 다시 측정하겠습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태인 것도 확인했습니다.
+
+Codex · 진행
+최종 APK로 200건을 다시 실행했습니다. 두 폰 모두 다크 모드 적용과 라이트 모드 복원이 확인됐고, 점수는 Fold7이 63.5점에서 66.5점으로, Flip3가 61점에서 65.5점으로 올랐습니다. 지금은 테스트 알람과 PC 등록을 정리하고, 보고서에 표시되는 수치를 원자료와 대조하고 있습니다.</pre></details>
 </main></body></html>
