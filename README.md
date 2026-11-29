@@ -2,15 +2,30 @@
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**기준 릴리즈 v2.0** · [v2.0 Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v2.0/fold-remote-2.0.apk) · [v2.0 릴리즈 노트와 소스](https://github.com/KevinFire2030/fold-remote/releases/tag/v2.0)
+**v2.1 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/fold-remote-2.1.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/fold-remote-2.1-source.zip) · [S24 개선 전후 HTML 보고서](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/claude-s24-v2.0-v2.1-39-apps.html) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v2.1)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
 
-## v2.1 · 폰에서 허용한 앱 실행
+## v2.1 · 폰에서 허용한 앱 실행과 전경 확인
 
 Fold Remote에서 **MCP 앱 허용**을 열고 실행을 허용할 앱을 선택한 뒤 **선택 저장**을 누릅니다. AI 공유 중 등록된 PC가 `phone_request_app_access`로 패키지 목록을 보내면 같은 위치에 **앱 요청 N개**가 표시됩니다. 폰에서 요청을 검토하고 선택을 저장하면 적용됩니다. 같은 화면에서 선택을 풀어 권한을 회수할 수 있습니다.
 
-PC에서 `phone_allowed_apps`로 허용 목록을 읽고 `phone_open({"app":"<패키지 식별자>"})`으로 실행합니다. 응답의 `launchRequested`는 Android가 실행 요청을 받았는지, `foregroundVerified`는 해당 패키지가 포커스를 가진 앱 창으로 연속 관찰됐는지 나타냅니다. `phone_check_app({"package":"<패키지 식별자>"})`로 현재 상태를 다시 확인할 수 있습니다. 앱을 삭제하고 재설치하면 폰에서 다시 허용해야 합니다. 패키지 실행 허용의 범위는 앱 실행과 전경 확인입니다.
+PC에서 `phone_allowed_apps`로 허용 목록을 읽고 `phone_open({"app":"<패키지 식별자>"})`으로 실행합니다. 응답의 `launchRequested`는 Android가 실행 요청을 받았는지 나타냅니다. `foregroundVerified`는 포커스를 가진 앱 창의 패키지가 요청한 패키지와 600ms 이상 연속으로 일치할 때 참이 됩니다. `phone_check_app({"package":"<패키지 식별자>"})`로 그 앱이 지금도 전경에 있는지 다시 확인할 수 있습니다. 앱을 삭제하고 재설치하면 폰에서 다시 허용해야 합니다. 패키지별 허용 범위는 앱 실행과 전경 확인입니다.
+
+### S24 Ultra에서 v2.0과 비교
+
+2026년 11월 29일, S24 Ultra(SM-S928N)에 설치된 실사용 상위 50개 앱 중 v2.0에서 패키지 입력이 거절됐던 39개를 같은 폰에서 다시 시험했습니다. USB로 APK를 업데이트하고 폰에서 해당 앱들을 허용했습니다. 실행과 판정은 PC의 Claude Pro에서 Tailscale MCP로 진행했습니다. 매번 홈 화면에서 시작해 앱을 연 뒤 별도 MCP 호출로 전경을 다시 조회했습니다.
+
+| 같은 39개 앱에서 확인한 동작 | v2.0 | v2.1 |
+| --- | ---: | ---: |
+| Android가 패키지 실행 요청을 받음 | 0/39 (PC에서 입력 거절) | **39/39** |
+| 요청한 앱이 실제 전경에 있고 후속 조회에서도 일치함 | 0/39 | **38/39** |
+
+**Knox Teams**(`com.sds.teams`)는 전경 미확인으로 기록했습니다. Android는 두 차례 모두 실행 요청을 받았습니다. 두 번째 시도에서도 약 14초 동안 12회 조회했지만 S24에서 대상 앱의 창을 식별할 수 없었습니다.
+
+시험 전과 후에 미허용 앱을 요청해 `not_allowed`와 `launchRequested=false`를 확인했습니다. 시험용 허용 39개를 모두 해제하고 화면 공유를 종료했습니다. 보고서에서 앱 이름이나 패키지를 검색하면 v2.0의 거절 지점과 v2.1의 실행 응답, 후속 조회 결과를 볼 수 있습니다. [앱별 개선 전후 HTML 다운로드](https://github.com/KevinFire2030/fold-remote/releases/download/v2.1/claude-s24-v2.0-v2.1-39-apps.html)
+
+검증한 APK는 `kr.local.foldremote` 2.1(`versionCode 14`)입니다. S24에 설치한 파일과 릴리즈 APK의 SHA-256은 `1e74f4bd2ca3a85443e80d7bc8f6a3b737555eb0a854787aab8d6cd49a945914`입니다.
 
 ## v2.0 · PC의 AI에서 폰 사용하기
 
@@ -87,6 +102,7 @@ node mcp/usability/report.mjs
 
 | 버전 | 변경 사항 |
 | --- | --- |
+| **2.1** | 폰에서 허용한 앱을 MCP로 실행하고 실제 전경을 확인합니다. S24 재시험에서 39개 실행 요청이 전달됐고 38개의 전경을 확인했습니다. |
 | **2.0** | Tailscale PC용 MCP, 로컬 PC 등록, Android 설정·알람과 Play 앱 작업, 폰에 저장한 패턴 기반 추천을 추가했습니다. |
 | **1.10** | 원격 세션 중 폴더블을 다시 펼치면 보안 자격 증명이 없는 드래그 잠금에서 공유 앱 또는 뷰어로 복귀합니다. Fold7에서 닫힌 커버로 공유를 이어 가는 설정과 실기기 결과를 아래에 정리했습니다. |
 | **1.9** | 공유 폰의 해상도가 바뀐 뒤에도 전체 화면에서 원격 터치를 계속할 수 있습니다. S24 Ultra와 Z Flip3에서 양방향으로 확인했습니다. [v1.9 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9) |
