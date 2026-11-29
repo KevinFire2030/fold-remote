@@ -373,7 +373,8 @@
               "instance": "hcw6t5d09m",
               "audio": true
             },
-            "verified_ms_after_hinge": 100276
+            "verified_ms_after_hinge": 100276,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         },
         {
@@ -654,7 +655,8 @@
               "instance": "hcw6t5d09m",
               "audio": true
             },
-            "verified_ms_after_hinge": 26625
+            "verified_ms_after_hinge": 26625,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         },
         {
@@ -935,7 +937,8 @@
               "instance": "hcw6t5d09m",
               "audio": true
             },
-            "verified_ms_after_hinge": 25583
+            "verified_ms_after_hinge": 25583,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         }
       ],
@@ -1197,7 +1200,8 @@
               "instance": "0yaiejil4goe",
               "audio": true
             },
-            "verified_ms_after_hinge": 111660
+            "verified_ms_after_hinge": 111660,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         },
         {
@@ -1436,7 +1440,8 @@
               "instance": "0yaiejil4goe",
               "audio": true
             },
-            "verified_ms_after_hinge": 21510
+            "verified_ms_after_hinge": 21510,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         },
         {
@@ -1675,7 +1680,8 @@
               "instance": "0yaiejil4goe",
               "audio": true
             },
-            "verified_ms_after_hinge": 21355
+            "verified_ms_after_hinge": 21355,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         }
       ],
@@ -1956,7 +1962,8 @@
               "instance": "816k29e5net",
               "audio": true
             },
-            "verified_ms_after_hinge": 21192
+            "verified_ms_after_hinge": 21192,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
           }
         },
         {
@@ -2070,29 +2077,3364 @@
             "audio": true
           },
           "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 2,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:30:14.780Z",
+          "poll_bracket_ms": 455,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 1106,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "816k29e5net",
+                "audio": true
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "HALF_OPENED",
+              "ms": 181
+            },
+            {
+              "state": "CLOSED",
+              "ms": 200320
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 201952
+            },
+            {
+              "state": "OPENED",
+              "ms": 202407
+            }
+          ],
+          "marker_set_ms": 379,
+          "samples": 86,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "816k29e5net",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 17958,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1080,
+                2640
+              ],
+              "meta": [
+                1080,
+                2640
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "816k29e5net",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 24129,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        },
+        {
+          "trial": 3,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:32:24.700Z",
+          "poll_bracket_ms": 370,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 289,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "816k29e5net",
+                "audio": true
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 184
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 105410
+            },
+            {
+              "state": "CLOSED",
+              "ms": 105779
+            }
+          ],
+          "marker_set_ms": 246,
+          "samples": 89,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "816k29e5net",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 3,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:34:14.937Z",
+          "poll_bracket_ms": 429,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 191,
+              "viewer": {
+                "frame": [
+                  1080,
+                  2640
+                ],
+                "meta": [
+                  1080,
+                  2640
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "816k29e5net",
+                "audio": true
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 140
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 94238
+            },
+            {
+              "state": "OPENED",
+              "ms": 94666
+            }
+          ],
+          "marker_set_ms": 161,
+          "samples": 93,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              1080,
+              2640
+            ],
+            "meta": [
+              1080,
+              2640
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 1,
+            "instance": "816k29e5net",
+            "audio": true
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 17318,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": true,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1080,
+                2640
+              ],
+              "meta": [
+                1080,
+                2640
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "816k29e5net",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 22929,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
         }
-      ]
+      ],
+      "finished": "2026-11-29T02:34:37.722Z"
     },
     {
       "viewer": "Fold7",
       "host": "S24",
       "hinge": "Fold7",
-      "phases": []
+      "started": "2026-11-29T02:34:50.255Z",
+      "baseline": {
+        "frame": [
+          1440,
+          3120
+        ],
+        "meta": [
+          1440,
+          3120
+        ],
+        "full": true,
+        "visible": true,
+        "control": true,
+        "epoch": 2,
+        "session": 1,
+        "instance": "gaufdrr9w0k",
+        "audio": true
+      },
+      "phases": [
+        {
+          "trial": 1,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:35:08.076Z",
+          "poll_bracket_ms": 312,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 179,
+              "viewer": {
+                "frame": [
+                  1440,
+                  3120
+                ],
+                "meta": [
+                  1440,
+                  3120
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "gaufdrr9w0k",
+                "audio": true
+              }
+            },
+            {
+              "ms": 296,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "gaufdrr9w0k",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 128
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 14155
+            },
+            {
+              "state": "CLOSED",
+              "ms": 14764
+            }
+          ],
+          "marker_set_ms": 124,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 2,
+            "instance": "gaufdrr9w0k",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 1,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:35:57.147Z",
+          "poll_bracket_ms": 324,
+          "first_verified_frame_ms": 292,
+          "first_tap": "passed",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 151,
+              "viewer": {
+                "frame": [
+                  1440,
+                  3120
+                ],
+                "meta": [
+                  1440,
+                  3120
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 3,
+                "instance": "gaufdrr9w0k",
+                "audio": true
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 101
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 32865
+            },
+            {
+              "state": "OPENED",
+              "ms": 33834
+            }
+          ],
+          "marker_set_ms": 117,
+          "normal_frame": [
+            1440,
+            3120
+          ],
+          "viewer_fullscreen": true,
+          "viewer_panel": [
+            1968,
+            2184
+          ],
+          "samples": 14,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              1440,
+              3120
+            ],
+            "meta": [
+              1440,
+              3120
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 3,
+            "instance": "gaufdrr9w0k",
+            "audio": true
+          },
+          "reconnect_assessment": "recovered_without_operator_reconnect"
+        },
+        {
+          "trial": 2,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:36:24.545Z",
+          "poll_bracket_ms": 323,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 122,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 4,
+                "instance": "gaufdrr9w0k",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 102
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 21466
+            },
+            {
+              "state": "CLOSED",
+              "ms": 22115
+            }
+          ],
+          "marker_set_ms": 115,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 4,
+            "instance": "gaufdrr9w0k",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 2,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:36:45.951Z",
+          "poll_bracket_ms": 314,
+          "first_verified_frame_ms": 483,
+          "first_tap": "passed",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 165,
+              "viewer": {
+                "frame": [
+                  1440,
+                  3120
+                ],
+                "meta": [
+                  1440,
+                  3120
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 5,
+                "instance": "gaufdrr9w0k",
+                "audio": true
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 144
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 5163
+            },
+            {
+              "state": "OPENED",
+              "ms": 6143
+            }
+          ],
+          "marker_set_ms": 117,
+          "normal_frame": [
+            1440,
+            3120
+          ],
+          "viewer_fullscreen": true,
+          "viewer_panel": [
+            1968,
+            2184
+          ],
+          "samples": 14,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              1440,
+              3120
+            ],
+            "meta": [
+              1440,
+              3120
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 5,
+            "instance": "gaufdrr9w0k",
+            "audio": true
+          },
+          "reconnect_assessment": "recovered_without_operator_reconnect"
+        },
+        {
+          "trial": 3,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:36:57.189Z",
+          "poll_bracket_ms": 369,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 247,
+              "viewer": {
+                "frame": [
+                  1440,
+                  3120
+                ],
+                "meta": [
+                  1440,
+                  3120
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 5,
+                "instance": "gaufdrr9w0k",
+                "audio": true
+              }
+            },
+            {
+              "ms": 1908,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 6,
+                "instance": "gaufdrr9w0k",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 107
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 5127
+            },
+            {
+              "state": "CLOSED",
+              "ms": 5496
+            }
+          ],
+          "marker_set_ms": 181,
+          "samples": 97,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 6,
+            "instance": "gaufdrr9w0k",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 3,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:37:17.475Z",
+          "poll_bracket_ms": 313,
+          "first_verified_frame_ms": 440,
+          "first_tap": "passed",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 147,
+              "viewer": {
+                "frame": [
+                  1440,
+                  3120
+                ],
+                "meta": [
+                  1440,
+                  3120
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 7,
+                "instance": "gaufdrr9w0k",
+                "audio": true
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 92
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 4336
+            },
+            {
+              "state": "OPENED",
+              "ms": 5273
+            }
+          ],
+          "marker_set_ms": 109,
+          "normal_frame": [
+            1440,
+            3120
+          ],
+          "viewer_fullscreen": true,
+          "viewer_panel": [
+            1968,
+            2184
+          ],
+          "samples": 14,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 5
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              1440,
+              3120
+            ],
+            "meta": [
+              1440,
+              3120
+            ],
+            "full": true,
+            "visible": true,
+            "control": true,
+            "epoch": 2,
+            "session": 7,
+            "instance": "gaufdrr9w0k",
+            "audio": true
+          },
+          "reconnect_assessment": "recovered_without_operator_reconnect"
+        }
+      ],
+      "finished": "2026-11-29T02:37:22.815Z"
     },
     {
       "viewer": "Flip3",
       "host": "S24",
       "hinge": "Flip3",
-      "phases": []
+      "started": "2026-11-29T02:37:55.498Z",
+      "baseline": {
+        "frame": [
+          1440,
+          3120
+        ],
+        "meta": [
+          1440,
+          3120
+        ],
+        "full": true,
+        "visible": true,
+        "control": true,
+        "epoch": 2,
+        "session": 1,
+        "instance": "tbqscpgzvwl",
+        "audio": true
+      },
+      "phases": [
+        {
+          "trial": 1,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:38:36.632Z",
+          "poll_bracket_ms": 333,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 116,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "tbqscpgzvwl",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 112
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 37696
+            },
+            {
+              "state": "CLOSED",
+              "ms": 38029
+            }
+          ],
+          "marker_set_ms": 108,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 2,
+            "instance": "tbqscpgzvwl",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 1,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:39:00.586Z",
+          "poll_bracket_ms": 340,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 135,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "tbqscpgzvwl",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 118
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 8319
+            },
+            {
+              "state": "OPENED",
+              "ms": 8659
+            }
+          ],
+          "marker_set_ms": 127,
+          "samples": 109,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 2,
+            "instance": "tbqscpgzvwl",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 17020,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": false,
+              "viewer_reselected": false,
+              "viewer_screen_woken": true,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1440,
+                3120
+              ],
+              "meta": [
+                1440,
+                3120
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 3,
+              "instance": "tbqscpgzvwl",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 22451,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        },
+        {
+          "trial": 2,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:39:25.357Z",
+          "poll_bracket_ms": 391,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 202,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 4,
+                "instance": "tbqscpgzvwl",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 125
+            },
+            {
+              "state": "CLOSED",
+              "ms": 2248
+            }
+          ],
+          "marker_set_ms": 194,
+          "samples": 109,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 4,
+            "instance": "tbqscpgzvwl",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 2,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:40:13.218Z",
+          "poll_bracket_ms": 332,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 122,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 4,
+                "instance": "tbqscpgzvwl",
+                "audio": false
+              }
+            },
+            {
+              "ms": 13458,
+              "viewer": null
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 115
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 31575
+            },
+            {
+              "state": "OPENED",
+              "ms": 32557
+            }
+          ],
+          "marker_set_ms": 114,
+          "samples": 100,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 4,
+            "instance": "tbqscpgzvwl",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 17693,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": false,
+              "viewer_reselected": false,
+              "viewer_screen_woken": true,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1440,
+                3120
+              ],
+              "meta": [
+                1440,
+                3120
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 1,
+              "instance": "8z4md781uzk",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 24524,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        },
+        {
+          "trial": 3,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:40:42.500Z",
+          "poll_bracket_ms": 392,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 225,
+              "viewer": {
+                "frame": [
+                  1440,
+                  3120
+                ],
+                "meta": [
+                  1440,
+                  3120
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "8z4md781uzk",
+                "audio": true
+              }
+            },
+            {
+              "ms": 356,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "8z4md781uzk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 123
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 4327
+            },
+            {
+              "state": "CLOSED",
+              "ms": 4720
+            }
+          ],
+          "marker_set_ms": 148,
+          "samples": 109,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": null,
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 2,
+            "instance": "8z4md781uzk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 3,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:41:43.187Z",
+          "poll_bracket_ms": 364,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 166,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "8z4md781uzk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 128
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 44507
+            },
+            {
+              "state": "OPENED",
+              "ms": 45186
+            }
+          ],
+          "marker_set_ms": 158,
+          "samples": 109,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1440,
+              3120
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1440,
+                  3120
+                ],
+                "state": "ON"
+              }
+            ],
+            "projection": true
+          },
+          "viewer_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": false,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 2,
+            "instance": "8z4md781uzk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 16750,
+          "recovery": {
+            "actions": {
+              "host_grant": false,
+              "host_screen_woken": false,
+              "viewer_reselected": false,
+              "viewer_screen_woken": true,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": false,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1440,
+                3120
+              ],
+              "meta": [
+                1440,
+                3120
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 3,
+              "instance": "8z4md781uzk",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 22260,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        }
+      ],
+      "finished": "2026-11-29T02:42:05.299Z"
     },
     {
       "viewer": "Flip3",
       "host": "Fold7",
       "hinge": "Fold7",
-      "phases": []
+      "started": "2026-11-29T02:42:19.492Z",
+      "baseline": {
+        "frame": [
+          1968,
+          2184
+        ],
+        "meta": [
+          1968,
+          2184
+        ],
+        "full": true,
+        "visible": true,
+        "control": true,
+        "epoch": 2,
+        "session": 1,
+        "instance": "x4i2yahk",
+        "audio": true
+      },
+      "phases": [
+        {
+          "trial": 1,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:42:33.544Z",
+          "poll_bracket_ms": 318,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 160,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1968,
+                  2184
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 1,
+                "instance": "x4i2yahk",
+                "audio": true
+              }
+            },
+            {
+              "ms": 451,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1080,
+                  2520
+                ],
+                "full": true,
+                "visible": false,
+                "control": false,
+                "epoch": 3,
+                "session": 1,
+                "instance": "x4i2yahk",
+                "audio": true
+              }
+            },
+            {
+              "ms": 579,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 1,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 3038,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 2,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 5744,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 3,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 8185,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 4,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 11002,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 5,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 103
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 10338
+            },
+            {
+              "state": "CLOSED",
+              "ms": 10979
+            }
+          ],
+          "marker_set_ms": 119,
+          "samples": 109,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 5,
+            "instance": "x4i2yahk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 1,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:42:57.778Z",
+          "poll_bracket_ms": 290,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": true,
+          "observations": [
+            {
+              "ms": 101,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 10,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2580,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 11,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 5163,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 12,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 7725,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 13,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 10267,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 14,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 13047,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 15,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 127
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 7262
+            },
+            {
+              "state": "OPENED",
+              "ms": 8842
+            }
+          ],
+          "marker_set_ms": 93,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 15,
+            "instance": "x4i2yahk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 21799,
+          "recovery": {
+            "actions": {
+              "host_grant": true,
+              "host_screen_woken": false,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": true,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1968,
+                2184
+              ],
+              "meta": [
+                1968,
+                2184
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 18,
+              "instance": "x4i2yahk",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 28857,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        },
+        {
+          "trial": 2,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:43:33.531Z",
+          "poll_bracket_ms": 322,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 146,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1968,
+                  2184
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 2,
+                "session": 18,
+                "instance": "x4i2yahk",
+                "audio": true
+              }
+            },
+            {
+              "ms": 265,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 18,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2834,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 19,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 5293,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 20,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 8115,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 21,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 10572,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 22,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 13138,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 23,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 98
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 6219
+            },
+            {
+              "state": "CLOSED",
+              "ms": 6889
+            }
+          ],
+          "marker_set_ms": 100,
+          "samples": 110,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 23,
+            "instance": "x4i2yahk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 2,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:44:31.405Z",
+          "poll_bracket_ms": 336,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": true,
+          "observations": [
+            {
+              "ms": 132,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 39,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 622,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 40,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 5767,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 41,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 10169,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 42,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 108
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 40807
+            },
+            {
+              "state": "OPENED",
+              "ms": 42362
+            }
+          ],
+          "marker_set_ms": 126,
+          "samples": 110,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 42,
+            "instance": "x4i2yahk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 21544,
+          "recovery": {
+            "actions": {
+              "host_grant": true,
+              "host_screen_woken": false,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": true,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1968,
+                2184
+              ],
+              "meta": [
+                1968,
+                2184
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 43,
+              "instance": "x4i2yahk",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 28992,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        },
+        {
+          "trial": 3,
+          "state": "CLOSED",
+          "observed_at": "2026-11-29T02:45:10.424Z",
+          "poll_bracket_ms": 321,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": true,
+          "manual_reconnect": false,
+          "observations": [
+            {
+              "ms": 141,
+              "viewer": {
+                "frame": [
+                  1968,
+                  2184
+                ],
+                "meta": [
+                  1968,
+                  2184
+                ],
+                "full": true,
+                "visible": true,
+                "control": true,
+                "epoch": 6,
+                "session": 43,
+                "instance": "x4i2yahk",
+                "audio": true
+              }
+            },
+            {
+              "ms": 549,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 43,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 2991,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 44,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 6168,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 45,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 9680,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 46,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "OPENED",
+              "ms": 107
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 5955
+            },
+            {
+              "state": "OPENED",
+              "ms": 8338
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 9720
+            },
+            {
+              "state": "CLOSED",
+              "ms": 10041
+            }
+          ],
+          "marker_set_ms": 112,
+          "samples": 110,
+          "host_end": {
+            "wake": "Dozing",
+            "focus": "NotificationShade",
+            "display": [
+              1080,
+              2520
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 46,
+            "instance": "x4i2yahk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window"
+        },
+        {
+          "trial": 3,
+          "state": "OPENED",
+          "observed_at": "2026-11-29T02:45:52.084Z",
+          "poll_bracket_ms": 328,
+          "first_verified_frame_ms": null,
+          "first_tap": "not_attempted",
+          "tone_523hz": false,
+          "manual_reconnect": true,
+          "observations": [
+            {
+              "ms": 137,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 52,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 6165,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 53,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            },
+            {
+              "ms": 12780,
+              "viewer": {
+                "frame": [
+                  0,
+                  0
+                ],
+                "meta": null,
+                "full": true,
+                "visible": false,
+                "control": null,
+                "epoch": null,
+                "session": 54,
+                "instance": "x4i2yahk",
+                "audio": false
+              }
+            }
+          ],
+          "approach_sensor": [
+            {
+              "state": "CLOSED",
+              "ms": 113
+            },
+            {
+              "state": "HALF_OPENED",
+              "ms": 25541
+            },
+            {
+              "state": "OPENED",
+              "ms": 26471
+            }
+          ],
+          "marker_set_ms": 129,
+          "samples": 109,
+          "host_end": {
+            "wake": "Awake",
+            "focus": "com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity",
+            "display": [
+              1968,
+              2184
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1968,
+                  2184
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  1080,
+                  2520
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_end": {
+            "wake": "Awake",
+            "focus": "kr.local.foldremote/kr.local.foldremote.ViewerActivity",
+            "display": [
+              1080,
+              2640
+            ],
+            "panels": [
+              {
+                "id": 0,
+                "size": [
+                  1080,
+                  2640
+                ],
+                "state": "ON"
+              },
+              {
+                "id": 1,
+                "size": [
+                  512,
+                  260
+                ],
+                "state": "OFF"
+              }
+            ],
+            "projection": false
+          },
+          "viewer_media_route": {
+            "route": "speaker(2)",
+            "muted": "false",
+            "volume": 0
+          },
+          "auto_session_changed": true,
+          "last_viewer": {
+            "frame": [
+              0,
+              0
+            ],
+            "meta": null,
+            "full": true,
+            "visible": false,
+            "control": null,
+            "epoch": null,
+            "session": 54,
+            "instance": "x4i2yahk",
+            "audio": false
+          },
+          "reconnect_assessment": "no_automatic_normal_frame_in_window",
+          "waiting_for_recovery": false,
+          "after_window_marker_ms": 20832,
+          "recovery": {
+            "actions": {
+              "host_grant": true,
+              "host_screen_woken": false,
+              "viewer_reselected": false,
+              "viewer_screen_woken": false,
+              "viewer_fullscreen_reentered": false,
+              "manual_reconnect": true,
+              "post_recovery_single_tap": "passed"
+            },
+            "verified": {
+              "frame": [
+                1968,
+                2184
+              ],
+              "meta": [
+                1968,
+                2184
+              ],
+              "full": true,
+              "visible": true,
+              "control": true,
+              "epoch": 2,
+              "session": 55,
+              "instance": "x4i2yahk",
+              "audio": true
+            },
+            "verified_ms_after_hinge": 28848,
+            "verified_tap": "passed: exactly one new click on the host fixture after one viewer touchscreen gesture"
+          }
+        }
+      ],
+      "finished": "2026-11-29T02:46:20.810Z"
     }
   ],
-  "updated_utc": "2026-11-29T02:26:43+00:00",
+  "device_preparation": {
+    "S24": "v1.9 already installed",
+    "Flip3": "v1.9 already installed",
+    "Fold7": "Updated in place from v1.7 to the same signed v1.9 APK before any measured trial."
+  },
+  "updated_utc": "2026-11-29T02:50:06+00:00",
   "speaker_checks": [
     {
       "viewer": "S24",
@@ -2107,6 +5449,30 @@
       "heard": true,
       "speaker_identified": false,
       "summary_ko": "이어서 사용자는 약한 소리가 들리지만 어느 폰에서 나오는지 구별하기 어렵다고 말했다. 이 시점에 Fold7 뷰어는 내장 스피커, 음소거 해제, 볼륨 5로 수신하고 있었다."
+    },
+    {
+      "viewer": "Fold7",
+      "host": "S24",
+      "source": "owner_after_isolated_double_beeps",
+      "heard": true,
+      "speaker_identified": false,
+      "summary_ko": "Fold7 → S24 3회차 뒤의 두 번씩 반복되는 소리는 사용자가 들었다. 청취만으로 어느 기기인지는 구별하지 못했다. 검사 중 S24는 미디어 음소거, Fold7은 내장 스피커 볼륨 5/15였고, 나머지 시험음은 정지했다."
+    },
+    {
+      "viewer": "Flip3",
+      "host": "Fold7",
+      "source": "owner_after_isolated_double_beeps",
+      "heard": true,
+      "speaker_identified": true,
+      "summary_ko": "사용자가 Flip3 내장 스피커에서 시험음을 직접 들었다고 확인했다. 힌지 측정 때의 미디어 볼륨은 0/15였고, 보조 청취 검사 때 5/15로 올렸다."
+    },
+    {
+      "viewer": "S24",
+      "host": "Fold7",
+      "source": "owner_after_isolated_double_beeps",
+      "heard": true,
+      "speaker_identified": true,
+      "summary_ko": "마지막에 Fold7을 음소거하고 Flip3에서 재생하던 시험음도 멈췄다. 사용자는 S24 내장 스피커에서 두 번씩 반복되는 시험음을 직접 들었다고 확인했다. S24 볼륨은 원래 값인 3/15였다."
     }
   ],
   "receiver_signal_diagnostics": {
@@ -2241,6 +5607,221 @@
           "destination": "running"
         }
       ]
+    },
+    "Flip3": {
+      "at": "2026-11-29T02:40:40.907Z",
+      "viewer": "Flip3",
+      "host": "S24",
+      "route": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 0
+      },
+      "samples": [
+        {
+          "rms": 0.042357072388031616,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042480062100503,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04237488044417404,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.0424746418479043,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04243986443909885,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.042408747058765996,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04247546089962081,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04235943754957226,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        },
+        {
+          "rms": 0.04248107778635122,
+          "peak": 0.05999755859375,
+          "rate": 48000,
+          "destination": "running"
+        }
+      ]
     }
-  }
+  },
+  "isolated_speaker_signal": {
+    "S24": {
+      "at": "2026-11-29T02:47:53.603Z",
+      "viewer": "S24",
+      "host": "Fold7",
+      "trial": "six double beeps at 660 Hz, 0.25 FS",
+      "detected_peak": 0.25,
+      "receiver_music_before": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 3
+      },
+      "receiver_music": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 3
+      },
+      "host_music": {
+        "route": "speaker(2)",
+        "muted": "true",
+        "volume": 0
+      },
+      "other_test_sources_suspended": [
+        "S24",
+        "Flip3"
+      ],
+      "temporary_receiver_volume": false
+    },
+    "Fold7": {
+      "at": "2026-11-29T02:37:35.853Z",
+      "viewer": "Fold7",
+      "host": "S24",
+      "trial": "six double beeps at 660 Hz, 0.25 FS",
+      "detected_peak": 0.25,
+      "receiver_music_before": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 5
+      },
+      "receiver_music": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 5
+      },
+      "host_music": {
+        "route": "speaker(2)",
+        "muted": "true",
+        "volume": 0
+      },
+      "other_test_sources_suspended": [
+        "Fold7",
+        "Flip3"
+      ],
+      "temporary_receiver_volume": false
+    },
+    "Flip3": {
+      "at": "2026-11-29T02:46:34.416Z",
+      "viewer": "Flip3",
+      "host": "Fold7",
+      "trial": "six double beeps at 660 Hz, 0.25 FS",
+      "detected_peak": 0.25,
+      "receiver_music_before": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 0
+      },
+      "receiver_music": {
+        "route": "speaker(2)",
+        "muted": "false",
+        "volume": 5
+      },
+      "host_music": {
+        "route": "speaker(2)",
+        "muted": "true",
+        "volume": 0
+      },
+      "other_test_sources_suspended": [
+        "S24",
+        "Flip3"
+      ],
+      "temporary_receiver_volume": true
+    }
+  },
+  "after_test": {
+    "projection": {
+      "S24": false,
+      "Fold7": true,
+      "Flip3": false
+    },
+    "fold7_grants_s24": true,
+    "closed_test_chrome_tabs": {
+      "S24": 1,
+      "Flip3": 1,
+      "Fold7": 1
+    },
+    "remaining_test_adb_reverse": {
+      "S24": false,
+      "Flip3": false,
+      "Fold7": false
+    },
+    "device_settings": {
+      "S24": {
+        "display_size": "Physical size: 1440x3120",
+        "density": "Physical density: 600\r\nOverride density: 560",
+        "usb_stay_awake": "3",
+        "rotation": "1"
+      },
+      "Flip3": {
+        "display_size": "Physical size: 1080x2640",
+        "density": "Physical density: 480",
+        "usb_stay_awake": "0",
+        "rotation": "1"
+      },
+      "Fold7": {
+        "display_size": "Physical size: 1968x2184",
+        "density": "Physical density: 420",
+        "usb_stay_awake": "15",
+        "rotation": "1"
+      }
+    },
+    "flip3_final_media_volume": 0,
+    "summary_ko": "S24와 Flip3의 화면 공유를 종료했고, Fold7은 원래대로 S24 한 대에 공유하도록 복원했다. 세 폰에서 시험용 Chrome 탭과 USB 테스트 포트 연결을 닫았다. Flip3 미디어 볼륨은 0/15로 확인했다.",
+    "fixture_server_stopped": true,
+    "s24_final_media_volume": 3
+  },
+  "posture_discrepancies": [
+    {
+      "viewer": "Fold7",
+      "host": "Flip3",
+      "trial": 2,
+      "owner_confirmed_physically_flat_at_check_utc": "2026-11-29T02:29:50.546Z",
+      "native_base_at_owner_check": "HALF_OPENED",
+      "override_empty": true,
+      "inner_lid_open_at_owner_check": false,
+      "lid_open_at_owner_check": true,
+      "subsequent_independent_samples": [
+        {
+          "at_utc": "2026-11-29T02:30:12.465Z",
+          "state": "CLOSED"
+        },
+        {
+          "at_utc": "2026-11-29T02:30:14.570Z",
+          "state": "OPENED"
+        }
+      ],
+      "first_physical_unfold_to_normal_ms": null,
+      "interpretation": "The initial owner-confirmed flat posture produced no OPENED timestamp. A further closure and opening were detected. Trial 2 OPENED timing uses this later sensor transition, and the extra retry is not a separate numbered trial."
+    }
+  ]
 }
