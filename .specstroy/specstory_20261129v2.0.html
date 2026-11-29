@@ -33,7 +33,7 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 @media print{main{max-width:none;padding:0}.directory,.files{display:none}.bubble{border:1px solid #dce6f1}pre{white-space:pre-wrap}.turn{break-inside:auto}}
 </style>
 </head>
-<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:53:359" data-sealed="52">
+<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:53:360" data-sealed="53">
 <header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 53개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-2">안보여 -&gt; 다시 실행</a></li>
 <li><a href="#turn-3">scrcpy -&gt; 실행해줘</a></li>
@@ -711,7 +711,20 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 <article class="user" aria-label="사용자"><div class="bubble"><p>중간보고 -&gt; 진행경과와 완료 예상 시간</p></div></article>
 <details class="work"><summary>진행 메시지</summary><ol><li><time class="time">15:09</time><p>Fold7과 Flip3에서 각각 기본 기능 50개와 앱 50개를 실행했습니다. 지금은 재시험 결과를 대조하고 있습니다. 남은 작업은 테스트 설정 복원, HTML 보고서 3종 검증, GitHub 푸시입니다.</p></li></ol></details>
 <article class="reply" aria-label="Codex"><p><strong>15:09 한국시간 기준, GitHub 푸시까지 15:35~15:50 완료 예상입니다.</strong> Fold7·Flip3에서 총 200건을 실행했고, 다운로드 상위 50개 중 47개를 두 폰에 각각 설치·확인했습니다. 두 폰 모두 Tailscale을 통한 화면 수신·탭·스크롤과 작업 자동완성이 동작했습니다. Fold7의 기본 계산기와 일부 앱의 로그인·권한 화면에서 차이가 있어, 성공·부분 성공·실패를 나눠 기록 중입니다.</p></article>
-<details class="work"><summary>진행 기록</summary><ol><li><time class="time">15:18</time><p>Flip3에서 디스플레이 설정을 요청해도 직전에 열었던 ‘앱 정보’가 다시 나타나는 경우를 재현했습니다. 요청한 설정 화면을 앞으로 가져오도록 수정했고, 최종 APK로 두 폰의 100개 시나리오를 다시 측정하겠습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태인 것도 확인했습니다.</p></li><li><time class="time">15:24</time><p>최종 APK로 200건을 다시 실행했습니다. 두 폰 모두 다크 모드 적용과 라이트 모드 복원이 확인됐고, 점수는 Fold7이 63.5점에서 66.5점으로, Flip3가 61점에서 65.5점으로 올랐습니다. 지금은 테스트 알람과 PC 등록을 정리하고, 보고서에 표시되는 수치를 원자료와 대조하고 있습니다.</p></li></ol></details>
+<details class="work"><summary>1시간 55분 19초 작업함</summary><ol><li><time class="time">15:18</time><p>Flip3에서 디스플레이 설정을 요청해도 직전에 열었던 ‘앱 정보’가 다시 나타나는 경우를 재현했습니다. 요청한 설정 화면을 앞으로 가져오도록 수정했고, 최종 APK로 두 폰의 100개 시나리오를 다시 측정하겠습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태인 것도 확인했습니다.</p></li><li><time class="time">15:24</time><p>최종 APK로 200건을 다시 실행했습니다. 두 폰 모두 다크 모드 적용과 라이트 모드 복원이 확인됐고, 점수는 Fold7이 63.5점에서 66.5점으로, Flip3가 61점에서 65.5점으로 올랐습니다. 지금은 테스트 알람과 PC 등록을 정리하고, 보고서에 표시되는 수치를 원자료와 대조하고 있습니다.</p></li></ol></details>
+<article class="reply" aria-label="Codex"><p><strong>15:37에 Fold Remote v2.0 1차 구현과 GitHub 푸시를 완료했습니다.</strong> genai-nexus의 Codex와 Claude Code에서 MCP 연결을 확인했고, Fold7·Flip3 제어 명령은 Tailscale TCP로 전송했습니다. <a href="https://github.com/KevinFire2030/fold-remote/blob/v2.0/README.md">GitHub v2.0 및 MCP 등록 방법</a> · <a href="https://github.com/KevinFire2030/fold-remote/commit/741650460baeb45c4b7e4bf05fddd6209d75e571">소스 커밋</a> · <a href="../dist/fold-remote-2.0.apk">검증한 APK</a></p>
+<p>최종 APK로 두 폰에서 <strong>기본 기능 50개와 Google Play 앱 작업 50개씩, 총 200건</strong>을 다시 실행했습니다. 완료는 1점, 중간 단계까지 확인한 경우는 0.5점입니다.</p>
+<div class="table"><table>
+<tr><th>기기</th><th>첫 시험 → 최종 점수</th><th>완료</th><th>부분 완료</th><th>진행 제한·실패</th><th>상위 50개 앱 설치 확인</th></tr>
+<tr><td>Fold7</td><td>63.5 → <strong>66.5점</strong></td><td>55</td><td>23</td><td>22</td><td>47개</td></tr>
+<tr><td>Flip3</td><td>61 → <strong>65.5점</strong></td><td>55</td><td>21</td><td>24</td><td>47개</td></tr>
+</table></div>
+<p><a href="../test/results/v2.0/index.html">종합 비교 HTML</a> · <a href="../test/results/v2.0/fold7.html">Fold7 상세 HTML</a> · <a href="../test/results/v2.0/flip3.html">Flip3 상세 HTML</a></p>
+<ul><li><strong>원격 조작</strong>은 Fold7에서 1080×2520, Flip3에서 1080×2640 화면 수신과 탭·스크롤을 확인했습니다. 두 폰 모두 알람 생성, 다크 모드 적용, 라이트 모드 복원에 성공했습니다. 자유 좌표 조작은 현재 유튜브·계산기·시계에서 지원하며, 다른 앱은 등록된 작업을 실행합니다.</li>
+<li><strong>자동완성</strong>은 두 폰 모두 <code>온톨로지</code>로 저장한 GitHub 조사를 다시 제안했고, <code>유튜브</code>로 부자회사원 채널의 실제 영상 ID와 게시일을 확인했습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태였습니다.</li>
+<li><strong>남은 제한</strong>은 앱별 인증과 Android 권한입니다. 두 폰 모두 야간 화면 보호 설정의 외부 실행이 막혔고, Flip3에서는 벨소리 음량 변경도 제한됐습니다. 시계 알림 권한의 자동 부여는 별도 승인이 없어 승인 검토에서 거부됐으며, 해당 단계는 보고서에 기록했습니다.</li>
+</ul>
+<p>테스트 알람·학습 기록·PC 등록을 정리하고 <strong>Fold7은 S24 전용 화면·재생음 공유로 복원했습니다.</strong> Fold7에서 재생음 캡처가 실행 중인 것까지 확인했습니다. S24 자체는 이번 시험에서 조작하지 않았습니다.</p></article>
 <details class="files"><summary>변경 파일 27개<span class="totals"><span class="plus">+2279</span> <span class="minus">−212</span></span></summary><ul><li>mcp/package.json <span class="plus">+14</span> <span class="minus">−1</span></li><li>android/app/build.gradle <span class="plus">+2</span> <span class="minus">−2</span></li><li>android/app/src/main/java/kr/local/foldremote/TaskPatterns.java <span class="plus">+168</span> <span class="minus">−0</span></li><li>android/app/src/main/AndroidManifest.xml <span class="plus">+11</span> <span class="minus">−1</span></li><li>android/app/src/main/res/values/strings.xml <span class="plus">+2</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentApps.java <span class="plus">+60</span> <span class="minus">−0</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentPairing.java <span class="plus">+89</span> <span class="minus">−20</span></li><li>android/app/src/main/java/kr/local/foldremote/PatternActivity.java <span class="plus">+124</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/RemoteAccess.java <span class="plus">+130</span> <span class="minus">−12</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentEndpoint.java <span class="plus">+300</span> <span class="minus">−11</span></li><li>android/app/src/main/java/kr/local/foldremote/ProjectionStream.java <span class="plus">+6</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/DirectServer.java <span class="plus">+26</span> <span class="minus">−5</span></li><li>android/app/src/main/java/kr/local/foldremote/SharingService.java <span class="plus">+11</span> <span class="minus">−3</span></li><li>android/app/src/main/java/kr/local/foldremote/MainActivity.java <span class="plus">+79</span> <span class="minus">−13</span></li><li>mcp/pair.mjs <span class="plus">+57</span> <span class="minus">−12</span></li><li>mcp/phone.mjs <span class="plus">+61</span> <span class="minus">−0</span></li><li>mcp/youtube.mjs <span class="plus">+88</span> <span class="minus">−0</span></li><li>mcp/server.mjs <span class="plus">+161</span> <span class="minus">−38</span></li><li>android/app/src/main/java/kr/local/foldremote/DeviceActions.java <span class="plus">+174</span> <span class="minus">−4</span></li><li>android/app/src/main/java/kr/local/foldremote/PublicPreviewActivity.java <span class="plus">+17</span> <span class="minus">−0</span></li><li>android/app/src/main/java/kr/local/foldremote/PlayTasks.java <span class="plus">+184</span> <span class="minus">−10</span></li><li>mcp/usability/run.mjs <span class="plus">+252</span> <span class="minus">−40</span></li><li>mcp/usability/report.mjs <span class="plus">+142</span> <span class="minus">−31</span></li><li>mcp/test/protocol.test.mjs <span class="plus">+38</span> <span class="minus">−0</span></li><li>README.md <span class="plus">+78</span> <span class="minus">−6</span></li><li>.gitignore <span class="plus">+2</span> <span class="minus">−0</span></li><li>android/app/src/main/assets/play-catalog.json <span class="plus">+3</span> <span class="minus">−0</span></li></ul></details>
 </section>
 <details class="plain"><summary>전체 대화 원문</summary><pre>2026년 11월 23일 오전 9:53
@@ -2204,5 +2217,23 @@ Codex · 진행
 Flip3에서 디스플레이 설정을 요청해도 직전에 열었던 ‘앱 정보’가 다시 나타나는 경우를 재현했습니다. 요청한 설정 화면을 앞으로 가져오도록 수정했고, 최종 APK로 두 폰의 100개 시나리오를 다시 측정하겠습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태인 것도 확인했습니다.
 
 Codex · 진행
-최종 APK로 200건을 다시 실행했습니다. 두 폰 모두 다크 모드 적용과 라이트 모드 복원이 확인됐고, 점수는 Fold7이 63.5점에서 66.5점으로, Flip3가 61점에서 65.5점으로 올랐습니다. 지금은 테스트 알람과 PC 등록을 정리하고, 보고서에 표시되는 수치를 원자료와 대조하고 있습니다.</pre></details>
+최종 APK로 200건을 다시 실행했습니다. 두 폰 모두 다크 모드 적용과 라이트 모드 복원이 확인됐고, 점수는 Fold7이 63.5점에서 66.5점으로, Flip3가 61점에서 65.5점으로 올랐습니다. 지금은 테스트 알람과 PC 등록을 정리하고, 보고서에 표시되는 수치를 원자료와 대조하고 있습니다.
+
+Codex
+**15:37에 Fold Remote v2.0 1차 구현과 GitHub 푸시를 완료했습니다.** genai-nexus의 Codex와 Claude Code에서 MCP 연결을 확인했고, Fold7·Flip3 제어 명령은 Tailscale TCP로 전송했습니다. [GitHub v2.0 및 MCP 등록 방법](https://github.com/KevinFire2030/fold-remote/blob/v2.0/README.md) · [소스 커밋](https://github.com/KevinFire2030/fold-remote/commit/741650460baeb45c4b7e4bf05fddd6209d75e571) · [검증한 APK](&lt;E:/ax/PRJs/fold7/fold-remote/dist/fold-remote-2.0.apk&gt;)
+
+최종 APK로 두 폰에서 **기본 기능 50개와 Google Play 앱 작업 50개씩, 총 200건**을 다시 실행했습니다. 완료는 1점, 중간 단계까지 확인한 경우는 0.5점입니다.
+
+| 기기 | 첫 시험 → 최종 점수 | 완료 | 부분 완료 | 진행 제한·실패 | 상위 50개 앱 설치 확인 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fold7 | 63.5 → **66.5점** | 55 | 23 | 22 | 47개 |
+| Flip3 | 61 → **65.5점** | 55 | 21 | 24 | 47개 |
+
+[종합 비교 HTML](&lt;E:/ax/PRJs/fold7/fold-remote/test/results/v2.0/index.html&gt;) · [Fold7 상세 HTML](&lt;E:/ax/PRJs/fold7/fold-remote/test/results/v2.0/fold7.html&gt;) · [Flip3 상세 HTML](&lt;E:/ax/PRJs/fold7/fold-remote/test/results/v2.0/flip3.html&gt;)
+
+- **원격 조작**은 Fold7에서 1080×2520, Flip3에서 1080×2640 화면 수신과 탭·스크롤을 확인했습니다. 두 폰 모두 알람 생성, 다크 모드 적용, 라이트 모드 복원에 성공했습니다. 자유 좌표 조작은 현재 유튜브·계산기·시계에서 지원하며, 다른 앱은 등록된 작업을 실행합니다.
+- **자동완성**은 두 폰 모두 `온톨로지`로 저장한 GitHub 조사를 다시 제안했고, `유튜브`로 부자회사원 채널의 실제 영상 ID와 게시일을 확인했습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태였습니다.
+- **남은 제한**은 앱별 인증과 Android 권한입니다. 두 폰 모두 야간 화면 보호 설정의 외부 실행이 막혔고, Flip3에서는 벨소리 음량 변경도 제한됐습니다. 시계 알림 권한의 자동 부여는 별도 승인이 없어 승인 검토에서 거부됐으며, 해당 단계는 보고서에 기록했습니다.
+
+테스트 알람·학습 기록·PC 등록을 정리하고 **Fold7은 S24 전용 화면·재생음 공유로 복원했습니다.** Fold7에서 재생음 캡처가 실행 중인 것까지 확인했습니다. S24 자체는 이번 시험에서 조작하지 않았습니다.</pre></details>
 </main></body></html>
