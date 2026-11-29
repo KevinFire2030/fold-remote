@@ -1,0 +1,161 @@
+{
+  "tested_at": "2026-11-29T10:28:17+09:00",
+  "apk": {
+    "version": "1.9",
+    "versionCode": 11,
+    "sha256": "e0b087fb279d1c9c4338c7de1a8d9e858d4504a635202a4df855800dd9191876"
+  },
+  "transport": "Tailscale TCP 9425",
+  "method": "On-device decoded frame sizes, Android display-size overrides and rotation, physical-coordinate Android input on the viewing phone, test-page input counters and decoded audio samples. Flip3 inner display open.",
+  "directions": [
+    {
+      "viewer": "Galaxy S24 Ultra (SM-S928N)",
+      "host": "Galaxy Z Flip3 (SM-F711N)",
+      "portrait_frame": [
+        1080,
+        2640
+      ],
+      "resize_round_trips": [
+        {
+          "trial": 1,
+          "reduced_frame": [
+            720,
+            1760
+          ],
+          "left_tap": true,
+          "right_target_tap": true,
+          "restored_frame": [
+            1080,
+            2640
+          ],
+          "restored_tap": true
+        },
+        {
+          "trial": 2,
+          "reduced_frame": [
+            720,
+            1760
+          ],
+          "left_tap": true,
+          "right_target_tap": true,
+          "restored_frame": [
+            1080,
+            2640
+          ],
+          "restored_tap": true
+        },
+        {
+          "trial": 3,
+          "reduced_frame": [
+            720,
+            1760
+          ],
+          "left_tap": true,
+          "right_target_tap": true,
+          "restored_frame": [
+            1080,
+            2640
+          ],
+          "restored_tap": true
+        }
+      ],
+      "landscape_frame": [
+        2640,
+        1080
+      ],
+      "landscape_left_tap": true,
+      "landscape_right_target_tap": true,
+      "portrait_return_frame": [
+        1080,
+        2640
+      ],
+      "portrait_return_tap": true,
+      "same_session_through_all_size_changes": true,
+      "scroll_delta_css_px": 452.33,
+      "tone_hz_at_viewer": 523.0,
+      "navigation": {
+        "back": true,
+        "home": true,
+        "disconnect": true,
+        "reconnect": true
+      }
+    },
+    {
+      "viewer": "Galaxy Z Flip3 (SM-F711N)",
+      "host": "Galaxy S24 Ultra (SM-S928N)",
+      "portrait_frame": [
+        1440,
+        3120
+      ],
+      "resize_round_trips": [
+        {
+          "trial": 1,
+          "reduced_frame": [
+            1080,
+            2340
+          ],
+          "left_tap": true,
+          "right_target_tap": true,
+          "restored_frame": [
+            1440,
+            3120
+          ],
+          "restored_tap": true
+        },
+        {
+          "trial": 2,
+          "reduced_frame": [
+            1080,
+            2340
+          ],
+          "left_tap": true,
+          "right_target_tap": true,
+          "restored_frame": [
+            1440,
+            3120
+          ],
+          "restored_tap": true
+        },
+        {
+          "trial": 3,
+          "reduced_frame": [
+            1080,
+            2340
+          ],
+          "left_tap": true,
+          "right_target_tap": true,
+          "restored_frame": [
+            1440,
+            3120
+          ],
+          "restored_tap": true
+        }
+      ],
+      "landscape_frame": [
+        3120,
+        1440
+      ],
+      "landscape_left_tap": true,
+      "landscape_right_target_tap": true,
+      "portrait_return_frame": [
+        1440,
+        3120
+      ],
+      "portrait_return_tap": true,
+      "same_session_through_all_size_changes": true,
+      "scroll_delta_css_px": 458,
+      "tone_hz_at_viewer": 523.64,
+      "navigation": {
+        "back": true,
+        "home": true,
+        "disconnect": true,
+        "reconnect": true
+      }
+    }
+  ],
+  "source_commit": "25d4fbb9e42a75e8415542c679bfc12979569bb5",
+  "after_test": {
+    "android_screen_sharing_stopped_on_both": true,
+    "original_display_size_rotation_and_usb_stay_awake_restored": true
+  }
+}

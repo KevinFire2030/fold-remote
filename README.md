@@ -1,8 +1,8 @@
-# Fold Remote 1.7
+# Fold Remote 1.9
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**v1.7 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.7/fold-remote-1.7.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.7/fold-remote-1.7-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.7)
+**v1.9 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
 
@@ -10,7 +10,8 @@
 
 | 버전 | 변경 사항 |
 | --- | --- |
-| **1.7** | 전체 화면에서는 바뀐 영역을 원본 해상도로 보내고, S24는 화면 수신·디코딩·그리기를 전용 워커에서 처리합니다. |
+| **1.9** | 공유 폰의 해상도가 바뀐 뒤에도 전체 화면에서 원격 터치를 계속할 수 있습니다. S24 Ultra와 Z Flip3에서 양방향으로 확인했습니다. |
+| **1.7** | 전체 화면에서는 바뀐 영역을 원본 해상도로 보내고, S24는 화면 수신·디코딩·그리기를 전용 워커에서 처리합니다. [v1.7 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.7) |
 | **1.6** | 손가락을 누른 순간부터 이동하고 뗄 때까지 상대 폰의 한 번의 터치로 전달합니다. 드래그 중 화면을 더 자주 갱신하고, 전체 화면에서는 연결이 느려져도 캡처 해상도를 유지합니다. [v1.6 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.6) |
 | **1.5.2** | 폴드7 커버 화면을 원본 해상도로 전송합니다. 스크롤이 끝나면 고화질 프레임으로 글자와 아이콘을 다시 표시하고, 회전할 때는 이전 방향의 프레임을 정리해 새 화면이 멈추는 문제를 수정했습니다. [v1.5.2 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.5.2) |
 | **1.5.1** | 재생음 공유 중에는 조작하는 기기에서만 소리가 납니다. 뷰어가 연결을 끊거나 공유를 종료하면 공유 폰의 기존 미디어 음량과 음소거 상태를 복원합니다. |
@@ -18,6 +19,25 @@
 | **1.4** | Windows PC에 USB로 연결한 폴드7을 scrcpy로 중계합니다. 웹과 Android WebView에서 화면, 터치, 유튜브 전체 화면 회전, 재생음을 지원합니다. |
 
 처음 scrcpy를 실행한 때부터의 개발 대화와 화면 첨부는 [버전별 대화 기록](.specstroy/README.md)에서 볼 수 있습니다.
+
+## v1.9 해상도 전환 후 원격 터치
+
+v1.7에서 S24 Ultra로 Z Flip3를 조작하던 중 Flip3의 해상도를 1080×2640에서 720×1760으로 낮추면, S24에는 새 크기의 영상이 보이지만 공유가 보기 전용으로 바뀌어 탭이 전달되지 않았습니다.
+
+v1.9는 Android가 캡처 크기나 디스플레이 설정의 변경을 알릴 때마다 캡처 영역과 현재 전체 화면 크기를 다시 비교합니다. 두 알림이 어느 순서로 도착하든 전체 화면 크기가 일치하면 터치를 허용합니다. 터치 허용 상태가 바뀔 때는 진행 중인 터치를 정리하고, 화면이 정지해 있어도 기준 프레임을 다시 보내 새 좌표로 조작할 수 있게 합니다. [화면 캡처 구현](android/app/src/main/java/kr/local/foldremote/ProjectionStream.java)
+
+### S24 Ultra ↔ Z Flip3 양방향 실기기 검증
+
+2026년 11월 29일, Galaxy S24 Ultra(SM-S928N, Android 17)와 Galaxy Z Flip3(SM-F711N, Android 15)에 같은 v1.9 APK를 설치했습니다. Flip3는 펼친 내부 화면을 사용했습니다. 원격 연결은 Tailscale TCP 9425를 사용했고, USB로 공유 폰의 Android 해상도와 방향을 바꾸면서 **조작하는 폰이 실제로 디코딩한 프레임 크기**를 측정했습니다.
+
+| 조작하는 폰 → 공유하는 폰 | 기본 세로 | 축소 세로 | 가로 | 같은 연결에서 축소·복원 | 수신한 테스트음 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S24 Ultra → Z Flip3 | 1080×2640 | 720×1760 | 2640×1080 | 3/3회 성공 | 523.00 Hz |
+| Z Flip3 → S24 Ultra | 1440×3120 | 1080×2340 | 3120×1440 | 3/3회 성공 | 523.64 Hz |
+
+축소할 때마다 왼쪽 버튼과 오른쪽의 작은 표적을 눌러 공유 폰에서 각각 탭을 받았는지 확인했습니다. 두 방향 모두 기본 해상도로 복원한 뒤에도 탭이 전달됐습니다. 가로 화면에서도 두 표적을 누를 수 있었고, 세로로 돌아왔을 때 원래 프레임 크기와 터치를 확인했습니다.
+
+두 방향 모두 스크롤, 뒤로, 홈, 연결 종료 후 재접속을 확인했습니다. 표의 주파수는 공유 폰에서 약 523 Hz의 테스트음을 재생하고 수신 폰에서 디코딩한 오디오 샘플로 측정한 값입니다. [회차별 실기기 측정 원자료](test/results/v1.9-s24-flip3.json)
 
 ## 두 폰 연결하기
 
@@ -106,20 +126,20 @@ PC에 공유할 폰의 scrcpy 창이 열려 있으면 먼저 닫고 Android 화�
 | **1.5 계열 · 양방향 접속과 탐색** | 두 폰의 역할을 바꿔 화면, 터치, 뒤로 가기를 확인했습니다. 허용한 기기의 Chrome에서도 재접속해 영상을 받았습니다. 가로에서 세로로 복귀한 뒤에도 터치와 뒤로 가기가 동작했습니다. |
 | **1.5 계열 · 재생음** | 폴드7 유튜브 재생 시 S24에서 소리가 났고, 폴드7의 기존 음량은 연결 종료 후 복원됐습니다. 양방향 전송은 523Hz 테스트음으로도 확인했습니다. |
 
-## v1.7 APK 빌드
+## v1.9 APK 빌드
 
-위의 소스 ZIP을 풀거나 `git switch --detach refs/tags/v1.7`으로 릴리즈 소스를 엽니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 준비하고 저장소 루트에서 다음 명령을 실행합니다.
+위의 소스 ZIP을 풀거나 `git switch --detach refs/tags/v1.9`으로 릴리즈 소스를 엽니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 준비하고 저장소 루트에서 다음 명령을 실행합니다.
 
 ```powershell
 Set-Location android
 gradle assembleDebug lintDebug
 ```
 
-생성된 APK는 `android/app/build/outputs/apk/debug/app-debug.apk`에 있습니다. 같은 APK로 두 폰을 업데이트하면 공유 폰에서 v1.7 웹 뷰어도 함께 제공합니다.
+생성된 APK는 `android/app/build/outputs/apk/debug/app-debug.apk`에 있습니다. 같은 APK로 두 폰을 업데이트하면 공유 폰에서 웹 뷰어도 함께 제공합니다.
 
-두 폰에서 검증한 v1.7 APK는 `kr.local.foldremote`(`versionCode 10`)이고 SHA-256은 `bfc9da75f65246e9076b3cf09e20fbaae2ed5866eefad226a5e8e3f4c0ee11a4`입니다. 저장소 루트에서 `node --test test/direct-frames.test.cjs`를 실행하면 스크롤 뒤에 도착한 탭의 그리기 순서와 기준 화면 복구를 검사할 수 있습니다.
+두 폰에서 검증한 **v1.9 APK**의 패키지는 `kr.local.foldremote`(`versionCode 11`)이고, 두 기기에 설치된 APK와 배포 파일의 SHA-256은 모두 `e0b087fb279d1c9c4338c7de1a8d9e858d4504a635202a4df855800dd9191876`입니다. 저장소 루트에서 `node --test test/direct-frames.test.cjs`를 실행하면 스크롤 뒤에 도착한 탭의 그리기 순서와 기준 화면 복구를 검사할 수 있습니다.
 
-이전 v1.6 배포 APK(`versionCode 9`)의 SHA-256은 `4360a6ded4f73302ac355f8ba34940c97bd99879ac599744eb02ecc2ddbdf7d2`입니다.
+이전 v1.7 배포 APK(`versionCode 10`)의 SHA-256은 `bfc9da75f65246e9076b3cf09e20fbaae2ed5866eefad226a5e8e3f4c0ee11a4`이고, v1.6(`versionCode 9`)은 `4360a6ded4f73302ac355f8ba34940c97bd99879ac599744eb02ecc2ddbdf7d2`입니다.
 
 | 소스 위치 | 역할 |
 | --- | --- |
