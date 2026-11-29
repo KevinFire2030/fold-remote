@@ -33,8 +33,8 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 @media print{main{max-width:none;padding:0}.directory,.files{display:none}.bubble{border:1px solid #dce6f1}pre{white-space:pre-wrap}.turn{break-inside:auto}}
 </style>
 </head>
-<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:53:360" data-sealed="53">
-<header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 53개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
+<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:54:363" data-sealed="53">
+<header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 54개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-2">안보여 -&gt; 다시 실행</a></li>
 <li><a href="#turn-3">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-4">승인</a></li>
@@ -86,7 +86,8 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 <li><a href="#turn-50">v1.10 -&gt; Fold7 접었다 펼치면 화면 공유 재승인이 필요한 문제랑 Flip3 화면을 직접 깨워야 하는 문제 -&gt; 원인 확인하고 자동 복구되…</a></li>
 <li><a href="#turn-51">v1.10 -&gt; 접고 펼칠 때 자동 복구 개선 내용이랑 6방향 실기기 비교 결과, 닫힌 Flip3의 제한을 정리한 README.md 포함해서 -&gt; …</a></li>
 <li><a href="#turn-52">v1.10 릴리즈 기준으로 -&gt; v2.0 브랜치 생성 -&gt; 깃허브에 푸쉬해줘</a></li>
-<li><a href="#turn-53">v2.0 -&gt; 지금까지는(\~1.10) 사람이 폰 to 폰 원격 접속 -&gt; 조작할수 있는 기능 중심 -&gt; v2.x는 Tailscale이 설치된 다른…</a></li></ol></details></header>
+<li><a href="#turn-53">v2.0 -&gt; 지금까지는(\~1.10) 사람이 폰 to 폰 원격 접속 -&gt; 조작할수 있는 기능 중심 -&gt; v2.x는 Tailscale이 설치된 다른…</a></li>
+<li><a href="#turn-54">v2.0 -&gt; 깃허브 릴리즈 생성 -&gt; 검증한 APK랑 소스 ZIP, Fold7·Flip3 실기기 테스트 HTML 리포트 3종 올려줘</a></li></ol></details></header>
 <section class="turn" id="turn-1"><time class="when" datetime="2026-11-23T09:53:37+09:00">2026년 11월 23일 오전 9:53</time>
 <article class="user" aria-label="사용자"><div class="bubble"><p>scrcpy -&gt; 실행해줘</p></div></article>
 <details class="work"><summary>17초 작업함</summary><ol><li><time class="time">09:53</time><p>scrcpy를 실행하고 연결 상태를 확인하겠습니다.</p></li></ol></details>
@@ -726,6 +727,10 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 </ul>
 <p>테스트 알람·학습 기록·PC 등록을 정리하고 <strong>Fold7은 S24 전용 화면·재생음 공유로 복원했습니다.</strong> Fold7에서 재생음 캡처가 실행 중인 것까지 확인했습니다. S24 자체는 이번 시험에서 조작하지 않았습니다.</p></article>
 <details class="files"><summary>변경 파일 27개<span class="totals"><span class="plus">+2279</span> <span class="minus">−212</span></span></summary><ul><li>mcp/package.json <span class="plus">+14</span> <span class="minus">−1</span></li><li>android/app/build.gradle <span class="plus">+2</span> <span class="minus">−2</span></li><li>android/app/src/main/java/kr/local/foldremote/TaskPatterns.java <span class="plus">+168</span> <span class="minus">−0</span></li><li>android/app/src/main/AndroidManifest.xml <span class="plus">+11</span> <span class="minus">−1</span></li><li>android/app/src/main/res/values/strings.xml <span class="plus">+2</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentApps.java <span class="plus">+60</span> <span class="minus">−0</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentPairing.java <span class="plus">+89</span> <span class="minus">−20</span></li><li>android/app/src/main/java/kr/local/foldremote/PatternActivity.java <span class="plus">+124</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/RemoteAccess.java <span class="plus">+130</span> <span class="minus">−12</span></li><li>android/app/src/main/java/kr/local/foldremote/AgentEndpoint.java <span class="plus">+300</span> <span class="minus">−11</span></li><li>android/app/src/main/java/kr/local/foldremote/ProjectionStream.java <span class="plus">+6</span> <span class="minus">−1</span></li><li>android/app/src/main/java/kr/local/foldremote/DirectServer.java <span class="plus">+26</span> <span class="minus">−5</span></li><li>android/app/src/main/java/kr/local/foldremote/SharingService.java <span class="plus">+11</span> <span class="minus">−3</span></li><li>android/app/src/main/java/kr/local/foldremote/MainActivity.java <span class="plus">+79</span> <span class="minus">−13</span></li><li>mcp/pair.mjs <span class="plus">+57</span> <span class="minus">−12</span></li><li>mcp/phone.mjs <span class="plus">+61</span> <span class="minus">−0</span></li><li>mcp/youtube.mjs <span class="plus">+88</span> <span class="minus">−0</span></li><li>mcp/server.mjs <span class="plus">+161</span> <span class="minus">−38</span></li><li>android/app/src/main/java/kr/local/foldremote/DeviceActions.java <span class="plus">+174</span> <span class="minus">−4</span></li><li>android/app/src/main/java/kr/local/foldremote/PublicPreviewActivity.java <span class="plus">+17</span> <span class="minus">−0</span></li><li>android/app/src/main/java/kr/local/foldremote/PlayTasks.java <span class="plus">+184</span> <span class="minus">−10</span></li><li>mcp/usability/run.mjs <span class="plus">+252</span> <span class="minus">−40</span></li><li>mcp/usability/report.mjs <span class="plus">+142</span> <span class="minus">−31</span></li><li>mcp/test/protocol.test.mjs <span class="plus">+38</span> <span class="minus">−0</span></li><li>README.md <span class="plus">+78</span> <span class="minus">−6</span></li><li>.gitignore <span class="plus">+2</span> <span class="minus">−0</span></li><li>android/app/src/main/assets/play-catalog.json <span class="plus">+3</span> <span class="minus">−0</span></li></ul></details>
+</section>
+<section class="turn" id="turn-54"><time class="when" datetime="2026-11-29T15:49:52+09:00">2026년 11월 29일 오후 3:49</time>
+<article class="user" aria-label="사용자"><div class="bubble"><p>v2.0 -&gt; 깃허브 릴리즈 생성 -&gt; 검증한 APK랑 소스 ZIP, Fold7·Flip3 실기기 테스트 HTML 리포트 3종 올려줘</p></div></article>
+<details class="work"><summary>진행 기록</summary><ol><li><time class="time">15:49</time><p>GitHub의 v2.0 브랜치와 태그 상태를 확인하고, 실기기에서 검증한 APK의 해시를 대조하겠습니다. 릴리즈에는 APK, 해당 소스 ZIP, 종합·Fold7·Flip3 HTML 보고서를 올린 뒤 다섯 파일을 다시 내려받아 확인하겠습니다.</p></li><li><time class="time">15:53</time><p>APK의 서명과 버전 2.0(13)을 확인했고, SHA-256이 Fold7·Flip3 설치 기록과 일치했습니다. 소스 ZIP의 86개 파일도 릴리즈 대상 커밋과 대조했습니다. HTML은 세 파일을 같은 폴더에서 열 때 서로 이동할 수 있도록 원래 파일명으로 올리겠습니다.</p></li></ol></details>
 </section>
 <details class="plain"><summary>전체 대화 원문</summary><pre>2026년 11월 23일 오전 9:53
 
@@ -2235,5 +2240,16 @@ Codex
 - **자동완성**은 두 폰 모두 `온톨로지`로 저장한 GitHub 조사를 다시 제안했고, `유튜브`로 부자회사원 채널의 실제 영상 ID와 게시일을 확인했습니다. 두 폰의 Google Drive에서는 지정한 기존 Google 계정이 활성 상태였습니다.
 - **남은 제한**은 앱별 인증과 Android 권한입니다. 두 폰 모두 야간 화면 보호 설정의 외부 실행이 막혔고, Flip3에서는 벨소리 음량 변경도 제한됐습니다. 시계 알림 권한의 자동 부여는 별도 승인이 없어 승인 검토에서 거부됐으며, 해당 단계는 보고서에 기록했습니다.
 
-테스트 알람·학습 기록·PC 등록을 정리하고 **Fold7은 S24 전용 화면·재생음 공유로 복원했습니다.** Fold7에서 재생음 캡처가 실행 중인 것까지 확인했습니다. S24 자체는 이번 시험에서 조작하지 않았습니다.</pre></details>
+테스트 알람·학습 기록·PC 등록을 정리하고 **Fold7은 S24 전용 화면·재생음 공유로 복원했습니다.** Fold7에서 재생음 캡처가 실행 중인 것까지 확인했습니다. S24 자체는 이번 시험에서 조작하지 않았습니다.
+
+2026년 11월 29일 오후 3:49
+
+사용자
+v2.0 -&gt; 깃허브 릴리즈 생성 -&gt; 검증한 APK랑 소스 ZIP, Fold7·Flip3 실기기 테스트 HTML 리포트 3종 올려줘
+
+Codex · 진행
+GitHub의 v2.0 브랜치와 태그 상태를 확인하고, 실기기에서 검증한 APK의 해시를 대조하겠습니다. 릴리즈에는 APK, 해당 소스 ZIP, 종합·Fold7·Flip3 HTML 보고서를 올린 뒤 다섯 파일을 다시 내려받아 확인하겠습니다.
+
+Codex · 진행
+APK의 서명과 버전 2.0(13)을 확인했고, SHA-256이 Fold7·Flip3 설치 기록과 일치했습니다. 소스 ZIP의 86개 파일도 릴리즈 대상 커밋과 대조했습니다. HTML은 세 파일을 같은 폴더에서 열 때 서로 이동할 수 있도록 원래 파일명으로 올리겠습니다.</pre></details>
 </main></body></html>
