@@ -52,7 +52,7 @@ export async function phoneRequest(config, endpoint, args, token, signal) {
   let result;
   try { result = JSON.parse(Buffer.concat(parts).toString('utf8')); } catch { /* HTML from an older APK */ }
   if (!response.ok || !result || typeof result !== 'object')
-    throw new PhoneError(result?.error || '폰에서 v2.0의 AI PC 공유를 시작하세요. HTTP ' + response.status, response.status);
+    throw new PhoneError(result?.error || '폰에서 Fold Remote의 AI PC 공유를 시작하세요. HTTP ' + response.status, response.status);
   return result;
 }
 

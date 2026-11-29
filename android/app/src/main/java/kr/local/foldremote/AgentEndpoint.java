@@ -14,6 +14,7 @@ import fi.iki.elonen.NanoHTTPD.Response;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
@@ -36,6 +37,35 @@ final class AgentEndpoint {
   private String surface;
   private int epoch;
   private long observed;
+  private Review pendingReview;
+
+  static final class Review {
+    final String id = UUID.randomUUID().toString();
+    final String fingerprint;
+    final Set<String> packages;
+    Review(String fingerprint, Set<String> packages) { this.fingerprint = fingerprint; this.packages = packages; }
+  }
+
+  synchronized Review review() {
+    if (!live() || (pendingReview != null && !pendingReview.fingerprint.equals(pairing.pairedFingerprint())))
+      pendingReview = null;
+    return pendingReview;
+  }
+
+  synchronized void finishReview(Review reviewed) {
+    if (pendingReview == reviewed) pendingReview = null;
+  }
+
+  private synchronized JSONObject requestReview(JSONObject args, String auth) throws JSONException {
+    Set<String> requested = AllowedApps.requested(args.getJSONArray("packages"));
+    if (!authenticated(auth)) throw new IllegalStateException("PC 등록이 종료됐습니다.");
+    Review active = review();
+    if (active != null && !active.packages.equals(requested))
+      return new JSONObject().put("state","another_review_pending");
+    if (active == null) pendingReview = new Review(pairing.pairedFingerprint(),requested);
+    return new JSONObject().put("state","pending_local_review").put("requestId",pendingReview.id)
+        .put("requested",requested.size());
+  }
 
   AgentEndpoint(Context c, DirectServer s, String self, String pc) {
     context = c;
@@ -59,7 +89,10 @@ final class AgentEndpoint {
   }
 
   private boolean live() { return !stopped && SharingService.agent() == this; }
-  void addSupportedPackages(java.util.Set<String> packages) { catalog.addSupportedPackages(packages); }
+  void addSupportedPackages(Set<String> packages) {
+    catalog.addSupportedPackages(packages);
+    for (String pkg : AllowedApps.savedPackages(context)) if (AllowedApps.allowed(context,pkg)) packages.add(pkg);
+  }
   private boolean authenticated(String auth) { return live() && pairing.accepts(auth); }
 
   Response serve(IHTTPSession request) {
@@ -75,9 +108,9 @@ final class AgentEndpoint {
       if (type == null || !type.split(";",2)[0].trim().toLowerCase(Locale.ROOT).equals("application/json")
           || request.getHeaders().containsKey("transfer-encoding")) throw new IllegalArgumentException("JSON 요청이 필요합니다.");
       String length = request.getHeaders().get("content-length");
-      if (length == null || !length.matches("[0-9]{1,4}")) throw new IllegalArgumentException("잘못된 요청 크기입니다.");
+      if (length == null || !length.matches("[0-9]{1,5}")) throw new IllegalArgumentException("잘못된 요청 크기입니다.");
       int size = Integer.parseInt(length);
-      if (size < 2 || size > 4096) throw new IllegalArgumentException("요청이 너무 깁니다.");
+      if (size < 2 || size > (pair ? 4096 : 16384)) throw new IllegalArgumentException("요청이 너무 깁니다.");
       byte[] data = new byte[size];
       InputStream in = request.getInputStream();
       for (int i=0;i<size;) {
@@ -86,6 +119,8 @@ final class AgentEndpoint {
         i+=n;
       }
       JSONObject input = new JSONObject(new String(data, StandardCharsets.UTF_8));
+      if (size > 4096 && !"request_apps".equals(input.optString("action")))
+        throw new IllegalArgumentException("요청이 너무 깁니다.");
       if (pair) {
         if(!RemoteAccess.deviceInteractive(context))return error(Response.Status.CONFLICT,"폰 화면을 켜고 잠금을 풀어 주세요.");
         return ok(new JSONObject().put("state",pairing.request(input.getString("fingerprint"))));
@@ -108,7 +143,8 @@ final class AgentEndpoint {
   private JSONObject action(String action, JSONObject args, String auth) throws Exception {
     if ("status".equals(action)) {
       AudioManager audio = context.getSystemService(AudioManager.class);
-      JSONObject out = new JSONObject().put("model",android.os.Build.MODEL).put("version","2.0")
+      JSONObject out = new JSONObject().put("model",android.os.Build.MODEL)
+          .put("version",context.getPackageManager().getPackageInfo(context.getPackageName(),0).versionName)
           .put("mediaVolume",audio.getStreamVolume(AudioManager.STREAM_MUSIC))
           .put("maxMediaVolume",audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC))
           .put("patternsEnabled",TaskPatterns.enabled(context));
@@ -119,7 +155,20 @@ final class AgentEndpoint {
     }
     RemoteAccess.forAgent();
     keepInteractive();
+    if (AppAccessActivity.reviewing() && !"allowed_apps".equals(action) && !"request_apps".equals(action))
+      throw new IllegalStateException("폰에서 앱 허용 목록을 검토하고 있습니다.");
     switch(action) {
+      case "allowed_apps": {
+        Review r = review();
+        return new JSONObject().put("apps",AllowedApps.visibleGrants(context))
+            .put("pendingReview",r == null ? JSONObject.NULL : r.id);
+      }
+      case "request_apps": return requestReview(args,auth);
+      case "open_package": return openPackage(AllowedApps.packageName(args.getString("package")),auth);
+      case "check_package": {
+        String pkg = AllowedApps.packageName(args.getString("package"));
+        return onUi(auth,() -> checkPackage(pkg));
+      }
       case "play": {
         int rank=args.getInt("rank");
         switch(args.getString("mode")) {
@@ -247,25 +296,60 @@ final class AgentEndpoint {
     return (float)(n*(size-1));
   }
 
+  private JSONObject checkPackage(String pkg) throws JSONException {
+    boolean granted = AllowedApps.allowed(context,pkg);
+    boolean focused = granted && RemoteAccess.focusedPackageIs(pkg);
+    return new JSONObject().put("package",pkg).put("allowed",granted).put("foregroundVerified",focused)
+        .put("state",!granted ? "not_allowed" : focused ? "foreground" : "foreground_unverified");
+  }
+
+  private JSONObject openPackage(String pkg, String auth) throws Exception {
+    ticket = null;
+    JSONObject result = onUi(auth,() -> {
+      JSONObject r = new JSONObject().put("package",pkg).put("launchRequested",false).put("foregroundVerified",false);
+      if (!AllowedApps.allowed(context,pkg)) return r.put("state","not_allowed");
+      Intent i = AllowedApps.launchIntent(context,pkg);
+      if (i == null) return r.put("state","not_launchable");
+      try { start(i); }
+      catch (IllegalStateException e) { return r.put("state","launch_rejected").put("detail",e.getMessage()); }
+      return r.put("launchRequested",true).put("state","foreground_unverified");
+    });
+    if (!result.getBoolean("launchRequested")) return result;
+    long started = SystemClock.elapsedRealtime(), matchingSince = -1;
+    do {
+      SystemClock.sleep(150);
+      JSONObject check = onUi(auth,() -> checkPackage(pkg));
+      if (!check.getBoolean("allowed")) return result.put("state","approval_revoked");
+      long now = SystemClock.elapsedRealtime();
+      if (check.getBoolean("foregroundVerified")) {
+        if (matchingSince < 0) matchingSince = now;
+        if (now - matchingSince >= 600)
+          return result.put("state","foreground").put("foregroundVerified",true).put("elapsedMs",now-started);
+      } else matchingSince = -1;
+    } while (SystemClock.elapsedRealtime() - started < 3600);
+    return result.put("elapsedMs",SystemClock.elapsedRealtime()-started);
+  }
+
+  private void start(Intent i) {
+    // One UI can bring the previous settings panel to the front unless the target is reordered.
+    String action=i.getAction();
+    if(action!=null && (action.startsWith("android.settings.") || "com.android.settings.TTS_SETTINGS".equals(action)))
+      i.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+    try { RemoteAccess.forAgent().startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+    catch (android.content.ActivityNotFoundException e) { throw new IllegalStateException("이 Android 기기에 해당 작업을 여는 앱이 없습니다."); }
+    catch (SecurityException e) { throw new IllegalStateException("Android 또는 대상 앱이 이 작업의 외부 실행을 제한합니다."); }
+  }
+
   private JSONObject launch(Intent i, String auth) throws Exception {
     ticket=null;
-    return onUi(auth, () -> {
-      // One UI may bring the previous panel (for example App info) to the front
-      // when its Settings task already exists. Reorder the requested panel in that task.
-      String action=i.getAction();
-      if(action!=null && (action.startsWith("android.settings.") || "com.android.settings.TTS_SETTINGS".equals(action)))
-        i.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-      try { RemoteAccess.forAgent().startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-      catch (android.content.ActivityNotFoundException e) { throw new IllegalStateException("이 Android 기기에 해당 작업을 여는 앱이 없습니다."); }
-      catch (SecurityException e) { throw new IllegalStateException("Android 또는 대상 앱이 이 작업의 외부 실행을 제한합니다."); }
-      return new JSONObject().put("launch","requested");
-    });
+    return onUi(auth, () -> { start(i); return new JSONObject().put("launch","requested"); });
   }
 
   private JSONObject onUi(String auth, Callable<JSONObject> call) throws Exception {
     FutureTask<JSONObject> work=new FutureTask<>(() -> {
       if (!authenticated(auth)) throw new IllegalStateException("AI 공유가 종료됐습니다.");
       RemoteAccess.forAgent();
+      if (AppAccessActivity.reviewing()) throw new IllegalStateException("폰에서 앱 허용 목록을 검토하고 있습니다.");
       return call.call();
     });
     main.post(work);

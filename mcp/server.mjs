@@ -7,11 +7,14 @@ import { proposals } from './youtube.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const phone = client(options());
-const server = new McpServer({name:'fold-remote', version:'2.0.0'});
+const server = new McpServer({name:'fold-remote', version:'2.1.0'});
 const googleCalculatorRank=49; // V2.0's Play catalog.
 const searchText = z.string().trim().min(1).max(180);
 const coordinate = z.number().min(0).max(1);
 const snapshot = z.uuid().describe('Most recent phone_screen snapshot ID. Valid for one gesture.');
+const packagePattern = /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+$/;
+const packageId = z.string().max(255).regex(packagePattern).describe('Android launcher package identifier.');
+const namedApp = z.enum(['youtube','calculator','clock','web','github','display_settings','sound_settings']);
 const textResult = value => ({type:'text', text:JSON.stringify(value)});
 
 function tool(name, description, inputSchema, readOnlyHint, handle) {
@@ -26,9 +29,17 @@ function action(name, description, input, operation, readOnly = false) {
 }
 
 action('phone_status', 'Read device model, interactive app, lock state, pattern learning and media volume.', {}, 'status', true);
-tool('phone_open', 'Open a named Android app or settings page. For calculator, prefer an enabled Google Calculator and otherwise use the device calculator.', {
-  app:z.enum(['youtube','calculator','clock','web','github','display_settings','sound_settings'])
+action('phone_allowed_apps', 'List the launcher apps the owner has permitted on the phone, with labels and package IDs. A pendingReview is a request awaiting local review.', {}, 'allowed_apps', true);
+action('phone_request_app_access', 'Send up to 50 package IDs to the paired phone for owner review. The owner selects and saves apps on the phone before package launch is allowed.', {
+  packages:z.array(packageId).min(1).max(50)
+}, 'request_apps');
+action('phone_check_app', 'Check whether an owner-approved package currently owns the focused application window. A positive result identifies only the requested package.', {
+  package:packageId
+}, 'check_package', true);
+tool('phone_open', 'Open a built-in named app/settings page or an owner-approved Android launcher package. For a package, check launchRequested and foregroundVerified. Use phone_check_app to recheck later.', {
+  app:z.union([namedApp,packageId])
 }, false, async (args,signal) => {
+  if(packagePattern.test(args.app)) return [textResult(await phone('open_package',{package:args.app},signal))];
   if(args.app!=='calculator')return [textResult(await phone('open',args,signal))];
   const google=await phone('play',{rank:googleCalculatorRank,mode:'info'},signal);
   const useGoogle=google.package==='com.google.android.calculator' && google.installed && google.enabled;

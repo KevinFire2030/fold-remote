@@ -205,7 +205,7 @@ public final class RemoteAccess extends AccessibilityService {
   }
 
   boolean inputAllowed() {
-    return instance == this && SharingService.active()
+    return instance == this && SharingService.active() && !AppAccessActivity.reviewing()
         && !getSystemService(KeyguardManager.class).isDeviceLocked();
   }
 
@@ -254,6 +254,13 @@ public final class RemoteAccess extends AccessibilityService {
       case "kr.local.foldremote": return "fold_remote";
       default: return "other";
     }
+  }
+
+  static boolean focusedPackageIs(String pkg) {
+    AccessibilityNodeInfo root = agentRoot();
+    if (root == null) return false;
+    try { return pkg.contentEquals(root.getPackageName() == null ? "" : root.getPackageName()); }
+    finally { root.recycle(); }
   }
 
   // No text or node tree leaves the phone. Limit free-form input to the foreground work apps.

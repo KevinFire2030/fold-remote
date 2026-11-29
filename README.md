@@ -1,18 +1,24 @@
-# Fold Remote 2.0
+# Fold Remote 2.1
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**이전 정식 릴리즈 v1.10** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.10)
+**기준 릴리즈 v2.0** · [v2.0 Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v2.0/fold-remote-2.0.apk) · [v2.0 릴리즈 노트와 소스](https://github.com/KevinFire2030/fold-remote/releases/tag/v2.0)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
+
+## v2.1 · 폰에서 허용한 앱 실행
+
+Fold Remote에서 **MCP 앱 허용**을 열고 실행을 허용할 앱을 선택한 뒤 **선택 저장**을 누릅니다. AI 공유 중 등록된 PC가 `phone_request_app_access`로 패키지 목록을 보내면 같은 위치에 **앱 요청 N개**가 표시됩니다. 폰에서 요청을 검토하고 선택을 저장하면 적용됩니다. 같은 화면에서 선택을 풀어 권한을 회수할 수 있습니다.
+
+PC에서 `phone_allowed_apps`로 허용 목록을 읽고 `phone_open({"app":"<패키지 식별자>"})`으로 실행합니다. 응답의 `launchRequested`는 Android가 실행 요청을 받았는지, `foregroundVerified`는 해당 패키지가 포커스를 가진 앱 창으로 연속 관찰됐는지 나타냅니다. `phone_check_app({"package":"<패키지 식별자>"})`로 현재 상태를 다시 확인할 수 있습니다. 앱을 삭제하고 재설치하면 폰에서 다시 허용해야 합니다. 패키지 실행 허용의 범위는 앱 실행과 전경 확인입니다.
 
 ## v2.0 · PC의 AI에서 폰 사용하기
 
 PC의 Codex 또는 Claude Code가 로컬 MCP 어댑터를 시작합니다. 어댑터는 해당 폰의 Tailscale IPv4 주소와 TCP 9425 포트로 연결합니다. 각 폰에서 선택한 PC의 Tailscale 주소와 등록한 키가 일치해야 합니다. APK를 설치한 뒤에는 USB와 ADB를 분리해도 원격 명령이 전달됩니다.
 
-v2.0 APK는 이 브랜치의 소스로 빌드합니다. JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 설치한 PC에서 저장소 루트를 열고 `gradle -p android assembleDebug`를 실행합니다. 생성 파일은 `android/app/build/outputs/apk/debug/app-debug.apk`입니다.
+이 브랜치의 APK는 JDK 17, Gradle 8.7, Android SDK Platform 34와 Build Tools 34.0.0을 설치한 PC에서 저장소 루트를 열고 `gradle -p android assembleDebug`로 빌드합니다. 생성 파일은 `android/app/build/outputs/apk/debug/app-debug.apk`입니다.
 
-1. 같은 tailnet의 PC와 폰에서 Tailscale을 연결합니다. 폰에서 v2.0 APK를 열고 기존 접근성 서비스를 켠 뒤 **목록 가져오기**로 해당 PC를 불러옵니다.
+1. 같은 tailnet의 PC와 폰에서 Tailscale을 연결합니다. 폰에서 Fold Remote를 열고 기존 접근성 서비스를 켠 뒤 **목록 가져오기**로 해당 PC를 불러옵니다.
 2. 폰의 **AI PC 연결**에서 PC를 선택하고 **AI 공유 시작**과 Android **전체 화면 공유**를 승인합니다. PC에는 Node.js 22 이상과 이 저장소의 `mcp` 폴더가 필요합니다.
 3. PC에서 아래 명령을 실행합니다. 폰의 **AI 연결 정보**에 표시된 여덟 자리 코드와 PC의 코드가 일치하면 폰에서 **이 PC 등록**을 누릅니다. 아래 예시의 IP를 대상 폰의 주소로 바꿀 수 있습니다.
 

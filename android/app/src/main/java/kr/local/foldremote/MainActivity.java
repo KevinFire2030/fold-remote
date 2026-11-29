@@ -38,7 +38,7 @@ public final class MainActivity extends Activity {
   private LinearLayout page, devices;
   private EditText search;
   private TextView account, connection, shareState, initials, rosterTitle, updated;
-  private Button share, copyUrl, aiButton;
+  private Button share, copyUrl, aiButton, appAccess;
   private String self = "", pendingViewer, accessAction = "";
   private boolean wantAudio, pendingAi;
   private PeerReachability reachability;
@@ -150,6 +150,15 @@ public final class MainActivity extends Activity {
     Button patterns = button("사용 패턴");
     aiRow.addView(patterns, weight());
     patterns.setOnClickListener(v -> patternOptions());
+    appAccess = button("MCP 앱 허용");
+    aiRow.addView(appAccess, weight());
+    appAccess.setOnClickListener(v -> {
+      Intent intent = new Intent(this,AppAccessActivity.class);
+      AgentEndpoint endpoint = SharingService.agent();
+      AgentEndpoint.Review review = endpoint == null ? null : endpoint.review();
+      if (review != null) intent.putExtra("request",review.id);
+      startActivity(intent);
+    });
     if (Build.VERSION.SDK_INT >= 30
         && getPackageManager().hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)) {
       Button folding = button("접고 펼칠 때 화면 공유");
@@ -234,6 +243,9 @@ public final class MainActivity extends Activity {
     setLabel(shareState, target == null ? "공유 꺼짐" : (ai ? "AI PC · " : "") + Tailnet.name(this, self, target) + " 허용");
     setLabel(share, target == null ? "공유 시작" : "공유 종료");
     setLabel(aiButton, ai ? "AI 연결 정보" : "AI PC 연결");
+    AgentEndpoint endpoint = SharingService.agent();
+    AgentEndpoint.Review review = endpoint == null ? null : endpoint.review();
+    setLabel(appAccess,review == null ? "MCP 앱 허용" : "앱 요청 " + review.packages.size() + "개");
     copyUrl.setVisibility(target == null || ai ? View.GONE : View.VISIBLE);
     setLabel(
         updated,

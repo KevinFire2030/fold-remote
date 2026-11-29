@@ -36,3 +36,36 @@ test('a real stdio client discovers tools and prompt without a live phone',async
     const invalid=await c.callTool({name:'phone_play',arguments:{rank:51,mode:'info'}});assert.equal(invalid.isError,true);
   } finally {await c.close();}
 });
+
+test('approved package launch, independent foreground check and local review use distinct phone actions',async()=>{
+  const c=new Client({name:'launcher-contract-test',version:'1'});
+  const invoke=async(name,args={})=>{
+    const r=await c.callTool({name,arguments:args});
+    assert.ok(!r.isError,r.content[0]?.text);
+    return JSON.parse(r.content[0].text);
+  };
+  try {
+    await c.connect(new StdioClientTransport({
+      command:process.execPath,
+      args:['--import',new URL('./fixtures/launcher-phone.mjs',import.meta.url).href,
+        fileURLToPath(new URL('../server.mjs',import.meta.url)),'--phone','100.64.0.1'],
+      env:{FOLD_REMOTE_TOKEN:'A'.repeat(43)}
+    }));
+    const opened=await invoke('phone_open',{app:'test.approved'});
+    assert.equal(opened.launchRequested,true);
+    assert.equal(opened.foregroundVerified,false);
+    assert.equal((await invoke('phone_check_app',{package:'test.approved'})).foregroundVerified,true);
+    const denied=await invoke('phone_open',{app:'test.denied'});
+    assert.equal(denied.launchRequested,false);
+    assert.equal(denied.state,'not_allowed');
+    assert.equal((await invoke('phone_request_app_access',{packages:['test.denied']})).state,'pending_local_review');
+    assert.deepEqual((await invoke('phone_allowed_apps')).apps.map(a=>a.package),['test.approved']);
+    assert.deepEqual(await invoke('phone_open',{app:'youtube'}),{launch:'requested'});
+    for(const app of ['test.approved/.Activity','intent://target','test..bad']){
+      const r=await c.callTool({name:'phone_open',arguments:{app}});
+      assert.equal(r.isError,true);assert.match(r.content[0].text,/invalid/i);
+    }
+    const tooMany=await c.callTool({name:'phone_request_app_access',arguments:{packages:Array(51).fill('test.example')}});
+    assert.equal(tooMany.isError,true);
+  } finally {await c.close();}
+});

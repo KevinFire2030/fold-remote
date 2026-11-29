@@ -56,6 +56,8 @@ final class AgentPairing {
         hash(authorization.substring(7)).getBytes(StandardCharsets.US_ASCII));
   }
 
+  synchronized String pairedFingerprint() { return grants.getString(peer, ""); }
+
   synchronized void revoke() {
     pending = null;
     grants.edit().remove(peer).apply();
