@@ -20,6 +20,9 @@
         <activity android:name=".ViewerActivity" android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
+        <activity android:name=".UnfoldReturnActivity" android:exported="false"
+            android:taskAffinity="kr.local.foldremote.unfold" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>
         <service android:name=".SharingService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
         <service android:name=".RemoteAccess" android:exported="true"
             android:label="@string/access_name" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">

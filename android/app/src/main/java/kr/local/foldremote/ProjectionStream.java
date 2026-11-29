@@ -69,6 +69,7 @@ final class ProjectionStream implements DisplayManager.DisplayListener {
       new MediaProjection.Callback() {
         @Override
         public void onStop() {
+          android.util.Log.i("FoldCapture", "Android ended the screen sharing session");
           stopped.run();
         }
 

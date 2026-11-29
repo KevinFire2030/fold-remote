@@ -1,8 +1,8 @@
-# Fold Remote 1.9
+# Fold Remote 1.10
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**v1.9 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9)
+**이전 공개 릴리즈 v1.9 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
 
@@ -10,6 +10,7 @@
 
 | 버전 | 변경 사항 |
 | --- | --- |
+| **1.10** | 원격 세션 중 폴더블을 다시 펼치면 보안 자격 증명이 없는 드래그 잠금에서 공유 앱 또는 뷰어로 복귀합니다. Fold7에서 닫힌 커버로 공유를 이어 가는 설정과 실기기 결과를 아래에 정리했습니다. |
 | **1.9** | 공유 폰의 해상도가 바뀐 뒤에도 전체 화면에서 원격 터치를 계속할 수 있습니다. S24 Ultra와 Z Flip3에서 양방향으로 확인했습니다. |
 | **1.7** | 전체 화면에서는 바뀐 영역을 원본 해상도로 보내고, S24는 화면 수신·디코딩·그리기를 전용 워커에서 처리합니다. [v1.7 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.7) |
 | **1.6** | 손가락을 누른 순간부터 이동하고 뗄 때까지 상대 폰의 한 번의 터치로 전달합니다. 드래그 중 화면을 더 자주 갱신하고, 전체 화면에서는 연결이 느려져도 캡처 해상도를 유지합니다. [v1.6 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.6) |
@@ -19,6 +20,16 @@
 | **1.4** | Windows PC에 USB로 연결한 폴드7을 scrcpy로 중계합니다. 웹과 Android WebView에서 화면, 터치, 유튜브 전체 화면 회전, 재생음을 지원합니다. |
 
 처음 scrcpy를 실행한 때부터의 개발 대화와 화면 첨부는 [버전별 대화 기록](.specstroy/README.md)에서 볼 수 있습니다.
+
+## v1.10 접고 펼칠 때의 화면 공유
+
+**Fold7**에서 설정 → 디스플레이 → **커버 화면에서 앱 이어서 사용 → 항상**을 선택하면, 열린 앱을 커버 화면에서도 계속 사용할 수 있습니다. 실기기에서는 ‘안 함’일 때 접는 순간 Android가 잠금 화면을 이유로 화면 공유를 종료했습니다. ‘항상’은 Fold Remote를 종료한 뒤에도 적용되는 기기 설정입니다. 앱의 **접고 펼칠 때 화면 공유** 버튼에서 디스플레이 설정을 열 수 있습니다. Android가 화면 공유를 실제로 종료한 뒤에는 새 공유 승인이 필요합니다. [삼성 커버 화면 안내](https://www.samsung.com/us/support/answer/ANS10006882/) · [Android 화면 공유 수명 주기](https://developer.android.com/media/grow/media-projection)
+
+**Flip3**는 펼칠 때 Android가 내부 화면을 깨워도 드래그 잠금에 머물러 다시 절전 상태에 들어갈 수 있습니다. 1.10에서는 원격 세션 안에서 실제로 접었다 펼친 경우, Android가 화면을 켠 뒤 일반 드래그 잠금을 닫고 원래 앱으로 돌아갑니다. PIN·패턴·비밀번호가 설정된 기기는 기기에서 잠금을 풀어야 합니다. [Android 잠금 화면 API](https://developer.android.com/reference/android/app/KeyguardManager)
+
+Flip3를 완전히 접으면 이 기기의 1080×2640 내부 화면이 꺼집니다. 512×260 커버는 Android의 별도 화면이며, Fold Remote의 전체 화면 공유 대상은 기본 디스플레이입니다. 닫힌 Flip3의 홈·설정·유튜브 전체 조작은 이 APK에서 지원하지 않습니다. 같은 조건에서 측정한 기기별 첫 정상 화면 시간, 원격 탭과 재생음은 실기기 기록에서 볼 수 있습니다. [Android 전체 화면 캡처 대상](https://developer.android.com/reference/android/media/projection/MediaProjectionConfig) · [v1.9 기준 측정](test/results/v1.10-physical-hinges.md) · [v1.10 비교 측정](test/results/v1.10-hinge-recovery.md)
+
+세 폰 사이의 여섯 방향을 세 번씩 다시 측정했습니다. 펼친 뒤 13.5초 안에 원래 앱 화면이 돌아오고 첫 탭이 전달된 횟수는 v1.9의 3/18회에서 17/18회로 늘었습니다. 한 번은 S24에 Fold7의 삼성 홈이 표시돼 원래 앱을 다시 열었습니다. Fold7이 접히면서 공유 재승인이 필요했던 횟수는 6회에서 0회로 줄었고, 펼친 뒤 시험음은 18/18회 수신했습니다. 기존 공유 승인이 살아 있는 닫힌 Fold7에는 S24에서 새로 접속해 1080×2520 커버 화면으로 홈·설정·유튜브를 직접 열었습니다. [실기기 측정 원자료](test/results/v1.10-hinge-recovery.json)
 
 ## v1.9 해상도 전환 후 원격 터치
 

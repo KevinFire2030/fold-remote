@@ -63,6 +63,7 @@ function handleStream(event) {
   if (event.type === 'open') { unlock(); return; }
   if (event.type === 'frame') {
     const surface = el('screen');
+    if (!surface.dataset.frameWidth) window.FoldDisplay?.setViewerSession?.(true);
     surface.dataset.frameWidth = event.width;
     surface.dataset.frameHeight = event.height;
     surface.hidden = false;
@@ -90,6 +91,7 @@ function handleStream(event) {
   }
   if (event.type === 'closed') {
     connected = false;
+    if (!document.hidden) window.FoldDisplay?.setViewerSession?.(false);
     clearView();
     if (!active || document.hidden) return;
     status(event.code === 1008 ? '다른 뷰어가 연결 중' : '다시 연결 중');
@@ -164,7 +166,11 @@ el('audio').onclick = () => {
 el('disconnect').onclick = () => {
   active = !active;
   if (active) connect();
-  else { suspend(); status('연결 종료'); }
+  else {
+    window.FoldDisplay?.setViewerSession?.(false);
+    suspend();
+    status('연결 종료');
+  }
   el('disconnect').textContent = active ? '연결 종료' : '다시 연결';
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); else connect(); });

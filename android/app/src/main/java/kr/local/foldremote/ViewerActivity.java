@@ -1,6 +1,7 @@
 package kr.local.foldremote;
 
 import android.app.Activity;
+import android.app.KeyguardManager;
 import android.graphics.Color;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -29,6 +30,8 @@ public final class ViewerActivity extends Activity {
   private View custom, error;
   private WebChromeClient.CustomViewCallback callback;
   private ViewerRotation rotation;
+  private UnfoldRecovery unfold;
+  private boolean viewerSession, viewerInUse;
   private final android.os.Handler handler =
       new android.os.Handler(android.os.Looper.getMainLooper());
   private final Runnable timeout =
@@ -49,6 +52,10 @@ public final class ViewerActivity extends Activity {
       return;
     }
     setVolumeControlStream(AudioManager.STREAM_MUSIC);
+    unfold = new UnfoldRecovery(this, () -> viewerInUse && viewerSession && !isFinishing(), () -> {
+      KeyguardManager guard = getSystemService(KeyguardManager.class);
+      if (!guard.isKeyguardSecure()) guard.requestDismissKeyguard(this, null);
+    });
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     root = new FrameLayout(this);
     setContentView(root);
@@ -66,6 +73,16 @@ public final class ViewerActivity extends Activity {
                     "window.dispatchEvent(new Event('fold-physical-portrait'))", null));
     web.addJavascriptInterface(
         new Object() {
+          @JavascriptInterface
+          public void setViewerSession(boolean active) {
+            runOnUiThread(() -> {
+              if (web == null || web.getUrl() == null || !trusted(Uri.parse(web.getUrl()))) return;
+              viewerSession = active;
+              if (viewerSession && viewerInUse) unfold.start();
+              else unfold.stop();
+            });
+          }
+
           @JavascriptInterface
           public void setOrientation(String value) {
             runOnUiThread(
@@ -167,6 +184,8 @@ public final class ViewerActivity extends Activity {
   private void failure() {
     handler.removeCallbacks(timeout);
     if (error != null || isFinishing()) return;
+    viewerSession = false;
+    unfold.stop();
     leaveFullscreen();
     web.setVisibility(View.GONE);
     LinearLayout panel = new LinearLayout(this);
@@ -211,6 +230,8 @@ public final class ViewerActivity extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
+    viewerInUse = true;
+    if (viewerSession) unfold.start();
     if (rotation != null) rotation.setResumed(true);
   }
 
@@ -218,6 +239,12 @@ public final class ViewerActivity extends Activity {
   protected void onPause() {
     if (rotation != null) rotation.setResumed(false);
     super.onPause();
+  }
+
+  @Override protected void onUserLeaveHint() {
+    super.onUserLeaveHint();
+    viewerInUse = false;
+    if (unfold != null) unfold.stop();
   }
 
   @Override
@@ -228,6 +255,8 @@ public final class ViewerActivity extends Activity {
 
   @Override
   protected void onDestroy() {
+    viewerInUse = false;
+    if (unfold != null) unfold.stop();
     handler.removeCallbacksAndMessages(null);
     if (web != null) {
       leaveFullscreen();

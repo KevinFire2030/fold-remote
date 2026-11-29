@@ -137,6 +137,20 @@ public final class MainActivity extends Activity {
     page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
     devices = column();
     scroll.addView(devices);
+    if (Build.VERSION.SDK_INT >= 30
+        && getPackageManager().hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)) {
+      Button folding = button("접고 펼칠 때 화면 공유");
+      page.addView(folding);
+      folding.setOnClickListener(v -> new AlertDialog.Builder(this)
+          .setTitle("접고 펼칠 때 화면 공유")
+          .setMessage("공유하거나 조작 중인 폰을 접었다 펼치면 드래그 잠금에서 원래 화면으로 돌아갑니다. 보안 잠금은 직접 풀어 주세요.\n\n"
+              + "Galaxy Z Fold에서 접을 때에도 공유하려면 디스플레이 설정의 ‘커버 화면에서 앱 이어서 사용’을 확인하세요. "
+              + "‘항상’은 평소에도 적용됩니다. Android가 화면 잠금으로 공유를 종료하면 새 승인이 필요합니다.")
+          .setNegativeButton("닫기", null)
+          .setPositiveButton("디스플레이 설정", (dialog, which) ->
+              startActivity(new Intent(Settings.ACTION_DISPLAY_SETTINGS)))
+          .show());
+    }
     search.addTextChangedListener(
         new TextWatcher() {
           public void beforeTextChanged(CharSequence s, int start, int count, int after) {}

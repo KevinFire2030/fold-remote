@@ -20,22 +20,30 @@ import android.widget.Toast;
 import java.io.IOException;
 
 public final class SharingService extends Service {
-  private static volatile String allowed;
+  private static volatile SharingService current;
+  private String allowed;
   private String local;
   private final Handler main = new Handler(Looper.getMainLooper());
   private DirectServer server;
   private ProjectionStream video;
   private PlaybackStream audio;
   private MediaProjection projection;
+  private UnfoldRecovery unfold;
   private ConnectivityManager networks;
   private static final String CHANNEL = "direct-screen";
 
   static boolean active() {
-    return allowed != null;
+    return current != null;
   }
 
   static String viewer() {
-    return allowed;
+    SharingService service = current;
+    return service == null ? null : service.allowed;
+  }
+
+  static boolean connected() {
+    SharingService service = current;
+    return service != null && service.server.watching();
   }
 
   private final Runnable check =
@@ -126,6 +134,10 @@ public final class SharingService extends Service {
         }
       }
       allowed = peer;
+      current = this;
+      unfold = new UnfoldRecovery(this, SharingService::connected,
+          () -> UnfoldReturnActivity.forSharedScreen(this));
+      unfold.start();
       networks = getSystemService(ConnectivityManager.class);
       networks.registerDefaultNetworkCallback(networkWatch);
     } catch (IOException | RuntimeException e) {
@@ -141,7 +153,8 @@ public final class SharingService extends Service {
 
   @Override
   public void onDestroy() {
-    allowed = null;
+    if (current == this) current = null;
+    if (unfold != null) unfold.stop();
     main.removeCallbacksAndMessages(null);
     if (networks != null) {
       try {
