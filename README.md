@@ -2,7 +2,7 @@
 
 같은 APK를 두 Android 폰에 설치하고 어느 쪽에서든 상대 폰의 화면을 보고 터치할 수 있습니다. 공유할 폰이 화면과 재생음을 보내고, 조작하는 폰이 Tailscale IPv4 주소의 TCP 9425 포트로 직접 접속합니다. PC와 USB는 개발 중 설치나 검사에만 사용합니다. 기기 간 인터넷 경로에 따라 Tailscale이 자체 DERP를 사용할 수 있습니다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types)
 
-**이전 공개 릴리즈 v1.9 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.9/fold-remote-1.9-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9)
+**v1.10 다운로드** · [Android APK](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10.apk) · [소스 ZIP](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10-source.zip) · [릴리즈 노트](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.10)
 
 두 폰에서 APK를 다운로드해 열고 Android 설치 안내를 따릅니다. 배포 파일은 실기기에서 검증한 디버그 서명 APK입니다. 같은 서명의 이전 버전은 업데이트로 설치할 수 있습니다. 화면 공유는 Android 8.0 이상, 재생음 공유는 Android 10 이상에서 지원합니다.
 
@@ -11,7 +11,7 @@
 | 버전 | 변경 사항 |
 | --- | --- |
 | **1.10** | 원격 세션 중 폴더블을 다시 펼치면 보안 자격 증명이 없는 드래그 잠금에서 공유 앱 또는 뷰어로 복귀합니다. Fold7에서 닫힌 커버로 공유를 이어 가는 설정과 실기기 결과를 아래에 정리했습니다. |
-| **1.9** | 공유 폰의 해상도가 바뀐 뒤에도 전체 화면에서 원격 터치를 계속할 수 있습니다. S24 Ultra와 Z Flip3에서 양방향으로 확인했습니다. |
+| **1.9** | 공유 폰의 해상도가 바뀐 뒤에도 전체 화면에서 원격 터치를 계속할 수 있습니다. S24 Ultra와 Z Flip3에서 양방향으로 확인했습니다. [v1.9 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.9) |
 | **1.7** | 전체 화면에서는 바뀐 영역을 원본 해상도로 보내고, S24는 화면 수신·디코딩·그리기를 전용 워커에서 처리합니다. [v1.7 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.7) |
 | **1.6** | 손가락을 누른 순간부터 이동하고 뗄 때까지 상대 폰의 한 번의 터치로 전달합니다. 드래그 중 화면을 더 자주 갱신하고, 전체 화면에서는 연결이 느려져도 캡처 해상도를 유지합니다. [v1.6 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.6) |
 | **1.5.2** | 폴드7 커버 화면을 원본 해상도로 전송합니다. 스크롤이 끝나면 고화질 프레임으로 글자와 아이콘을 다시 표시하고, 회전할 때는 이전 방향의 프레임을 정리해 새 화면이 멈추는 문제를 수정했습니다. [v1.5.2 릴리즈](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.5.2) |
@@ -27,9 +27,22 @@
 
 **Flip3**는 펼칠 때 Android가 내부 화면을 깨워도 드래그 잠금에 머물러 다시 절전 상태에 들어갈 수 있습니다. 1.10에서는 원격 세션 안에서 실제로 접었다 펼친 경우, Android가 화면을 켠 뒤 일반 드래그 잠금을 닫고 원래 앱으로 돌아갑니다. PIN·패턴·비밀번호가 설정된 기기는 기기에서 잠금을 풀어야 합니다. [Android 잠금 화면 API](https://developer.android.com/reference/android/app/KeyguardManager)
 
-Flip3를 완전히 접으면 이 기기의 1080×2640 내부 화면이 꺼집니다. 512×260 커버는 Android의 별도 화면이며, Fold Remote의 전체 화면 공유 대상은 기본 디스플레이입니다. 닫힌 Flip3의 홈·설정·유튜브 전체 조작은 이 APK에서 지원하지 않습니다. 같은 조건에서 측정한 기기별 첫 정상 화면 시간, 원격 탭과 재생음은 실기기 기록에서 볼 수 있습니다. [Android 전체 화면 캡처 대상](https://developer.android.com/reference/android/media/projection/MediaProjectionConfig) · [v1.9 기준 측정](test/results/v1.10-physical-hinges.md) · [v1.10 비교 측정](test/results/v1.10-hinge-recovery.md)
+**닫힌 Flip3**에서는 기존 연결과 새 연결 모두 S24로 재생음이 전달됐지만, 홈·설정·유튜브 화면을 보고 조작할 수는 없었습니다. 1080×2640 내부 화면은 꺼지고 512×260 커버는 일반 앱의 화면 목록에 나타나지 않았습니다. Fold Remote의 전체 화면 공유는 Android 기본 디스플레이를 캡처합니다. **닫힌 Fold7**에서는 기존 공유 승인이 살아 있는 동안 S24에서 새로 접속해 1080×2520 커버로 홈·설정·유튜브를 열었습니다. [Android 전체 화면 캡처 대상](https://developer.android.com/reference/android/media/projection/MediaProjectionConfig)
 
-세 폰 사이의 여섯 방향을 세 번씩 다시 측정했습니다. 펼친 뒤 13.5초 안에 원래 앱 화면이 돌아오고 첫 탭이 전달된 횟수는 v1.9의 3/18회에서 17/18회로 늘었습니다. 한 번은 S24에 Fold7의 삼성 홈이 표시돼 원래 앱을 다시 열었습니다. Fold7이 접히면서 공유 재승인이 필요했던 횟수는 6회에서 0회로 줄었고, 펼친 뒤 시험음은 18/18회 수신했습니다. 기존 공유 승인이 살아 있는 닫힌 Fold7에는 S24에서 새로 접속해 1080×2520 커버 화면으로 홈·설정·유튜브를 직접 열었습니다. [실기기 측정 원자료](test/results/v1.10-hinge-recovery.json)
+### S24 Ultra · Fold7 · Flip3 실기기 비교
+
+각 방향에서 세 번씩 접고 펼쳤습니다. 공유 폰이 폴더블이면 공유 폰을, S24가 공유 폰이면 조작하는 폴더블을 움직였습니다. 시간은 완전히 펼친 상태를 감지한 순간부터 수신 폰에 원래 앱의 새 화면이 보일 때까지입니다. 첫 원격 탭은 공유 폰의 카운터가 정확히 한 번 증가해야 성공으로 셌습니다.
+
+| 조작 → 공유 | v1.9 자동 복귀 | v1.10 첫 정상 화면 (1·2·3회, ms) | v1.10 첫 탭 성공 | 시험음 수신 (v1.9 → v1.10) |
+| --- | ---: | --- | ---: | ---: |
+| S24 → Fold7 | 0/3 | 삼성 홈 표시 · 4,953 · 1,869 | 2/3 | 0/3 → 3/3 |
+| S24 → Flip3 | 0/3 | 831 · 1,118 · 1,137 | 3/3 | 3/3 → 3/3 |
+| Fold7 → Flip3 | 0/3 | 809 · 838 · 1,130 | 3/3 | 3/3 → 3/3 |
+| Fold7 → S24 | 3/3 | 453 · 452 · 445 | 3/3 | 3/3 → 3/3 |
+| Flip3 → S24 | 0/3 | 564 · 599 · 1,016 | 3/3 | 0/3 → 3/3 |
+| Flip3 → Fold7 | 0/3 | 313 · 362 · 309 | 3/3 | 0/3 → 3/3 |
+
+13.5초 안에 원래 앱과 첫 탭을 확인한 횟수는 **3/18 → 17/18**, 펼친 뒤 시험음 수신은 **9/18 → 18/18**이었습니다. S24 → Fold7의 첫 회에는 공유가 유지된 채 삼성 홈이 표시돼 원래 앱을 다시 열었습니다. 측정 중 Fold7 공유 재승인은 6회에서 0회로, Flip3 화면을 직접 깨운 횟수는 9회에서 0회로 줄었습니다. 세 수신 폰 모두 내장 스피커에서 시험음을 직접 들었습니다. [v1.9 기준 측정](test/results/v1.10-physical-hinges.md) · [회차별 비교 보고서](test/results/v1.10-hinge-recovery.md) · [측정 원자료](test/results/v1.10-hinge-recovery.json)
 
 ## v1.9 해상도 전환 후 원격 터치
 
