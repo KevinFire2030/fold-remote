@@ -33,7 +33,7 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 @media print{main{max-width:none;padding:0}.directory,.files{display:none}.bubble{border:1px solid #dce6f1}pre{white-space:pre-wrap}.turn{break-inside:auto}}
 </style>
 </head>
-<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:51:328" data-sealed="50">
+<body><main data-checkpoint="232ef198412a42f24e36dc7c889047ea23e6f0ac8c182ad83ef4012d5fed4ceb:51:330" data-sealed="51">
 <header><h1>scrcpy 실행</h1><p>2026.11.23 – 2026.11.29 · 51개 대화 · 한국 시간</p><details class="directory"><summary>대화 목차</summary><ol><li><a href="#turn-1">scrcpy -&gt; 실행해줘</a></li>
 <li><a href="#turn-2">안보여 -&gt; 다시 실행</a></li>
 <li><a href="#turn-3">scrcpy -&gt; 실행해줘</a></li>
@@ -677,7 +677,11 @@ figcaption{font-size:12px;color:#626a74;margin-top:3px}.files{border:1px solid #
 </section>
 <section class="turn" id="turn-51"><time class="when" datetime="2026-11-29T12:41:08+09:00">2026년 11월 29일 오후 12:41</time>
 <article class="user" aria-label="사용자"><div class="bubble"><p>v1.10 -&gt; 접고 펼칠 때 자동 복구 개선 내용이랑 6방향 실기기 비교 결과, 닫힌 Flip3의 제한을 정리한 README.md 포함해서 -&gt; 깃허브 v1.10 브랜치에 소스 푸쉬 -&gt; v1.10 릴리즈에 APK랑 소스 ZIP 올려줘</p></div></article>
-<details class="work"><summary>진행 기록</summary><ol><li><time class="time">12:41</time><p>README에 여섯 방향의 측정값과 닫힌 Flip3의 제한이 정확히 적혀 있는지 확인하겠습니다. 실기기에 설치한 APK와 배포 파일의 해시를 맞춘 뒤, GitHub에 브랜치와 릴리즈를 올리겠습니다.</p></li><li><time class="time">12:43</time><p>README에 여섯 방향별 첫 화면 시간과 첫 탭·소리 결과를 넣었습니다. 자동 복귀와 첫 탭은 3/18회에서 17/18회로 늘었고, 닫힌 Flip3에서는 소리만 확인됐다는 제한도 명시했습니다. 배포할 APK의 SHA-256은 세 실기기의 설치 기록과 일치합니다.</p></li></ol></details>
+<details class="work"><summary>6분 14초 작업함</summary><ol><li><time class="time">12:41</time><p>README에 여섯 방향의 측정값과 닫힌 Flip3의 제한이 정확히 적혀 있는지 확인하겠습니다. 실기기에 설치한 APK와 배포 파일의 해시를 맞춘 뒤, GitHub에 브랜치와 릴리즈를 올리겠습니다.</p></li><li><time class="time">12:43</time><p>README에 여섯 방향별 첫 화면 시간과 첫 탭·소리 결과를 넣었습니다. 자동 복귀와 첫 탭은 3/18회에서 17/18회로 늘었고, 닫힌 Flip3에서는 소리만 확인됐다는 제한도 명시했습니다. 배포할 APK의 SHA-256은 세 실기기의 설치 기록과 일치합니다.</p></li><li><time class="time">12:46</time><p>GitHub에 <code>v1.10</code> 브랜치와 태그를 푸시했습니다. 소스 ZIP의 64개 파일이 태그 커밋 <code>c8a2e71</code>과 바이트 단위로 일치합니다. 릴리즈에 두 파일을 올린 뒤 공개 다운로드 링크도 확인하겠습니다.</p></li></ol></details>
+<article class="reply" aria-label="Codex"><p><strong>Fold Remote v1.10을 정식 배포했습니다.</strong> GitHub <code>v1.10</code> 브랜치에 소스와 README를 푸시했고, 릴리즈 태그는 커밋 <code>c8a2e71</code>을 가리킵니다. <a href="https://github.com/KevinFire2030/fold-remote/tree/v1.10">브랜치</a> · <a href="https://github.com/KevinFire2030/fold-remote/releases/tag/v1.10">릴리즈 페이지</a></p>
+<p><strong><a href="https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10.apk">Android APK 다운로드</a> · <a href="https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10-source.zip">소스 ZIP 다운로드</a></strong></p>
+<p>여섯 방향에서 세 번씩 접고 펼친 결과, <strong>원래 앱 화면 복귀와 첫 탭 성공은 3/18회에서 17/18회</strong>, 시험음 수신은 9/18회에서 18/18회로 개선됐습니다. S24 → Fold7의 한 회차에서는 삼성 홈이 열렸습니다. <strong>완전히 닫힌 Flip3에서는 소리는 전달되지만 홈·설정·유튜브의 화면과 터치는 사용할 수 없습니다.</strong> 방향별 복귀 시간과 제한을 README에 정리했습니다. <a href="https://github.com/KevinFire2030/fold-remote/blob/c8a2e7123bd9d3a82924a126a2c389ac9348f290/README.md">README</a></p>
+<p>공개 링크에서 두 파일을 다시 내려받아 SHA-256을 확인했습니다. APK는 세 실기기에 설치한 파일과 일치하고, 소스 ZIP의 64개 파일은 릴리즈 커밋과 일치합니다.</p></article>
 <details class="files"><summary>README.md 수정됨<span class="totals"><span class="plus">+17</span> <span class="minus">−4</span></span></summary><ul><li>README.md <span class="plus">+17</span> <span class="minus">−4</span></li></ul></details>
 </section>
 <details class="plain"><summary>전체 대화 원문</summary><pre>2026년 11월 23일 오전 9:53
@@ -2057,5 +2061,17 @@ Codex · 진행
 README에 여섯 방향의 측정값과 닫힌 Flip3의 제한이 정확히 적혀 있는지 확인하겠습니다. 실기기에 설치한 APK와 배포 파일의 해시를 맞춘 뒤, GitHub에 브랜치와 릴리즈를 올리겠습니다.
 
 Codex · 진행
-README에 여섯 방향별 첫 화면 시간과 첫 탭·소리 결과를 넣었습니다. 자동 복귀와 첫 탭은 3/18회에서 17/18회로 늘었고, 닫힌 Flip3에서는 소리만 확인됐다는 제한도 명시했습니다. 배포할 APK의 SHA-256은 세 실기기의 설치 기록과 일치합니다.</pre></details>
+README에 여섯 방향별 첫 화면 시간과 첫 탭·소리 결과를 넣었습니다. 자동 복귀와 첫 탭은 3/18회에서 17/18회로 늘었고, 닫힌 Flip3에서는 소리만 확인됐다는 제한도 명시했습니다. 배포할 APK의 SHA-256은 세 실기기의 설치 기록과 일치합니다.
+
+Codex · 진행
+GitHub에 `v1.10` 브랜치와 태그를 푸시했습니다. 소스 ZIP의 64개 파일이 태그 커밋 `c8a2e71`과 바이트 단위로 일치합니다. 릴리즈에 두 파일을 올린 뒤 공개 다운로드 링크도 확인하겠습니다.
+
+Codex
+**Fold Remote v1.10을 정식 배포했습니다.** GitHub `v1.10` 브랜치에 소스와 README를 푸시했고, 릴리즈 태그는 커밋 `c8a2e71`을 가리킵니다. [브랜치](https://github.com/KevinFire2030/fold-remote/tree/v1.10) · [릴리즈 페이지](https://github.com/KevinFire2030/fold-remote/releases/tag/v1.10)
+
+**[Android APK 다운로드](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10.apk) · [소스 ZIP 다운로드](https://github.com/KevinFire2030/fold-remote/releases/download/v1.10/fold-remote-1.10-source.zip)**
+
+여섯 방향에서 세 번씩 접고 펼친 결과, **원래 앱 화면 복귀와 첫 탭 성공은 3/18회에서 17/18회**, 시험음 수신은 9/18회에서 18/18회로 개선됐습니다. S24 → Fold7의 한 회차에서는 삼성 홈이 열렸습니다. **완전히 닫힌 Flip3에서는 소리는 전달되지만 홈·설정·유튜브의 화면과 터치는 사용할 수 없습니다.** 방향별 복귀 시간과 제한을 README에 정리했습니다. [README](https://github.com/KevinFire2030/fold-remote/blob/c8a2e7123bd9d3a82924a126a2c389ac9348f290/README.md)
+
+공개 링크에서 두 파일을 다시 내려받아 SHA-256을 확인했습니다. APK는 세 실기기에 설치한 파일과 일치하고, 소스 ZIP의 64개 파일은 릴리즈 커밋과 일치합니다.</pre></details>
 </main></body></html>
