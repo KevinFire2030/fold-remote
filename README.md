@@ -77,6 +77,27 @@ node mcp/usability/report.mjs
 
 보고서 생성기는 실측 파일을 읽으며, 이 저장소만 내려받았을 때는 배포한 HTML에 포함된 측정값으로 세 파일을 다시 생성할 수 있습니다.
 
+### Claude Pro 데스크톱 실기기 시험
+
+2026년 11월 29일, GenAI-Nexus의 Claude Desktop Pro(Opus 5.5)가 Tailscale로 Galaxy Z Fold7과 Galaxy Z Flip3를 제어했습니다. Claude는 각 폰의 `phone_status`와 `phone_device_state`로 모델과 화면 준비 상태를 확인한 뒤, 시험용 MCP 도구로 v2.0의 동일한 100개 절차(기본 기능 50개, Play 앱 작업 50개)를 실행했습니다. 두 기기 모두 USB·ADB 없이 끝까지 실행했습니다.
+
+| 기기 | 1차 점수 / 100 | 재검증 반영 / 100 | 통과 | 부분 통과 | 보류 | 실패 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Galaxy Z Fold7 | 65 | **66.5** | 55 | 23 | 21 | 1 |
+| Galaxy Z Flip3 | 63.5 | **65** | 54 | 22 | 22 | 2 |
+
+통과는 1점, 부분 통과는 0.5점입니다. Claude는 각 폰에서 기본 상태 13개를 직접 재조회해 모두 확인했습니다. 요청이 겹친 Fold7의 2건과 Flip3의 7건은 한 호출의 응답을 받은 뒤 다음 호출을 보내는 방식으로 다시 시험했습니다. 표의 판정 건수는 재검증을 반영한 결과입니다.
+
+두 폰 모두 1차 시험에서 Google 계산기에 `2 + 3`을 입력해 결과 `5`를 확인했습니다. 추가 직접 시험은 Fold7의 공유 포트 연결 거부와 Flip3의 화면 잠금으로 계산기 실행 전에 멈췄습니다. 마지막 정상 조회에서 두 폰의 테마와 미디어·알람·벨소리·알림 음량은 처음 값과 일치했습니다. Flip3의 시험 알람 스위치는 꺼져 있었지만 Android의 다음 알람 값은 처음과 달랐습니다. 다른 알람의 최초 설정은 확인할 수 없었습니다.
+
+**시험에서 확인한 개선 과제**
+
+- 같은 폰으로 보내는 요청을 순서대로 처리하고, 충돌한 조회만 재시도합니다. 알람 생성처럼 상태를 바꾸는 요청은 기기 상태를 확인한 뒤 다음 동작을 결정해야 합니다.
+- 연결 화면에 마지막으로 모델명과 잠금 상태를 읽은 시각을 표시합니다. Tailscale 온라인 상태, Fold Remote 공유 포트, 화면 조작 가능 여부를 각각 확인하면 중단 지점을 알 수 있습니다.
+- 알람 해제는 시험 이름의 스위치와 Android의 다음 알람 값을 각각 검사합니다. Play 앱도 실행 여부, 로그인 대기, 목표 화면에서 확인한 문구를 따로 기록합니다.
+
+릴리즈에서 세 HTML을 같은 폴더에 내려받아 `claude-pro-index.html`을 열면 기기별 100개 항목과 재시험 근거를 볼 수 있습니다. [Claude Pro 종합 HTML](https://github.com/KevinFire2030/fold-remote/releases/download/v2.0/claude-pro-index.html) · [Fold7 HTML](https://github.com/KevinFire2030/fold-remote/releases/download/v2.0/claude-pro-fold7.html) · [Flip3 HTML](https://github.com/KevinFire2030/fold-remote/releases/download/v2.0/claude-pro-flip3.html) · [브랜치의 보고서 원본](test/results/v2.0-claude/)
+
 ## 버전별 변경 사항
 
 | 버전 | 변경 사항 |
